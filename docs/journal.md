@@ -14,6 +14,24 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+## 2026-11-29 — sdumont — Neutro job still queued; partition check
+- Goal: check the neutro MLMD.
+- Done: queue and partition check; no code or run change.
+- Results:
+  - Job 11761928 PENDING (Priority) since 2026-11-28 07:39; no output yet. Slurm start
+    estimate 2026-11-30 09:13:55 at 05:56 (it was 2026-11-29 13:45 on 2026-11-28), N/A at 06:00.
+  - sequana_gpu: 83 nodes; 62 allocated, 4 mixed, 1 idle, 16 drained or down; 144 jobs
+    pending, 102 of them with a higher priority than ours (15366: QOS 13500, fairshare 1004,
+    age 662, partition 200); 12 running, several of 4–16 whole nodes.
+  - Partitions: sequana_gpu_long has the same 83 nodes and the same priority tier (20), so no
+    gain; sequana_gpu_dev has tier 40 but a 20 min limit; CPU partitions would run MACE far
+    slower (not benchmarked). sequana_gpu is the right partition; the request (1 GPU, 6 CPUs,
+    32 GB) is already minimal.
+- Decisions: none. Agent's recommendation: wait. The option of cancelling and resubmitting
+  with a 16 h limit (easier backfill, loses the queue age) is pending with the owner.
+- Problems: a crowded GPU partition with 16 nodes drained or down.
+- Next: neutro start checks when it runs; the owner's pending items.
+
 ## 2026-11-28 — sdumont — Neutral start submitted; urea scan; target temperature 333 K (ADR-0020)
 - Goal: take in the neutral box, make the urea count a tested tool, trace the proton transfer
   through the training data, settle the temperature.
