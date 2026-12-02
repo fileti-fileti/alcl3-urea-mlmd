@@ -14,4 +14,15 @@ result and never changed afterwards; a changed rule makes a new claim.
 - Method: link to the doc section. Jobs: IDs. Cost: from the ledger
 ```
 
-No claims yet.
+ID-1 is reserved for the pilot (`docs/experiments/pilot-r10-T400.md`).
+
+### ID-2. Does PBE-D3(BJ) over-stabilise the urea proton transfer relative to PBE0-D3(BJ) on the same geometries? (pending)
+- Rule, fixed before the result (2026-12-02, owner's "ok"): `docs/experiments/hybrid-pt-check.md`,
+  Reading rule.
+- Numbers: none yet.
+- Reading: none yet.
+- Limits: five events from four AIMD trajectories of reag starts at 400–450 K; geometries from
+  PBE-D3(BJ) AIMD frames with only the transferring H moved; one hybrid judged (PBE0-D3(BJ)).
+- Evidence: none yet (`results/hybrid-pt-check-<date>/` once registered).
+- Method: `docs/experiments/hybrid-pt-check.md`. Jobs: on neumann. Cost: neumann's, not in this
+  ledger.
