@@ -14,6 +14,37 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+## 2026-12-02 — sdumont — Neutro running; hybrid proton-transfer check: rule fixed, request saved
+- Goal: check the neutro MLMD; prepare the hybrid-functional check of ADR-0020 item 2.
+- Done:
+  - Neutro job 11761928 started 2026-12-02 17:55:23 on sdumont8083, 4.4 days after submission
+    (2026-11-28 07:39:52). `mlmd.log`: model sha256 checked; FIRE 891 steps, converged; `eq` done
+    at 18:18:00; prod running (15.39 ps at 19:19).
+  - Urea scan (`src/urea_scan.py`, outputs in the scratchpad, not registered) of the neutro `eq`
+    (41 frames) and of its prod up to 6.7 ps (668 frames).
+  - Five proton-transfer events located in Davi's AIMD copy with scratch scripts (not
+    registered): `docs/experiments/hybrid-pt-check.md`, pending claim ID-2 in `docs/claims.md`
+    (`efffafd`); missing-data rule confirmed (`2ad118e`); request
+    `docs/handoffs/2026-12-02-request-neumann-hybrid-pt-check.md`.
+- Results (exploration, no claim):
+  - Neutro `eq`, 1–2 ps: T 402.2 ± 7.5 K (383–421 K), pressure 7.43 ± 0.91 kbar (readout only;
+    reag 6.4, ion 5.9 kbar at the same stage); no STOPPED.
+  - Neutro urea scan: no frame with a transfer in `eq` or in the first 6.7 ps of prod; all 126
+    ureas O-bound at the end of both; up to 3 free ureas at some prod frames.
+  - The AIMD transfers cross short N-H...O bonds (N...O about 2.5 Å; N-H ≈ O-H ≈ 1.3 Å at the
+    crossing). Later the proton moves on between urea O atoms (H350 of T400 r10_reag on O219 at
+    frame 500, on O275 at frame 1000; 3.7–6.1 Å from its donor N by frames 500–1000).
+- Decisions (owner, 2026-12-02):
+  - ID-2 reading rule as proposed ("ok, pode criar o experiment doc e salvar o pedido").
+  - Missing-data rule ("confirmo a regra de dados faltantes").
+- Problems:
+  - The neutro waited 4.4 days in the queue; it started about 2.4 days after the Slurm estimate
+    (2026-11-30 09:14).
+  - Nine ended and one pending job outside the project (`pb-mace-store`, the owner's other
+    project): not in this ledger.
+- Next: neutro end (about 2026-12-03 07:30): registered urea scan, ledger, energy against reag and
+  ion; the owner sends the two requests to neumann and answers their open items.
+
 ## 2026-11-29 — sdumont — Neutro job still queued; partition check
 - Goal: check the neutro MLMD.
 - Done: queue and partition check; no code or run change.

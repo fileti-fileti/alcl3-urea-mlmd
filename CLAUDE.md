@@ -156,16 +156,16 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-11-29 — sdumont
+- Updated: 2026-12-02 — sdumont
 - State: on SDumont and GitHub; model run2r10m0 (exploration only since ADR-0020: target 333 K,
   training to be reformulated); boxes v2 + neutro; env `mace0316_env`; engine ASE; `massive_ou`
-  NVT at 1.5398 g/cm³ (ADR-0018/0019); pilot 400 K: reag and ion done, neutro job 11761928 queued
-  (commit 984537c; Slurm estimate 2026-11-30 09:14); `src/urea_scan.py` (results `urea-scan-2026-11-28`); no claims.
+  NVT at 1.5398 g/cm³ (ADR-0018/0019); pilot 400 K: reag and ion done, neutro job 11761928 running
+  since 2026-12-02 17:55 (commit 984537c); `src/urea_scan.py` (results `urea-scan-2026-11-28`); claim ID-2 pending
+  (hybrid proton-transfer check, rule fixed 2026-12-02).
 - Now (SDumont):
-  - Neutro job 11761928: at start, model sha256 and `eq` end; at the end, urea scan of its prod (no transfer expected without free urea), ledger, energy against reag and ion.
+  - Neutro job 11761928 (end about 2026-12-03 07:30): urea scan of its prod, registered (no transfer expected without free urea), ledger, energy against reag and ion.
   - Item 2 of ADR-0020 (333 K weight in training): the owner's and Davi's choices, then the request to Davi.
 - Later:
-  - Hybrid-functional check of the proton-transfer energy (neumann; ADR-0020 item 2): draft the request.
   - 333 K equilibration protocol (experiment doc) once the new model exists; reading rule + ID-1 after it.
   - `docs/model.md`: 1.5398 g/cm³ is extrapolated (Carrasco-Busturia 2021 from Liu et al. 2017), not measured (diff first).
   - `bond_width.py`: report pairs beyond the cut apart and the std of intact pairs (+ test).
@@ -174,7 +174,7 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - 450 K AIMD for the ion/ionA/ionB/mist seeds (optional, factorial design).
   - Production matrix at 333 K (r = 1.0, 1.3, 1.5; starts); GROMACS NNPot once the collaborator's numbers arrive.
 - Waiting on owner:
-  - Neutro 11761928: wait (agent's recommendation) or cancel and resubmit with `--time 16:00:00` (backfill)?
+  - Send `docs/handoffs/2026-12-02-request-neumann-hybrid-pt-check.md` to neumann; its open items: third hybrid, cost limit, DLPNO-CCSD(T) or not.
   - Send `docs/handoffs/2026-11-28-request-neumann-aimd-333K.md` to neumann; cost of one AIMD and of one 1000 Ry label.
   - Item 2 choices: label ratio 333:400:450 (proposal 2:1:1), frames per 333 K AIMD (~20), loss weights (proposal no), acceptance limits per category at 333 K, retrain from scratch (proposal) or fine-tune.
   - Experiments at 333 K for the paper (speciation: Raman, NMR?); is r = 1.0 liquid at room temperature?
@@ -186,5 +186,5 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - `extract_species.py` from neumann (`git ls-files` in alcl3-urea finds it); does it classify ureate and uronium?
   - Backup location outside `/scratch` (e.g. `$HOME`): ok to copy ~20 MB there.
   - UA of GPU jobs: does LNCC bill the CPU cores on top of the GPU? (ADR-0017 counts both until known.)
-- Last sync — sdumont: 2026-11-29, end-of-session commit on top of 1ed8cc1
+- Last sync — sdumont: 2026-12-02, end-of-session commit on top of 2ad118e
 <!-- END STATUS -->
