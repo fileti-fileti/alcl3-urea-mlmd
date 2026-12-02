@@ -44,7 +44,8 @@ urea proton-transfer energy as PBE-D3(BJ), the level of the AIMD and of the trai
 - Otherwise: inconclusive.
 - Scale: 0.10 eV ≈ 3.5 kT at 333 K. The barrier (maximum along the scan) is reported, not judged. The
   third hybrid and the DLPNO-CCSD(T) points are reported, not judged.
-- Missing data (added by the agent 2026-12-02 with this doc; TODO(owner): confirm): a geometry with an
+- Missing data (added by the agent 2026-12-02; owner: "confirmo a regra de dados faltantes",
+  2026-12-02, before any result): a geometry with an
   unconverged SCF at point 0 or 8 for either functional is dropped and reported; with fewer than 8 of
   the 10 geometries left, the result is inconclusive.
 - Claim: `docs/claims.md` ID-2 (pending).
