@@ -1,0 +1,38 @@
+{
+ "description": "Driver check for ID-3 (test, never counted in the claim): the protocol of the replicas on r10_neut with RNG seed 99, outside the replica seeds 1-3; docs/experiments/warm300-pt-333K.md.",
+ "model": {
+  "path": "data/models/t333_warm300_m0/alcl3_urea_t333_warm300_m0.model",
+  "sha256": "91d2214d50a4bb31a338b9e943aba5648044d5ceccecea6e79293f71313cce58"
+ },
+ "dtype": "float64",
+ "structure": {
+  "path": "data/w300pt-starts/r10_neut.init.xyz",
+  "box_A": 19.581168
+ },
+ "seed": 99,
+ "min_distance_A": 0.6,
+ "check_every": 10,
+ "ckpt_every": 2000,
+ "stages": [
+  {
+   "name": "eq",
+   "kind": "massive_ou",
+   "dt_fs": 0.5,
+   "ps": 1.0,
+   "T_K": 333,
+   "taut_fs": 10,
+   "thermo_every": 10,
+   "dump_every": 0
+  },
+  {
+   "name": "prod",
+   "kind": "nvt",
+   "dt_fs": 0.5,
+   "ps": 5.0,
+   "T_K": 333,
+   "taut_fs": 100,
+   "thermo_every": 10,
+   "dump_every": 10
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "csv": "scan/r10_reag.csv",
+ "seed": "r10_reag",
+ "kind": "aimd",
+ "replica": null,
+ "expect_frames": 1001,
+ "frames": 1001,
+ "min_frames": 10,
+ "pt_frames": 379,
+ "pt_fraction": 0.3786213786213786,
+ "tautomer_frames": 0,
+ "events": [
+  [
+   392,
+   405
+  ],
+  [
+   455,
+   726
+  ],
+  [
+   729,
+   806
+  ]
+ ],
+ "n_events": 3,
+ "has_event": true,
+ "first_event_frame": 392,
+ "flickers": 4,
+ "flicker_frames": 15,
+ "complete": true
+}

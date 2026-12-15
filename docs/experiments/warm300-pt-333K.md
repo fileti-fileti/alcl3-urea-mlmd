@@ -99,14 +99,33 @@ the PBE-D3(BJ) AIMD allows, starting from the same structures?
   seeds.
 
 ## How to run
-- Before any MLMD run (ADR-0021, the rule, ID-3 and `src/pt_events.py` are already in place):
-  - the neumann delivery in `data/inbox/`, its sha256 checked.
+- Before the 45 replicas (ADR-0021, the rule, ID-3, `src/pt_events.py`, every a_s and the
+  neumann delivery are already in place):
+  - the T333 = T400 start check for the 7 new seeds (owner);
+  - the driver check below.
 - The AIMD scans fix every a_s before any MLMD output exists, so they can run first.
-- Configs: `configs/mlmd/w300pt-r<NN>-T333-<seed>-s<k>.json`. Run dirs:
+- Starts: `data/w300pt-starts/<seed>.init.xyz` (store, read-only, `SHA256SUMS`), copied
+  2026-12-15 from Davi's copy.
+  - The 8 existing seeds come from `T333/<seed>/init.xyz`, which equals `T400/<seed>/init.xyz`
+    (checked).
+  - The 7 new seeds come from `T400/<seed>/init.xyz`. TODO(owner): equal to the T333 starts on
+    neumann?
+- Configs: `configs/mlmd/w300pt/w300pt-r<NN>-T333-<seed>-s<k>.json`, 45 in all, written
+  2026-12-15. They are identical except for the start, `box_A` and the RNG seed. All are
+  validated by `src/mlmd.py` `load_config` (eq 2000 steps, prod 10 000 steps). Run dirs:
   `runs/w300pt-r<NN>-T333-<seed>-s<k>` (for example `runs/w300pt-r10-T333-neut-s1`). Each run
   records its commit and needs a clean tree.
-- Jobs: TODO. How to pack 45 short runs (one job running them in sequence, or one job per seed)
-  is proposed after a driver check on one AIMD box. Ask first.
+- Driver check (a test, never counted in ID-3): `configs/mlmd/w300pt/w300ptcheck-r10-T333-neut.json`
+  is the replica protocol on r10_neut with RNG seed 99, outside the replica seeds.
+  - Run `runs/w300ptcheck-r10-T333-neut` on `sequana_gpu_dev` (20 min limit), with
+    `--margin-s 120` and `--max-chain 2`.
+  - It checks that warm300 loads and runs on the GPU in `mace0316_env`, measures steps/s for
+    the packing of the 45 runs, and checks that `urea_scan.py` + `pt_events.py events` read its
+    1001 prod frames as complete.
+  - Expected length: about 12 min. The setup check of 2026-11-24 (432 atoms, float64, same
+    architecture) ran eq 1 ps in 2.2 min and prod 5 ps in 9.2 min at 18.4 steps/s.
+- Jobs for the 45 replicas: the packing (one job in sequence, or one job per seed) is proposed
+  after the driver check. Ask first.
 
 ## AIMD reference a_s (fixed before any MLMD output)
 - Eight existing seeds, 2026-12-15: a_s = 0 for r10_ion, r10_mist, r13_ionA, r13_ionB, r13_mist,
@@ -116,8 +135,27 @@ the PBE-D3(BJ) AIMD allows, starting from the same structures?
     `results/urea-scan-2026-11-28`.
   - Davi's trajectories still match their registered sha256.
   - Evidence: `results/w300pt-aimd333-local-2026-12-15`.
-- Seven new seeds: pending, from neumann
-  (`docs/handoffs/2026-12-15-request-neumann-pt-events-333K.md`).
+- Seven new seeds, 2026-12-15, from neumann
+  (`docs/handoffs/2026-12-15-neumann-pt-events-333K.md`; evidence
+  `results/w300pt-aimd333-neumann-2026-12-15`; rerun here with identical events). Each run has
+  1001 frames (complete).
+
+  | seed | a_s | events | PT frames | flickers |
+  |---|---|---|---|---|
+  | r10_reag | 1 | 3 | 379 | 4 |
+  | r10_neut | 0 | 0 | 0 | 0 |
+  | r10_fora | 1 | 1 | 21 | 3 |
+  | r13_reag | 1 | 1 | 1001 | 0 |
+  | r13_neut | 0 | 0 | 0 | 0 |
+  | r15_reag | 1 | 6 | 152 | 23 |
+  | r15_neut | 0 | 0 | 0 | 0 |
+
+- All 15 seeds: a_s = 1 for 4 (r10_reag, r10_fora, r13_reag, r15_reag) and 0 for 11.
+- Known before the rule was fixed: per-seed counts of frames with a 3- or 5-H urea in the new
+  runs (neumann frame pool, 2026-12-03; card section 8). They are AIMD counts, not MLMD
+  outcomes.
+- Open before the MLMD starts: TODO(owner): the T333 `init.xyz` of the 7 new seeds equal to the
+  T400 starts used here (sha256 table in the handoff).
 
 ## Results
 - Pending.

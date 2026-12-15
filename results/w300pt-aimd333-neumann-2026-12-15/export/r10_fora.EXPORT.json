@@ -1,0 +1,66 @@
+{
+ "box_A": 19.581168,
+ "created": "2026-12-15T19:22:37",
+ "numpy": "2.4.6",
+ "outputs": {
+  "eq_pos.xyz": {
+   "frames": 201,
+   "sha256": "e1a222a7c1555fc74b75379467467fa0988e860248d51893aeba56455b1721de",
+   "steps": [
+    0,
+    2000
+   ]
+  },
+  "prod_pos.xyz": {
+   "frames": 1001,
+   "sha256": "5402b21ec3805780b759d32b3a82f3cf924a62be152ce353a9e4dc5f16b0f655",
+   "steps": [
+    0,
+    10000
+   ]
+  }
+ },
+ "python": "3.11.15",
+ "repo_commit": "3ff034f22007c73a4c7118fce16080eb4d176159",
+ "run_dir": "/home/eudes/alcl3-urea/runs/aimd-t333-v1/r10_fora",
+ "script_sha256": "e3f6c2297740af146fd2815a8beeaacef44c023bb14f6aa1859dff420b880e03",
+ "sources": [
+  {
+   "path": "/home/eudes/alcl3-urea/runs/aimd-t333-v1/r10_fora/r10_fora_eq-pos-1.part20261128161358.xyz",
+   "sha256": "dc1b9ab4ce6e2acc5e5c7dc13f7040c35d0483450296d8c5a4355c2ab35be881"
+  },
+  {
+   "path": "/home/eudes/alcl3-urea/runs/aimd-t333-v1/r10_fora/r10_fora_eq-pos-1.xyz",
+   "sha256": "7dfb927f0fc4d78a35afba0bc5593ec3d5032b7bfcd4900d23c39b3158c5d05e"
+  },
+  {
+   "path": "/home/eudes/alcl3-urea/runs/aimd-t333-v1/r10_fora/r10_fora-pos-1.part20261129024823.xyz",
+   "sha256": "e1da5d97f2c668aa2f98046622ffb38b9ec659f5ee5872b30a5e2018fcf62ec8"
+  },
+  {
+   "path": "/home/eudes/alcl3-urea/runs/aimd-t333-v1/r10_fora/r10_fora-pos-1.part20261129084833.xyz",
+   "sha256": "92e344a3324543d9d02c46ce7fc591e27a0c4a61ee247824d9fb162b28eeeba4"
+  },
+  {
+   "path": "/home/eudes/alcl3-urea/runs/aimd-t333-v1/r10_fora/r10_fora-pos-1.part20261129144842.xyz",
+   "sha256": "c61b36555ca1e973ae2c2c7727ee99d85378685c09dd48a95d57a16956500f84"
+  },
+  {
+   "path": "/home/eudes/alcl3-urea/runs/aimd-t333-v1/r10_fora/r10_fora-pos-1.part20261129204852.xyz",
+   "sha256": "b264cecb72665fd96c99ff8295f034d27e584e6023952b983aab62c8494a4028"
+  },
+  {
+   "path": "/home/eudes/alcl3-urea/runs/aimd-t333-v1/r10_fora/r10_fora-pos-1.part20261130024900.xyz",
+   "sha256": "44b7dea9cc905da5c82aee7b5e69e3e8db842f24fbd7ac3cd5aa5c2c011dd393"
+  },
+  {
+   "path": "/home/eudes/alcl3-urea/runs/aimd-t333-v1/r10_fora/r10_fora-pos-1.part20261130084912.xyz",
+   "sha256": "6e090ed0c5f15a98311cbf043abc4163b39ad353eebbf2a5a177a398fbabb6e3"
+  },
+  {
+   "path": "/home/eudes/alcl3-urea/runs/aimd-t333-v1/r10_fora/r10_fora-pos-1.xyz",
+   "sha256": "77244bee32559f22d3925b7ab9da1e38d9b135fa60ec9d1fa42a115d2bad19bf"
+  }
+ ],
+ "system": "r10_fora"
+}

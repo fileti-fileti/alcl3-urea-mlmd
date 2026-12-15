@@ -1,0 +1,44 @@
+{
+ "csv": "scan/r15_reag.csv",
+ "seed": "r15_reag",
+ "kind": "aimd",
+ "replica": null,
+ "expect_frames": 1001,
+ "frames": 1001,
+ "min_frames": 10,
+ "pt_frames": 152,
+ "pt_fraction": 0.15184815184815184,
+ "tautomer_frames": 0,
+ "events": [
+  [
+   138,
+   147
+  ],
+  [
+   336,
+   363
+  ],
+  [
+   366,
+   383
+  ],
+  [
+   396,
+   405
+  ],
+  [
+   574,
+   586
+  ],
+  [
+   601,
+   610
+  ]
+ ],
+ "n_events": 6,
+ "has_event": true,
+ "first_event_frame": 138,
+ "flickers": 23,
+ "flicker_frames": 63,
+ "complete": true
+}

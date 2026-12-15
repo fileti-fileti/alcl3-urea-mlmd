@@ -1,0 +1,38 @@
+{
+ "description": "ID-3 replica 2 of AIMD seed r15_neut: warm300 MLMD at 333 K mirroring the AIMD (massive CSVR 10 fs 1 ps, then global CSVR 100 fs 5 ps, dt 0.5 fs, frames every 10 steps); docs/experiments/warm300-pt-333K.md.",
+ "model": {
+  "path": "data/models/t333_warm300_m0/alcl3_urea_t333_warm300_m0.model",
+  "sha256": "91d2214d50a4bb31a338b9e943aba5648044d5ceccecea6e79293f71313cce58"
+ },
+ "dtype": "float64",
+ "structure": {
+  "path": "data/w300pt-starts/r15_neut.init.xyz",
+  "box_A": 20.550878
+ },
+ "seed": 2,
+ "min_distance_A": 0.6,
+ "check_every": 10,
+ "ckpt_every": 2000,
+ "stages": [
+  {
+   "name": "eq",
+   "kind": "massive_ou",
+   "dt_fs": 0.5,
+   "ps": 1.0,
+   "T_K": 333,
+   "taut_fs": 10,
+   "thermo_every": 10,
+   "dump_every": 0
+  },
+  {
+   "name": "prod",
+   "kind": "nvt",
+   "dt_fs": 0.5,
+   "ps": 5.0,
+   "T_K": 333,
+   "taut_fs": 100,
+   "thermo_every": 10,
+   "dump_every": 10
+  }
+ ]
+}
