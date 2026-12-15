@@ -1,5 +1,5 @@
 # 0015. Scope, sites, fixed model and MLMD engine
-- Status: Accepted
+- Status: Accepted. Model choice superseded by [0021](0021-model-warm300.md).
 - Date: 2026-11-24. Decided by: owner (Eudes Fileti), proposed by the agent. Process:
   ADR-0013.
 

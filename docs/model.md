@@ -1,8 +1,57 @@
-# Model run2r10m0
+# Models
 
-The one model used for MLMD in this repo (ADR-0015). Delivered by Davi on 2026-11-19
+warm300 is the project's model since 2026-12-15 (ADR-0021). run2r10m0 (below), the model of
+ADR-0015, stays for the exploration record (400 K pilot). Runs with different models never
+share a claim. Confidential, unpublished.
+
+# Model warm300 (t333_warm300_m0)
+
+Delivered by Davi on 2026-12-15 (`alcl3_t333_warm300_model_2026-12-15.zip`). His card and
+context file, verbatim: `docs/handoffs/2026-12-15-davi-model-warm300.md` (also in
+`data/models/t333_warm300_m0/`).
+
+## Files
+- `data/models/t333_warm300_m0/alcl3_urea_t333_warm300_m0.model` (store, read-only), sha256
+  `91d2214d50a4bb31a338b9e943aba5648044d5ceccecea6e79293f71313cce58`, equal to the card
+  (checked 2026-12-15). Checksums of the folder: `data/models/t333_warm300_m0/SHA256SUMS`.
+- Archive as received: `data/inbox/alcl3_t333_warm300_model_2026-12-15.zip`, sha256
+  `10aafd9b01d14354ad55fe84d0130a46cfd36adeae70fc13485a23536e707d13`. Each file is
+  byte-identical to the extracted copy (`cmp`, 2026-12-15). TODO(owner): sha256 on the Mac,
+  and Davi's.
+
+## What it is (from the card)
+- Warm start from run2r10m0 (below), all weights trained: 300 epochs, learning rate 2e-4,
+  batch 2. Loss weights: energy 1 / forces 100, then energy 1000 from epoch 255. EMA 0.99.
+  r_max 6 Å, float64. One model, no committee.
+- Training: 2019 frames (1813 training, 206 validation). They are the 1353 frames of run2r10m0
+  plus 666 frames at 333 K from new AIMD:
+  - r10/r13/r15 neut, 101 each;
+  - r10/r13/r15 reag, 121 each (one frame every 50 fs plus up to 20 at proton-transfer
+    events).
+  Labels as for run2r10m0 (1000 Ry single points, energy and forces).
+- Held out: `r10_fora` at 333 K (121 frames) and run2r10m0's 120 test frames.
+- Test RMSE (energy meV/atom / forces meV/Å), warm300 against run2r10m0:
+  - `r10_fora` at 333 K: 0.519 / 26.7 against 0.606 / 34.2;
+  - run2r10m0's test frames: 0.286 / 25.3 against 0.530 / 32.2.
+- Cost on the card: 16.8 GPU-hours on one V100 (Davi's account).
+
+## Limits
+- No stress in training: NVT only (ADR-0019).
+- One model: no committee disagreement to flag uncertain configurations.
+- Average errors do not show whether the urea proton transfer is right. Production at 333 K
+  waits for claim ID-3 (`docs/experiments/warm300-pt-333K.md`; ADR-0021).
+- float64 until a float32 against float64 check on warm300 passes (ADR-0021).
+
+## Software
+- Card: ASE 3.29.0, mace-torch 0.3.16, torch 2.11.0. `mace0316_env` has the same three
+  (site-packages, checked 2026-12-15). Use it as in the run2r10m0 section below, with this
+  model's path.
+
+# Earlier model run2r10m0 (exploration record since ADR-0021)
+
+The model of ADR-0015. Delivered by Davi on 2026-11-19
 (`alcl3_mlmd_rdf_run2r10m0.zip`). His card, verbatim (Portuguese):
-`results/legacy-mlmd-rdf-run2r10m0/LEIA-ME.md`. Confidential, unpublished.
+`results/legacy-mlmd-rdf-run2r10m0/LEIA-ME.md`.
 
 ## Files
 - `data/models/run2r10m0/alcl3_urea_run2_r10_m0.model` (store, read-only), sha256

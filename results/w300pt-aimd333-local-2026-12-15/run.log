@@ -1,0 +1,11 @@
+OK urea-scan-2026-11-28: 344 file(s) match PROVENANCE.json
+start 2026-12-15T19:01:57-03:00 commit 8b4dd4691e61e75ba017d0b4ae0970284946d60e pt_events 8bebac151a5a6876e0cba4dcbafbd79af5d638facf1be8d94d2836aebf984b65
+r10_ion aimd: 1001 frames (complete True), PT frames 0, events 0, flickers 0
+r10_mist aimd: 1001 frames (complete True), PT frames 0, events 0, flickers 0
+r13_ionA aimd: 1001 frames (complete True), PT frames 0, events 0, flickers 0
+r13_ionB aimd: 1001 frames (complete True), PT frames 0, events 0, flickers 0
+r13_mist aimd: 1001 frames (complete True), PT frames 0, events 0, flickers 0
+r15_ionA aimd: 1001 frames (complete True), PT frames 0, events 0, flickers 0
+r15_ionB aimd: 1001 frames (complete True), PT frames 0, events 0, flickers 0
+r15_mist aimd: 1001 frames (complete True), PT frames 0, events 0, flickers 0
+end 2026-12-15T19:02:03-03:00; outputs: 8 json

@@ -1,0 +1,101 @@
+{
+  "name": "w300pt-aimd333-local-2026-12-15",
+  "registered_at": "2026-12-15T22:02:15+00:00",
+  "machine": "sdumont",
+  "hostname": "sdumont17",
+  "repo_commit": "8b4dd4691e61e75ba017d0b4ae0970284946d60e",
+  "source_dir": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/w300pt-aimd333",
+  "patterns": [
+    "out/*.json",
+    "MANIFEST.tsv",
+    "run_events.sh",
+    "run.log",
+    "git_status.txt"
+  ],
+  "files": [
+    {
+      "path": "MANIFEST.tsv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/w300pt-aimd333/MANIFEST.tsv",
+      "sha256": "37c4b96eee113113aeee7115658b2fe852be2bf93b5ea96604c8bf112907880a",
+      "bytes": 4051,
+      "source_mtime": "2026-12-15T22:02:03+00:00"
+    },
+    {
+      "path": "git_status.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/w300pt-aimd333/git_status.txt",
+      "sha256": "470a4d17ae97aa7c456be4d8958619dee57570fc4c51c1e9fcca5330b00c40fe",
+      "bytes": 400,
+      "source_mtime": "2026-12-15T22:01:57+00:00"
+    },
+    {
+      "path": "out/aimd-T333-r10_ion.events.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/w300pt-aimd333/out/aimd-T333-r10_ion.events.json",
+      "sha256": "b99a21a07c33cd982a0c3bc729747c898cd5fafccacc157620233a08fb245cb8",
+      "bytes": 387,
+      "source_mtime": "2026-12-15T22:01:58+00:00"
+    },
+    {
+      "path": "out/aimd-T333-r10_mist.events.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/w300pt-aimd333/out/aimd-T333-r10_mist.events.json",
+      "sha256": "bb5be5035ebe0870d4e8f668f07cfbb86d496299d0235504e11ca5198c3d872b",
+      "bytes": 389,
+      "source_mtime": "2026-12-15T22:01:59+00:00"
+    },
+    {
+      "path": "out/aimd-T333-r13_ionA.events.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/w300pt-aimd333/out/aimd-T333-r13_ionA.events.json",
+      "sha256": "d2960fab19be2211df39723fb7b416d6bf321f95173aea2c2636aa67585a3938",
+      "bytes": 389,
+      "source_mtime": "2026-12-15T22:01:59+00:00"
+    },
+    {
+      "path": "out/aimd-T333-r13_ionB.events.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/w300pt-aimd333/out/aimd-T333-r13_ionB.events.json",
+      "sha256": "178c37b7c063530e3705f1a274eae06a61d2f2c82fa34ecdfa52d4637cec0a77",
+      "bytes": 389,
+      "source_mtime": "2026-12-15T22:02:00+00:00"
+    },
+    {
+      "path": "out/aimd-T333-r13_mist.events.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/w300pt-aimd333/out/aimd-T333-r13_mist.events.json",
+      "sha256": "a67c136703caccfad16035fa493b8b9b5d6d00604d46c76458b6ae3e92b425fe",
+      "bytes": 389,
+      "source_mtime": "2026-12-15T22:02:00+00:00"
+    },
+    {
+      "path": "out/aimd-T333-r15_ionA.events.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/w300pt-aimd333/out/aimd-T333-r15_ionA.events.json",
+      "sha256": "ad3843e33ce89c467140520ca34a0fd9635191f4619dd618f6075d55e01057c4",
+      "bytes": 389,
+      "source_mtime": "2026-12-15T22:02:01+00:00"
+    },
+    {
+      "path": "out/aimd-T333-r15_ionB.events.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/w300pt-aimd333/out/aimd-T333-r15_ionB.events.json",
+      "sha256": "cfd7e0914ae53267b0cf1eee037aea76f4ddacde0c2b0b8eb0308b38754d6646",
+      "bytes": 389,
+      "source_mtime": "2026-12-15T22:02:02+00:00"
+    },
+    {
+      "path": "out/aimd-T333-r15_mist.events.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/w300pt-aimd333/out/aimd-T333-r15_mist.events.json",
+      "sha256": "e94a0113f679c3fc5140a2063a2fc336c8cfbe14e096be3af70d80b833ce5a57",
+      "bytes": 389,
+      "source_mtime": "2026-12-15T22:02:03+00:00"
+    },
+    {
+      "path": "run.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/w300pt-aimd333/run.log",
+      "sha256": "fd962b6ba2bf82a33c155d4a6ee56b10c2c980da0ddcae5548b8fad0d9ba2d3c",
+      "bytes": 884,
+      "source_mtime": "2026-12-15T22:02:03+00:00"
+    },
+    {
+      "path": "run_events.sh",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/w300pt-aimd333/run_events.sh",
+      "sha256": "4f0f96adafbfe97c216e7c919dc506a9dc58f1fa1d85a0f182105b3079d9294b",
+      "bytes": 1952,
+      "source_mtime": "2026-12-15T22:01:54+00:00"
+    }
+  ]
+}

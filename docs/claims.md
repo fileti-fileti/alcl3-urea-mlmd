@@ -26,3 +26,13 @@ ID-1 is reserved for the pilot (`docs/experiments/pilot-r10-T400.md`).
 - Evidence: none yet (`results/hybrid-pt-check-<date>/` once registered).
 - Method: `docs/experiments/hybrid-pt-check.md`. Jobs: on neumann. Cost: neumann's, not in this
   ledger.
+
+### ID-3. Does warm300 show urea proton transfer at 333 K beyond what the PBE-D3(BJ) AIMD allows, from the same starts? (pending)
+- Rule, fixed before the result (2026-12-15, owner's "ok"): `docs/experiments/warm300-pt-333K.md`,
+  Reading rule.
+- Numbers: none yet.
+- Reading: none yet.
+- Limits: 15 seeds at 333 K in AIMD-size boxes (396–448 atoms), 5 ps per trajectory, one AIMD and
+  3 MLMD replicas per seed; in-distribution for most seeds; the reference is PBE-D3(BJ) (ID-2).
+- Evidence: none yet (`results/warm300-pt-333K-<date>/` once registered).
+- Method: `docs/experiments/warm300-pt-333K.md`. Jobs: none yet. Cost: from the ledger.

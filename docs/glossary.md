@@ -23,11 +23,12 @@ One line per term.
 - **Neutral start (neutro)**: an r = 1.0 start of neutral adducts [AlCl3(urea)] (urea O-bound), as the AIMD seed r10_neut and model P4 of Carrasco-Busturia et al. 2021; no 1512-atom box yet (journal 2026-11-28).
 - **NPT relaxation**: short NPT stage that only brings the start-box pressure to plausible values; not a measurement (ADR-0016). Superseded by ADR-0019: no NPT stage.
 - **Pilot phases**: phase 1 = the first 200 ps of production, exploration, never judged; phase 2 = its extension (`prod2`), judged by the reading rule fixed between the phases (`docs/experiments/pilot-r10-T400.md`).
+- **PT event / flicker**: in one trajectory, at least 10 consecutive frames (50 fs at one frame every 5 fs) with one or more ureate or uronium; shorter stretches are flickers (`src/pt_events.py`, claim ID-3).
 - **r**: AlCl3:urea molar ratio (r = 1.3: 39 Al per 30 urea in the AIMD seed).
 - **rdf-aimd-v1**: the owner's test comparing MLMD and AIMD RDFs (`docs/rdf-references.md`).
 - **Reading rule**: question, metric, threshold and yes/no/inconclusive, fixed before the result (ADR-0013).
 - **reagentes / ionico**: the two opposite r = 1.0 start boxes: molecular (Al2Cl6 + urea) and fully ionic ([AlCl2(urea)2]+ + AlCl4-).
-- **run2r10m0**: the MACE model of this repo (run 2, round 10, committee member 0; `docs/model.md`).
+- **run2r10m0**: the earlier MACE model (run 2, round 10, committee member 0; ADR-0015), exploration record since ADR-0021 (`docs/model.md`).
 - **Setup check**: a repeat of one of Davi's MLMD with our driver and env, its RDF compared with his (`docs/experiments/setup-check-r10neut-T400.md`).
 - **Smoke-bench**: the GPU test job `src/smoke_bench.sbatch`: model and env checks, float32 vs float64, steps/s and GPU peak memory per stage on the 1512-atom box, then the driver's checkpoint/resume on `runs/smoke-driver`.
 - **Status block**: the State / Now / Later / Waiting on owner section of `CLAUDE.md` (ADR-0011).
@@ -37,5 +38,6 @@ One line per term.
 - **Thermostat check**: the test of what cools the N-H stretches under a global Bussi thermostat (`docs/experiments/thermostat-check-r10neut-T400.md`).
 - **Training density**: 1.5398 g/cm³ at r = 1.0 (L = 29.729979 Å for 1512 atoms), the density of the training data, of the AIMD and of the v2 boxes; every MLMD stage runs at it (ADR-0019).
 - **UA**: LNCC allocation unit: 1 per CPU core-hour, 100 per GPU-hour; the ledger counts a GPU job as cores + GPUs (ADR-0017).
+- **warm300** (`t333_warm300_m0`): the MACE model of this repo since ADR-0021; run2r10m0 warm-started and trained 300 epochs with 666 frames at 333 K added (`docs/model.md`).
 - **Urea scan**: `src/urea_scan.py`; per frame, the ureas free / Al-O / Al-N / Al-NO and normal / tautomer (4 H, one or more on O) / ureate / uronium, with the census radii.
 - **Urea proton transfer**: an H moves from an Al-bound urea, which becomes a ureate (3 H, bound to Al through N and O), to the O of a free urea, which becomes a uronium (5 H); H counted with the census radii (N-H, O-H < 1.37 Å). Seen only in starts with free urea (journal 2026-11-28).

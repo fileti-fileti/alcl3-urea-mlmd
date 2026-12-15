@@ -17,9 +17,10 @@ conventions only. Keep it under ~160 lines; history goes to `docs/journal.md`.
   - SDumont, account `davi.fileti` (Davi): calibration and training of the model (done).
   - SDumont, this account: MLMD (pilot, production) and its analysis. This repo.
   Files from neumann arrive through the owner (one VPN at a time): `data/inbox/` + sha256.
-- Model (fixed, ADR-0015): `run2r10m0`, `data/models/run2r10m0/alcl3_urea_run2_r10_m0.model`,
-  sha256 `ff0e4578…6e3a` (full hash and card: `docs/model.md`). Energies and forces only,
-  no stress: NPT only as a short pressure relaxation, never for production (ADR-0016).
+- Model (ADR-0021, 2026-12-15): `warm300`, `data/models/t333_warm300_m0/alcl3_urea_t333_warm300_m0.model`,
+  sha256 `91d2214d…ce58` (full hash and card: `docs/model.md`), float64. Energies and forces
+  only, no stress: NVT only (ADR-0019). Production at 333 K waits for claim ID-3.
+  Earlier model `run2r10m0` (ADR-0015): exploration record only.
 - Start boxes (r = 1.0, 1512 atoms): `data/boxes/mlmd-boxes-r1.0-v2/` (reagentes, ionico;
   sha256 checked 2026-11-24) and `data/boxes/mlmd-boxes-r1.0-neutro-v2/` (neutro; 2026-11-28);
   handoffs in `docs/handoffs/`. Use
@@ -56,7 +57,7 @@ conventions only. Keep it under ~160 lines; history goes to `docs/journal.md`.
   Give the owner the command; the owner types it.
 - **Explain commands:** git, SSH, VS Code and Claude Code commands get one line (what and
   why). Shell and Slurm: no explanation unless unusual.
-- **Same model, same census:** every run uses the model of ADR-0015 and checks its sha256
+- **Same model, same census:** every run uses the model of ADR-0021 and checks its sha256
   at start. The species census uses the neumann criterion only, so results compare with
   the AIMD: bond if d < r_i + r_j with r = Al 1.0, Cl 1.7, O 1.0, N 1.0, C 1.0, H 0.37 Å;
   Cl bonds only to Al (`extract_species.py`, SI S2.2).
@@ -156,29 +157,32 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-02 — sdumont
-- State: on SDumont and GitHub; model run2r10m0 (exploration only since ADR-0020: target 333 K,
-  training to be reformulated); boxes v2 + neutro; env `mace0316_env`; engine ASE; `massive_ou`
-  NVT at 1.5398 g/cm³ (ADR-0018/0019); pilot 400 K: reag and ion done, neutro job 11761928 running
-  since 2026-12-02 17:55 (commit 984537c); `src/urea_scan.py` (results `urea-scan-2026-11-28`); claim ID-2 pending
-  (hybrid proton-transfer check, rule fixed 2026-12-02).
+- Updated: 2026-12-15 — sdumont
+- State: on SDumont and GitHub; model warm300 (ADR-0021, float64; 333 K production waits for
+  claim ID-3), run2r10m0 exploration record; boxes r = 1.0 v2 + neutro only; env `mace0316_env`;
+  engine ASE; NVT at 1.5398 g/cm³ (ADR-0019); pilot 400 K (run2r10m0) reag, ion, neutro done
+  (neutro: no proton transfer in 200 ps); claims ID-2 (hybrid check) and ID-3 (warm300 transfer
+  at 333 K; rule fixed 2026-12-15, a_s = 0 for the 8 existing seeds) pending.
 - Now (SDumont):
-  - Neutro job 11761928 (end about 2026-12-03 07:30): urea scan of its prod, registered (no transfer expected without free urea), ledger, energy against reag and ion.
-  - Item 2 of ADR-0020 (333 K weight in training): the owner's and Davi's choices, then the request to Davi.
+  - ID-3: neumann tarball of the 7 new seeds (`docs/handoffs/2026-12-15-request-neumann-pt-events-333K.md`): check, register, a_s; then configs, a driver check on one AIMD box, job packing (ask first).
+  - Neutro energy against reag and ion (400 K pilot, exploration).
 - Later:
-  - 333 K equilibration protocol (experiment doc) once the new model exists; reading rule + ID-1 after it.
+  - 333 K equilibration protocol for the 1512-atom boxes (experiment doc) after ID-3; reading rule + ID-1 after it.
+  - float32 vs float64 check on warm300 (smoke-bench job, ADR-0021).
+  - Start boxes for r = 1.3 and 1.5 (request to neumann) once the owner's neumann check is in.
   - `docs/model.md`: 1.5398 g/cm³ is extrapolated (Carrasco-Busturia 2021 from Liu et al. 2017), not measured (diff first).
   - `bond_width.py`: report pairs beyond the cut apart and the std of intact pairs (+ test).
   - Census: `extract_species.py` (sha256) into `src/` + a test reproducing a neumann census on one AIMD frame.
-  - Backup of the model, boxes and setup-check start outside `/scratch` (60-day purge).
+  - Backup of the models (run2r10m0, warm300), boxes and setup-check start outside `/scratch` (60-day purge).
   - 450 K AIMD for the ion/ionA/ionB/mist seeds (optional, factorial design).
   - Production matrix at 333 K (r = 1.0, 1.3, 1.5; starts); GROMACS NNPot once the collaborator's numbers arrive.
 - Waiting on owner:
+  - Run the 2026-12-15 neumann request (paths T333/T400 there; numpy in `analysis`?); tarball to `data/inbox/` + its sha256.
+  - neumann box check (one `ssh` command, chat 2026-12-15): which r = 1.3 / 1.5 boxes exist there.
+  - warm300: zip sha256 on the Mac and Davi's; warm start and no 333 K active learning agreed with Davi?; where the 333 K MLMD with "spurious" transfer ran; who labelled the 787 frames; neumann handoff of the 333 K AIMD (manifest, sha256, commit).
   - Send `docs/handoffs/2026-12-02-request-neumann-hybrid-pt-check.md` to neumann; its open items: third hybrid, cost limit, DLPNO-CCSD(T) or not.
-  - Send `docs/handoffs/2026-11-28-request-neumann-aimd-333K.md` to neumann; cost of one AIMD and of one 1000 Ry label.
-  - Item 2 choices: label ratio 333:400:450 (proposal 2:1:1), frames per 333 K AIMD (~20), loss weights (proposal no), acceptance limits per category at 333 K, retrain from scratch (proposal) or fine-tune.
+  - Cost on neumann of one AIMD and of one 1000 Ry label (ADR-0020).
   - Experiments at 333 K for the paper (speciation: Raman, NMR?); is r = 1.0 liquid at room temperature?
-  - Committee check (`m1/m2_stagetwo` vs m0): ADR-0015 says "no committee"; ok for an ADR allowing one-off diagnostics?
   - Globs for the setup check, thermostat check, LAMMPS benchmark and the first phase-1 files ADR-0019 cites.
   - ADR-0019 TODO: DFT stress on a few AIMD frames (neumann).
   - `~/.bashrc` lines 97–102 (`mace_env/lib` first in `LD_LIBRARY_PATH`) break the venv on the login node: scope them to LAMMPS?
@@ -186,5 +190,5 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - `extract_species.py` from neumann (`git ls-files` in alcl3-urea finds it); does it classify ureate and uronium?
   - Backup location outside `/scratch` (e.g. `$HOME`): ok to copy ~20 MB there.
   - UA of GPU jobs: does LNCC bill the CPU cores on top of the GPU? (ADR-0017 counts both until known.)
-- Last sync — sdumont: 2026-12-02, end-of-session commit on top of 2ad118e
+- Last sync — sdumont: 2026-12-15, end-of-session commit on top of 8b4dd46
 <!-- END STATUS -->

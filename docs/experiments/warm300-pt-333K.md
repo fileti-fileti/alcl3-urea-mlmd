@@ -1,0 +1,123 @@
+# warm300 at 333 K: urea proton transfer against the AIMD (reading rule fixed 2026-12-15)
+
+Status: written by the agent on 2026-12-15. The owner approved it the same day, before any
+output existed: "ok, aprovo a ADR-0021 e a regra de leitura". The agent's question listed
+items 1–5 together: design, the thermostat exception, the event, the reading rule and missing
+data. The agent reads the answer as approval of all five. ADR-0021 is accepted and claim ID-3 is
+pending. Nothing runs until the inputs listed in How to run are in place.
+
+Origin: ADR-0020, and the warm300 card ("the test is yours";
+`docs/handoffs/2026-12-15-davi-model-warm300.md`).
+
+## Question
+At 333 K, does MLMD with warm300 show urea proton transfer (ureas with 3 or 5 H) more often than
+the PBE-D3(BJ) AIMD allows, starting from the same structures?
+
+## Design
+- Seeds: every seed with a 333 K AIMD, 15 in all.
+  - The 8 existing seeds, from Davi's read-only copy
+    `/scratch/acmes/davi.fileti/mlff-efficiency-studies/data/raw/alcl3_urea/dataset_AlCl3urea_AIMD/T333/`:
+    r10_ion, r10_mist, r13_ionA, r13_ionB, r13_mist, r15_ionA, r15_ionB, r15_mist. They are read
+    in place, with sha256 recorded, as in `results/urea-scan-2026-11-28`.
+  - The 7 new seeds (ADR-0020, neumann): r10_reag, r10_neut, r10_fora, r13_reag, r13_neut,
+    r15_reag, r15_neut. TODO(owner): their 333 K delivery (init.xyz, prod_pos.xyz, manifest with
+    sha256) through `data/inbox/`.
+- Start: each seed's 333 K AIMD `init.xyz`. For the new seeds it must equal
+  `T400/<seed>/init.xyz` (request of 2026-11-28; sha256 checked on arrival). Cubic AIMD box,
+  `pbc=True`, wrapped: r10 L = 19.581168 Å, r13 L = 19.487537 Å, r15 L = 20.550878 Å.
+- Model: warm300 (ADR-0021, sha256 `91d2214d…ce58`), float64.
+- Protocol: mirrors the AIMD (`docs/handoffs/2026-11-28-request-neumann-aimd-333K.md`) and
+  Davi's MLMD on the card.
+  - No minimisation. Maxwell-Boltzmann velocities at 333 K, zero total momentum.
+  - eq: `massive_ou`, 333 K, τ 10 fs, dt 0.5 fs, 1 ps (2000 steps).
+  - prod: `nvt` (global Bussi CSVR), 333 K, τ 100 fs, dt 0.5 fs, 5 ps (10 000 steps).
+  - Frames and thermo every 10 steps, which gives 1001 prod frames, as in the AIMD.
+  - Exception to ADR-0018 (`massive_ou` in production), for this test only: the reference AIMD
+    used global CSVR in its production (owner's ok 2026-12-15, item 2).
+- Replicas: R = 3 per seed, with RNG seeds 1, 2 and 3 (velocities and thermostat noise). That
+  makes 45 runs.
+- Census: `src/urea_scan.py` (neumann radii; an H belongs to an N or O within 1.37 Å) on every
+  prod frame, AIMD and MLMD alike, with the seed's box. The same commit is used for both.
+- Event: at least 10 consecutive prod frames (at least 50 fs) with one or more ureate (3 H or
+  fewer) or uronium (5 H or more).
+  - Shorter stretches are flickers across the 1.37 Å cut. They are reported apart.
+  - A trajectory "has an event" if it has at least one.
+  - `src/pt_events.py events` applies this to the per-frame CSV of `urea_scan.py`, and
+    `src/pt_events.py judge` applies the reading rule below. Tests:
+    `tests/test_pt_events.py`, written 2026-12-15, before any MLMD output existed (stdlib only).
+- Fair comparison: the AIMD and the MLMD share the start, box, temperature, thermostat
+  protocol, length (5 ps) and census. Every frame is counted, not the card's 101-frame subset.
+- Cost estimate: the card gives 15–17 steps/s on one V100 in float64 for 400–450 atoms (measured
+  with run2r10m0, same architecture). That makes 12–14 min per run, 9–11 GPU-h for the 45 runs,
+  or about 1.0–1.2k UA (ADR-0017, 106 UA/h). This is an estimate; the ledger gives the real
+  cost.
+
+## Reading rule (fixed 2026-12-15, owner's ok, before any MLMD output)
+- Per seed s, define:
+  - a_s = 1 if the AIMD trajectory has an event, else 0;
+  - R_s = the number of complete MLMD replicas;
+  - m_s = the number of trajectories with an event among the R_s + 1 of the seed (the AIMD plus
+    its replicas).
+- Null hypothesis: for this property warm300 behaves like PBE-D3(BJ). Then, in each seed, the
+  AIMD is one of R_s + 1 exchangeable trajectories, and given m_s,
+  P(a_s = 1) = m_s / (R_s + 1).
+- T = Σ_s a_s then follows a Poisson-binomial distribution (independent Bernoulli terms), which
+  can be computed exactly. From it:
+  - p_excess = P(T ≤ observed Σ a_s);
+  - p_deficit = P(T ≥ observed Σ a_s).
+- Outcomes:
+  - Excess (yes: warm300 transfers more than the AIMD): p_excess < 0.05.
+  - Deficit (warm300 transfers less than the AIMD): p_deficit < 0.05.
+  - Consistent (no): neither of the two, and no seed without an AIMD event has 2 or more of its
+    3 replicas with an event.
+  - Inconclusive: any other case.
+- Scale, with R = 3: a seed where all 3 replicas have an event and the AIMD has none contributes
+  a factor 1/4 to p_excess. Two such seeds alone give 1/16 ≈ 0.06; three give 1/64 ≈ 0.016. An
+  excess confined to one or two seeds therefore reads "inconclusive", never "consistent".
+- Missing data: the driver stops a replica on non-finite energy or forces, or on a pair closer
+  than 0.6 Å.
+  - A stopped replica is reported as an instability and left out (R_s drops).
+  - A seed with fewer than 2 complete replicas leaves the test.
+  - With fewer than 12 of the 15 seeds left, or 5 or more stopped replicas in all, the reading is
+    inconclusive.
+- Reported, not judged:
+  - per trajectory: the fraction of prod frames with a ureate or uronium, the tautomer frames,
+    the flickers, and the time of the first event;
+  - warm300 against Davi's run2r10m0 MLMD of the 8 existing seeds
+    (`results/urea-scan-2026-11-28`). That is a different model, so it never enters this claim
+    (ADR-0015).
+- Claim: `docs/claims.md` ID-3 (pending).
+
+## Limits (known before the result)
+- The boxes have 396–448 atoms and each trajectory lasts 5 ps, as in the AIMD. The 1512-atom
+  production at 333 K is bigger and longer, and rare events add up there; this test does not
+  certify it.
+- The test is in-distribution for most seeds: warm300 trained on frames of these AIMD. Held out
+  are `r10_fora` (by the owner) and `T333_r10_mist` (run2r10m0's test split, kept by warm300).
+- The reference is PBE-D3(BJ). Whether it is right about the transfer is ID-2 (hybrid check).
+- There is one AIMD trajectory per seed, so the test only sees an excess spread over several
+  seeds.
+
+## How to run
+- Before any MLMD run (ADR-0021, the rule, ID-3 and `src/pt_events.py` are already in place):
+  - the neumann delivery in `data/inbox/`, its sha256 checked.
+- The AIMD scans fix every a_s before any MLMD output exists, so they can run first.
+- Configs: `configs/mlmd/w300pt-r<NN>-T333-<seed>-s<k>.json`. Run dirs:
+  `runs/w300pt-r<NN>-T333-<seed>-s<k>` (for example `runs/w300pt-r10-T333-neut-s1`). Each run
+  records its commit and needs a clean tree.
+- Jobs: TODO. How to pack 45 short runs (one job running them in sequence, or one job per seed)
+  is proposed after a driver check on one AIMD box. Ask first.
+
+## AIMD reference a_s (fixed before any MLMD output)
+- Eight existing seeds, 2026-12-15: a_s = 0 for r10_ion, r10_mist, r13_ionA, r13_ionB, r13_mist,
+  r15_ionA, r15_ionB and r15_mist. Each has 1001 frames (complete), no frame with a ureate or
+  uronium, no event and no flicker.
+  - Source: `pt_events.py events` (sha256 `8bebac15…4b65`) on the registered per-frame CSVs of
+    `results/urea-scan-2026-11-28`.
+  - Davi's trajectories still match their registered sha256.
+  - Evidence: `results/w300pt-aimd333-local-2026-12-15`.
+- Seven new seeds: pending, from neumann
+  (`docs/handoffs/2026-12-15-request-neumann-pt-events-333K.md`).
+
+## Results
+- Pending.

@@ -1,0 +1,13 @@
+ M CLAUDE.md
+ M docs/claims.md
+ M docs/decisions/0015-scope-sites-model-engine.md
+ M docs/decisions/README.md
+ M docs/model.md
+ M results/cost_ledger_sdumont.csv
+?? docs/decisions/0021-model-warm300.md
+?? docs/experiments/warm300-pt-333K.md
+?? docs/handoffs/2026-12-15-davi-model-warm300.md
+?? docs/handoffs/2026-12-15-request-neumann-pt-events-333K.md
+?? results/w300pt-aimd333-local-2026-12-15/
+?? src/pt_events.py
+?? tests/test_pt_events.py

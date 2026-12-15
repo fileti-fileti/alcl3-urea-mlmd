@@ -14,6 +14,68 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+## 2026-12-15 — sdumont — warm300 arrives: ADR-0021, claim ID-3 rule fixed, neutro scanned
+- Goal: close the neutro run; receive Davi's new model; check the start boxes; fix the rule of
+  the 333 K proton-transfer test.
+- Done (all in the end-of-session commit; no job submitted):
+  - Neutro job 11761928: COMPLETED 0:0, ended 2026-12-03 07:36:09 on sdumont8083, all stages
+    done (prod 200 ps, step 400000).
+    - Ledger: 1450.0211 UA. The 400 K pilot is 4277.2766 UA over 11760903, 11760904 and
+      11761928.
+  - Urea scan of the neutro eq and prod: `results/urea-scan-neut-2026-12-15` (10 files).
+  - warm300 received from Davi, `alcl3_t333_warm300_model_2026-12-15.zip` (sha256
+    `10aafd9b…7d13`):
+    - its line in `data/inbox/SHA256SUMS`;
+    - extracted read-only to `data/models/t333_warm300_m0/`, byte-identical to the zip;
+    - model `91d2214d…ce58`, equal to the card;
+    - handoff with the card verbatim: `docs/handoffs/2026-12-15-davi-model-warm300.md`.
+    - This closes the Now task "item 2 of ADR-0020". The 333 K AIMD requested on 2026-11-28 were
+      run (card), but no neumann handoff for them reached this repo.
+  - ADR-0021: warm300 replaces run2r10m0. The model choice of 0015 is superseded, and the index,
+    `docs/model.md` and the CLAUDE.md model lines are updated.
+  - `docs/experiments/warm300-pt-333K.md`, with claim ID-3 pending.
+  - `src/pt_events.py` (events, plus the ID-3 reading rule; stdlib only) with 19 tests
+    (`tests/test_pt_events.py`). Suite: 106 tests OK, 27 skipped without numpy.
+  - a_s of the 8 existing 333 K seeds: `results/w300pt-aimd333-local-2026-12-15` (12 files).
+  - Request so the owner runs the events of the 7 new seeds on neumann:
+    `docs/handoffs/2026-12-15-request-neumann-pt-events-333K.md`. Scripts are pinned by sha256:
+    urea_scan `345611aa…`, pt_events `8bebac15…`.
+  - Boxes:
+    - SDumont has only r = 1.0: reagentes, ionico, neutro (v2; tarballs and PDBs match their
+      sha256).
+    - No 1512-atom box for r = 1.3 or 1.5 here or in any handoff.
+    - neumann cannot be reached from SDumont; the owner has the command to check it.
+- Results (exploration, no claim):
+  - Neutro: no frame with a transfer in eq (41 frames) or prod (20001 frames). No tautomer,
+    ureate or uronium at any time; all 126 ureas O-bound at the end.
+    - At most 3 free ureas; at least one in 2783 of the 20001 prod frames.
+    - Mean free ureas per 40 ps block: 0.13–0.19.
+  - The 8 existing 333 K AIMD have no PT frame, so a_s = 0 for all. Davi's 8 run2r10m0 MLMD at
+    333 K have no frame with a transfer either (`results/urea-scan-2026-11-28`).
+- Decisions (owner, 2026-12-15):
+  - Register, extract and write the handoff: "pode registrar, extrair e criar o handoff".
+  - ADR-0021 and the ID-3 rule: "ok, aprovo a ADR-0021 e a regra de leitura". Design items 1–5
+    (thermostat exception included) were asked together and are read as approved.
+  - `docs/model.md` and CLAUDE.md: "ok, pode aplicar no model.md e no CLAUDE.md".
+  - The owner runs the event scripts on neumann himself: "vou rodar os scripts no neumann e te
+    mando os JSONs".
+- Problems:
+  - The first neutro scan exited 1 with an empty log. Cause: `set -u` came before
+    `source /etc/profile`, which reads unset variables. Moved after the module load, then rerun.
+  - Both analyses ran on a dirty tree (session docs and the untracked `src/pt_events.py`). The
+    code is pinned by sha256 in each MANIFEST, with git status saved, not by commit.
+  - The card says the owner found "spurious" transfer in 333 K MLMD of run2r10m0. No such run
+    exists in this repo, and Davi's 8 show none (open item).
+  - The first zip the owner named (`alcl3_mlmd_rdf_run2round10model0_2026-11-19.zip`) was
+    run2r10m0 itself; resolved.
+  - The committee question (m1/m2 of run2r10m0) left the status block: warm300 is a single
+    model.
+  - CLAUDE.md is over its ~160-line guideline.
+- Next:
+  - The neumann tarball: check it, register it, then a_s of the 7 new seeds.
+  - ID-3 configs and a driver check on one AIMD box; propose the job packing (ask first).
+  - Neutro energy against reag and ion.
+
 ## 2026-12-02 — sdumont — Neutro running; hybrid proton-transfer check: rule fixed, request saved
 - Goal: check the neutro MLMD; prepare the hybrid-functional check of ADR-0020 item 2.
 - Done:
