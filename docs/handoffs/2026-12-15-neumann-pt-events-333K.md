@@ -30,9 +30,9 @@ registered result: `results/w300pt-aimd333-neumann-2026-12-15/README.md`.
 
 ## Differences from the request
 - The tarball came from `~/alcl3-urea/data/outbox/`, not from `~/w300pt-scan`.
-- No `init_check.txt`: the check that `T333/<seed>/init.xyz` equals `T400/<seed>/init.xyz` is
-  missing. TODO(owner): the sha256 of the 7 T333 starts on neumann, to compare with the T400
-  starts of Davi's copy (sha256 computed here on 2026-12-15):
+- No `init_check.txt`: the check that `T333/<seed>/init.xyz` equals `T400/<seed>/init.xyz` was
+  missing. Done by the owner on neumann, 2026-12-16 (`sha256sum` of the 7 T333 starts, pasted in
+  chat): all 7 equal the T400 starts of Davi's copy (sha256 computed here on 2026-12-15):
 
   | seed | T400 init.xyz sha256 |
   |---|---|

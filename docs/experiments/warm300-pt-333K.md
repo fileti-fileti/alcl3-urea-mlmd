@@ -101,15 +101,18 @@ the PBE-D3(BJ) AIMD allows, starting from the same structures?
 ## How to run
 - Before the 45 replicas (ADR-0021, the rule, ID-3, `src/pt_events.py`, every a_s and the
   neumann delivery are already in place):
-  - the T333 = T400 start check for the 7 new seeds (owner);
+  - the T333 = T400 start check for the 7 new seeds (owner; done 2026-12-16, below);
   - the driver check below.
 - The AIMD scans fix every a_s before any MLMD output exists, so they can run first.
 - Starts: `data/w300pt-starts/<seed>.init.xyz` (store, read-only, `SHA256SUMS`), copied
   2026-12-15 from Davi's copy.
   - The 8 existing seeds come from `T333/<seed>/init.xyz`, which equals `T400/<seed>/init.xyz`
     (checked).
-  - The 7 new seeds come from `T400/<seed>/init.xyz`. TODO(owner): equal to the T333 starts on
-    neumann?
+  - The 7 new seeds come from `T400/<seed>/init.xyz`. They equal the T333 starts on neumann
+    (owner's check, 2026-12-16): in `/home/eudes/alcl3-urea/runs/aimd-t333-v1/<seed>/`, every
+    input (`equil.inp`, `prod.inp`, `run_eq.inp`, `run_prod.inp`) reads `COORD_FILE_NAME
+    init.xyz`, and the sha256 of each `init.xyz` equals the T400 table of the handoff and
+    `data/w300pt-starts/SHA256SUMS` (7 of 7).
 - Configs: `configs/mlmd/w300pt/w300pt-r<NN>-T333-<seed>-s<k>.json`, 45 in all, written
   2026-12-15. They are identical except for the start, `box_A` and the RNG seed. All are
   validated by `src/mlmd.py` `load_config` (eq 2000 steps, prod 10 000 steps). Run dirs:
@@ -171,8 +174,8 @@ the PBE-D3(BJ) AIMD allows, starting from the same structures?
 - Known before the rule was fixed: per-seed counts of frames with a 3- or 5-H urea in the new
   runs (neumann frame pool, 2026-12-03; card section 8). They are AIMD counts, not MLMD
   outcomes.
-- Open before the MLMD starts: TODO(owner): the T333 `init.xyz` of the 7 new seeds equal to the
-  T400 starts used here (sha256 table in the handoff).
+- T333 starts of the 7 new seeds: equal to the T400 starts used here (owner's neumann check,
+  2026-12-16; see How to run).
 
 ## Results
 - Reading: pending, after the second batch (`pt_events.py judge` on the 15 seeds).
