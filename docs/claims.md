@@ -27,15 +27,22 @@ ID-1 is reserved for the pilot (`docs/experiments/pilot-r10-T400.md`).
 - Method: `docs/experiments/hybrid-pt-check.md`. Jobs: on neumann. Cost: neumann's, not in this
   ledger.
 
-### ID-3. Does warm300 show urea proton transfer at 333 K beyond what the PBE-D3(BJ) AIMD allows, from the same starts? (pending)
+### ID-3. Does warm300 show urea proton transfer at 333 K beyond what the PBE-D3(BJ) AIMD allows, from the same starts? (final, negative)
 - Rule, fixed before the result (2026-12-15, owner's "ok"): `docs/experiments/warm300-pt-333K.md`,
   Reading rule.
-- Numbers: none yet.
-- Reading: none yet.
+- Numbers (`judge/judge.log`): 15 seeds in the test, 45 complete replicas, 0 stopped. a_s = 1
+  for r10_fora, r10_reag, r13_reag and r15_reag, with 0, 2, 3 and 1 of 3 replicas with an event
+  (m_s = 1, 3, 4, 2). The other 11 seeds: a_s = 0 and no replica with an event. T observed = 4;
+  p_excess = 1; p_deficit = 0.09375.
+- Reading: consistent. warm300 shows no urea proton transfer beyond the AIMD in this test (and
+  no deficit at the 0.05 level). Read 2026-12-16, rule unchanged.
 - Limits: 15 seeds at 333 K in AIMD-size boxes (396–448 atoms), 5 ps per trajectory, one AIMD and
   3 MLMD replicas per seed; in-distribution for most seeds; the reference is PBE-D3(BJ) (ID-2).
-- Evidence: none yet (`results/warm300-pt-333K-<date>/` once registered); first batch scanned:
-  `results/w300pt-mlmd333-b1-2026-12-16`.
+  One AIMD per seed: only an excess spread over several seeds can show. Run at 0.5 fs with real
+  masses: it does not certify the production protocol of ADR-0022 (1 fs, D mass for H).
+- Evidence: `results/w300pt-mlmd333-b2-2026-12-16/judge/` (`judge.log` is the table,
+  `inputs.txt` the 60 event files); `results/w300pt-mlmd333-b1-2026-12-16`;
+  `results/w300pt-aimd333-local-2026-12-15`; `results/w300pt-aimd333-neumann-2026-12-15`.
 - Method: `docs/experiments/warm300-pt-333K.md`. Jobs: 11788416–11788439 (first batch, 24
-  replicas); 11788923–11788940 (second batch, 18 of 21 replicas, submitted 2026-12-16);
-  r15_neut s1–s3 not yet submitted. Cost: from the ledger.
+  replicas); 11788923–11788940 and 11789585–11789587 (second batch, 21 replicas). Cost:
+  first batch 440.8128 UA (ledger); second batch 396.8817 UA (sacct; ledger at end-session).

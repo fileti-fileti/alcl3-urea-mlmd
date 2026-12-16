@@ -1,0 +1,24 @@
+{
+ "csv": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan-b2/out/w300pt-r15-T333-reag-s1.prod.csv",
+ "seed": "r15_reag",
+ "kind": "mlmd",
+ "replica": 1,
+ "expect_frames": 1001,
+ "frames": 1001,
+ "min_frames": 10,
+ "pt_frames": 1001,
+ "pt_fraction": 1.0,
+ "tautomer_frames": 0,
+ "events": [
+  [
+   0,
+   1000
+  ]
+ ],
+ "n_events": 1,
+ "has_event": true,
+ "first_event_frame": 0,
+ "flickers": 0,
+ "flicker_frames": 0,
+ "complete": true
+}

@@ -1,0 +1,23 @@
+start 2026-12-16T14:50:02-03:00 commit 859fd7d99dc5ec15e3bc6268ed859c8b4eb211e1 urea_scan 345611aa6aa96d0672e78e60be23a71cd2c44d3a4b5c4e50b4235761428c7835 pt_events 8bebac151a5a6876e0cba4dcbafbd79af5d638facf1be8d94d2836aebf984b65
+done w300pt-r10-T333-reag-s1 14:50:04
+done w300pt-r10-T333-reag-s2 14:50:07
+done w300pt-r10-T333-reag-s3 14:50:09
+done w300pt-r10-T333-neut-s1 14:50:12
+done w300pt-r10-T333-neut-s2 14:50:15
+done w300pt-r10-T333-neut-s3 14:50:18
+done w300pt-r10-T333-fora-s1 14:50:21
+done w300pt-r10-T333-fora-s2 14:50:23
+done w300pt-r10-T333-fora-s3 14:50:26
+done w300pt-r13-T333-reag-s1 14:50:28
+done w300pt-r13-T333-reag-s2 14:50:30
+done w300pt-r13-T333-reag-s3 14:50:31
+done w300pt-r13-T333-neut-s1 14:50:33
+done w300pt-r13-T333-neut-s2 14:50:35
+done w300pt-r13-T333-neut-s3 14:50:37
+done w300pt-r15-T333-reag-s1 14:50:39
+done w300pt-r15-T333-reag-s2 14:50:41
+done w300pt-r15-T333-reag-s3 14:50:44
+done w300pt-r15-T333-neut-s1 14:50:46
+done w300pt-r15-T333-neut-s2 14:50:48
+done w300pt-r15-T333-neut-s3 14:50:50
+end 2026-12-16T14:50:50-03:00; outputs: 21 events json

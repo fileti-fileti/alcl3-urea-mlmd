@@ -1,0 +1,170 @@
+{
+ "rule": "docs/experiments/warm300-pt-333K.md",
+ "alpha": 0.05,
+ "params": {
+  "replicas_planned": 3,
+  "seeds_planned": 15,
+  "min_seeds": 12,
+  "max_stopped": 5
+ },
+ "seeds": [
+  {
+   "seed": "r10_fora",
+   "a": 1,
+   "R": 3,
+   "stopped": 0,
+   "replica_events": 0,
+   "m": 1,
+   "in_test": true,
+   "p_event": 0.25
+  },
+  {
+   "seed": "r10_ion",
+   "a": 0,
+   "R": 3,
+   "stopped": 0,
+   "replica_events": 0,
+   "m": 0,
+   "in_test": true,
+   "p_event": 0.0
+  },
+  {
+   "seed": "r10_mist",
+   "a": 0,
+   "R": 3,
+   "stopped": 0,
+   "replica_events": 0,
+   "m": 0,
+   "in_test": true,
+   "p_event": 0.0
+  },
+  {
+   "seed": "r10_neut",
+   "a": 0,
+   "R": 3,
+   "stopped": 0,
+   "replica_events": 0,
+   "m": 0,
+   "in_test": true,
+   "p_event": 0.0
+  },
+  {
+   "seed": "r10_reag",
+   "a": 1,
+   "R": 3,
+   "stopped": 0,
+   "replica_events": 2,
+   "m": 3,
+   "in_test": true,
+   "p_event": 0.75
+  },
+  {
+   "seed": "r13_ionA",
+   "a": 0,
+   "R": 3,
+   "stopped": 0,
+   "replica_events": 0,
+   "m": 0,
+   "in_test": true,
+   "p_event": 0.0
+  },
+  {
+   "seed": "r13_ionB",
+   "a": 0,
+   "R": 3,
+   "stopped": 0,
+   "replica_events": 0,
+   "m": 0,
+   "in_test": true,
+   "p_event": 0.0
+  },
+  {
+   "seed": "r13_mist",
+   "a": 0,
+   "R": 3,
+   "stopped": 0,
+   "replica_events": 0,
+   "m": 0,
+   "in_test": true,
+   "p_event": 0.0
+  },
+  {
+   "seed": "r13_neut",
+   "a": 0,
+   "R": 3,
+   "stopped": 0,
+   "replica_events": 0,
+   "m": 0,
+   "in_test": true,
+   "p_event": 0.0
+  },
+  {
+   "seed": "r13_reag",
+   "a": 1,
+   "R": 3,
+   "stopped": 0,
+   "replica_events": 3,
+   "m": 4,
+   "in_test": true,
+   "p_event": 1.0
+  },
+  {
+   "seed": "r15_ionA",
+   "a": 0,
+   "R": 3,
+   "stopped": 0,
+   "replica_events": 0,
+   "m": 0,
+   "in_test": true,
+   "p_event": 0.0
+  },
+  {
+   "seed": "r15_ionB",
+   "a": 0,
+   "R": 3,
+   "stopped": 0,
+   "replica_events": 0,
+   "m": 0,
+   "in_test": true,
+   "p_event": 0.0
+  },
+  {
+   "seed": "r15_mist",
+   "a": 0,
+   "R": 3,
+   "stopped": 0,
+   "replica_events": 0,
+   "m": 0,
+   "in_test": true,
+   "p_event": 0.0
+  },
+  {
+   "seed": "r15_neut",
+   "a": 0,
+   "R": 3,
+   "stopped": 0,
+   "replica_events": 0,
+   "m": 0,
+   "in_test": true,
+   "p_event": 0.0
+  },
+  {
+   "seed": "r15_reag",
+   "a": 1,
+   "R": 3,
+   "stopped": 0,
+   "replica_events": 1,
+   "m": 2,
+   "in_test": true,
+   "p_event": 0.5
+  }
+ ],
+ "seeds_in_test": 15,
+ "stopped_total": 0,
+ "missing_data_inconclusive": false,
+ "t_obs": 4,
+ "p_excess": 1.0,
+ "p_deficit": 0.09375,
+ "flagged_seeds": [],
+ "outcome": "consistent"
+}

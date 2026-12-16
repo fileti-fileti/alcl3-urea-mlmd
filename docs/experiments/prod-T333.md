@@ -21,6 +21,7 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
 ## Gates (all open before phase 1 is submitted)
 - Claim ID-3 read "consistent" (ADR-0021). Any other reading goes to the owner (and Davi)
   first.
+  - Open: ID-3 read "consistent" on 2026-12-16 (`docs/claims.md`).
 - dt and H mass fixed by the dt check (`dt-check-r15reag-T333.md`). If they differ from
   ADR-0018/0019 (0.5 fs, real masses), an ADR comes first.
   - Closed 2026-12-16 by ADR-0022: dt 1 fs with H at the D mass. The dt check read

@@ -153,7 +153,8 @@ the PBE-D3(BJ) AIMD allows, starting from the same structures?
     - 18 replicas submitted 2026-12-16 (owner: "ok, pode submeter os 18 do ID-3"): jobs
       11788923–11788940, s1–s3 of r10_reag, r10_neut, r10_fora, r13_reag, r13_neut and r15_reag,
       in that order.
-    - r15_neut s1–s3 wait for free slots under the limit of 24 submitted jobs.
+    - r15_neut s1–s3 submitted 2026-12-16 once the queue had room (owner: "ok, pode dar push e
+      submeter os 3 r15_neut"): jobs 11789585–11789587.
 
 ## AIMD reference a_s (fixed before any MLMD output)
 - Eight existing seeds, 2026-12-15: a_s = 0 for r10_ion, r10_mist, r13_ionA, r13_ionB, r13_mist,
@@ -186,7 +187,7 @@ the PBE-D3(BJ) AIMD allows, starting from the same structures?
   2026-12-16; see How to run).
 
 ## Results
-- Reading: pending, after the second batch (`pt_events.py judge` on the 15 seeds).
+- Reading (2026-12-16, rule as fixed): **consistent**. See Reading below.
 - First batch (8 existing seeds, 24 replicas), reported per trajectory, not judged:
   - Jobs 11788416–11788439: all COMPLETED 0:0 (ended 2026-12-15 21:36–23:44), all stages done,
     no stopped replica; 1001 prod frames each. Cost 440.8128 UA (ledger).
@@ -196,3 +197,39 @@ the PBE-D3(BJ) AIMD allows, starting from the same structures?
     With a_s = 0 for these 8 seeds, m_s = 0 for each.
   - Evidence: `results/w300pt-mlmd333-b1-2026-12-16` (124 files; `MANIFEST.tsv`,
     `out/*.events.json`).
+- Second batch (7 new seeds, 21 replicas), reported per trajectory:
+  - Jobs 11788923–11788940 and 11789585–11789587: all COMPLETED 0:0, all stages done, no
+    stopped replica; 1001 prod frames each. Cost 396.8817 UA (sacct; ledger at end-session).
+  - Same scan and hashes as the first batch (`runs/w300pt-mlmd-scan-b2/run_scan.sh`, a copy
+    that differs only in its output dir), run 2026-12-16 at commit `859fd7d`, clean tree.
+  - Replicas with any ureate or uronium frame (frames 5 fs apart):
+    - r10_reag: s1 1 event, 793 PT frames, first event at frame 210, 3 tautomer frames, 1
+      flicker; s2 2 events, 754 PT frames, first at frame 134; s3 no event, 1 PT frame (1
+      flicker).
+    - r13_reag: s1–s3 1 event each, PT in all 1001 frames from frame 0; tautomer frames 1, 194
+      and 0.
+    - r15_reag: s1 1 event, PT in all 1001 frames from frame 0; s2 no event, 7 PT frames (1
+      flicker); s3 none.
+  - The 12 replicas of r10_neut, r10_fora, r13_neut and r15_neut: 0 events, 0 PT frames, 0
+    tautomer frames, 0 flickers.
+  - Evidence: `results/w300pt-mlmd333-b2-2026-12-16` (112 files; `MANIFEST.tsv`,
+    `out/*.events.json`, `judge/`).
+- Reading: `pt_events.py judge` (`8bebac15…4b65`) on 60 event files
+  (`judge/inputs.txt`): the AIMD of the 8 existing seeds from
+  `results/w300pt-aimd333-local-2026-12-15`, of the 7 new seeds from
+  `results/w300pt-aimd333-neumann-2026-12-15`, and the 45 replicas. Defaults of the rule
+  (3 replicas and 15 seeds planned, at least 12 seeds, fewer than 5 stopped).
+
+  | seed | a_s | R_s | replicas with an event | m_s | P(a_s = 1) |
+  |---|---|---|---|---|---|
+  | r10_fora | 1 | 3 | 0 | 1 | 0.250 |
+  | r10_reag | 1 | 3 | 2 | 3 | 0.750 |
+  | r13_reag | 1 | 3 | 3 | 4 | 1.000 |
+  | r15_reag | 1 | 3 | 1 | 2 | 0.500 |
+  | the other 11 seeds | 0 | 3 | 0 | 0 | 0.000 |
+
+  - 15 seeds in the test, 0 stopped replicas. T observed = 4; p_excess = 1; p_deficit =
+    0.09375 (= 0.25 × 0.75 × 1 × 0.5). No seed with a_s = 0 has a replica with an event.
+  - Outcome: **consistent** (no excess, no deficit at 0.05). Claim ID-3 reads "no".
+  - Limit added after the dt check (ADR-0022): ID-3 ran at 0.5 fs with the real H mass. It does
+    not certify the production protocol (1 fs, D mass for H).

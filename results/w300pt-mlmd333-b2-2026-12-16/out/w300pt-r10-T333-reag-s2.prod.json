@@ -1,0 +1,135 @@
+{
+ "traj": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-r10-T333-reag-s2/prod.xyz",
+ "box_A": 19.581168,
+ "ureas": 36,
+ "partial_last_frame": false,
+ "frames": 1001,
+ "frames_with_transfer": 754,
+ "first_transfer_frame": 134,
+ "max": {
+  "free": 23,
+  "al_O": 16,
+  "al_N": 4,
+  "al_NO": 2,
+  "normal": 36,
+  "tautomer": 0,
+  "ureate": 2,
+  "uronium": 2,
+  "h_on_O": 2,
+  "orphan_NO": 0,
+  "unbonded_H": 0
+ },
+ "first": {
+  "free": 22,
+  "al_O": 13,
+  "al_N": 1,
+  "al_NO": 0,
+  "normal": 36,
+  "tautomer": 0,
+  "ureate": 0,
+  "uronium": 0,
+  "h_on_O": 0,
+  "orphan_NO": 0,
+  "unbonded_H": 0
+ },
+ "last": {
+  "free": 18,
+  "al_O": 15,
+  "al_N": 2,
+  "al_NO": 1,
+  "normal": 34,
+  "tautomer": 0,
+  "ureate": 1,
+  "uronium": 1,
+  "h_on_O": 1,
+  "orphan_NO": 0,
+  "unbonded_H": 0
+ },
+ "blocks": [
+  {
+   "first_frame": 0,
+   "last_frame": 200,
+   "mean": {
+    "free": 21.199004975124378,
+    "al_O": 13.676616915422885,
+    "al_N": 0.9203980099502488,
+    "al_NO": 0.20398009950248755,
+    "normal": 35.78109452736319,
+    "tautomer": 0.0,
+    "ureate": 0.10945273631840796,
+    "uronium": 0.10945273631840796,
+    "h_on_O": 0.10945273631840796,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 201,
+   "last_frame": 400,
+   "mean": {
+    "free": 19.47,
+    "al_O": 14.505,
+    "al_N": 1.12,
+    "al_NO": 0.905,
+    "normal": 34.68,
+    "tautomer": 0.0,
+    "ureate": 0.66,
+    "uronium": 0.66,
+    "h_on_O": 0.66,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 401,
+   "last_frame": 600,
+   "mean": {
+    "free": 18.445,
+    "al_O": 14.925,
+    "al_N": 1.425,
+    "al_NO": 1.205,
+    "normal": 34.0,
+    "tautomer": 0.0,
+    "ureate": 1.0,
+    "uronium": 1.0,
+    "h_on_O": 1.0,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 601,
+   "last_frame": 800,
+   "mean": {
+    "free": 17.73,
+    "al_O": 15.62,
+    "al_N": 1.47,
+    "al_NO": 1.18,
+    "normal": 33.97,
+    "tautomer": 0.0,
+    "ureate": 1.015,
+    "uronium": 1.015,
+    "h_on_O": 1.015,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 801,
+   "last_frame": 1000,
+   "mean": {
+    "free": 17.82,
+    "al_O": 15.32,
+    "al_N": 1.62,
+    "al_NO": 1.24,
+    "normal": 33.56,
+    "tautomer": 0.0,
+    "ureate": 1.22,
+    "uronium": 1.22,
+    "h_on_O": 1.22,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  }
+ ]
+}
