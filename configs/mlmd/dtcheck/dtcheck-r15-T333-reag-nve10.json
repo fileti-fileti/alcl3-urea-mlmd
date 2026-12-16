@@ -1,0 +1,36 @@
+{
+ "description": "dt check nve10 (docs/experiments/dt-check-r15reag-T333.md): warm300 on r15_reag at 333 K; eq massive_ou 333 K tau 10 fs, dt 0.5 fs, 1 ps; prod NVE 20 ps at dt 1.0 fs, real masses; thermo and frames every 5 fs.",
+ "model": {
+  "path": "data/models/t333_warm300_m0/alcl3_urea_t333_warm300_m0.model",
+  "sha256": "91d2214d50a4bb31a338b9e943aba5648044d5ceccecea6e79293f71313cce58"
+ },
+ "dtype": "float64",
+ "structure": {
+  "path": "data/w300pt-starts/r15_reag.init.xyz",
+  "box_A": 20.550878
+ },
+ "seed": 1,
+ "min_distance_A": 0.6,
+ "check_every": 5,
+ "ckpt_every": 2000,
+ "stages": [
+  {
+   "name": "eq",
+   "kind": "massive_ou",
+   "dt_fs": 0.5,
+   "ps": 1.0,
+   "T_K": 333,
+   "taut_fs": 10,
+   "thermo_every": 10,
+   "dump_every": 0
+  },
+  {
+   "name": "prod",
+   "kind": "nve",
+   "dt_fs": 1.0,
+   "ps": 20.0,
+   "thermo_every": 5,
+   "dump_every": 5
+  }
+ ]
+}
