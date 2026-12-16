@@ -1,0 +1,28 @@
+{
+  "name": "pilot-r10-t400-energy-2026-12-16",
+  "registered_at": "2026-12-16T08:51:12+00:00",
+  "machine": "sdumont",
+  "hostname": "sdumont17",
+  "repo_commit": "6d1d2904ed0054c9a514a5ff1f50465becddee06",
+  "source_dir": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/pilot-r10-T400-energy",
+  "patterns": [
+    "energy.py",
+    "energy.txt"
+  ],
+  "files": [
+    {
+      "path": "energy.py",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/pilot-r10-T400-energy/energy.py",
+      "sha256": "40459a3270e44a9f4044815297e0f341cb0c2ae4d3a67ccaa1c99efdf70ecb7a",
+      "bytes": 4477,
+      "source_mtime": "2026-12-16T08:47:48+00:00"
+    },
+    {
+      "path": "energy.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/pilot-r10-T400-energy/energy.txt",
+      "sha256": "c6071e38eb58f8d5c4e0e3f6abfad8101ef5422c89e4f3aade423b5efbd7b6bd",
+      "bytes": 1703,
+      "source_mtime": "2026-12-16T08:47:52+00:00"
+    }
+  ]
+}

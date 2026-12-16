@@ -14,6 +14,62 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+## 2026-12-16 — sdumont — ID-3 first batch scanned (no event); pilot energy readout
+- Goal: check and scan the 24 ID-3 replicas of the first batch; neutro energy against reag and
+  ion (400 K pilot, exploration); `docs/model.md` density note.
+- Done:
+  - First batch, jobs 11788416–11788439: all COMPLETED 0:0, ended 2026-12-15 21:36–23:44; every
+    `mlmd.log` ends "all stages done"; 1001 prod frames each.
+  - `urea_scan.py` + `pt_events.py events` on the 24 prods (`runs/w300pt-mlmd-scan/run_scan.sh`,
+    2026-12-16, commit `6d1d290`, clean tree). The script refuses any `urea_scan.py` other than
+    `345611aa…7835` (the AIMD scan of 2026-11-28) and any `pt_events.py` other than
+    `8bebac15…4b65` (sent to neumann). Registered as `results/w300pt-mlmd333-b1-2026-12-16`
+    (124 files).
+  - Ledger: 24 rows added (3 ended jobs of `pb-mace-store` skipped); `cost_ledger.py sum`: 440.8128
+    UA over the 24 jobs.
+  - Pilot energy (`runs/pilot-r10-T400-energy/energy.py`, stdlib): registered as
+    `results/pilot-r10-t400-energy-2026-12-16`. The script checks that the three runs share
+    model sha256 (run2r10m0), float32, L = 29.729979 Å, stages and composition (1512 atoms,
+    126 AlCl3 units).
+  - `docs/model.md`, Limits: origin of the 333 K density per r (r = 1.0 extrapolated, r = 1.5
+    measured, r = 1.3 source TODO).
+  - `docs/claims.md` ID-3: jobs and first-batch evidence; experiment doc: first-batch results.
+- Results:
+  - ID-3 first batch (reported, not judged): every replica of the 8 existing seeds has 0
+    events, 0 frames with a ureate or uronium, 0 tautomer frames and 0 flickers, so m_s = 0 for
+    all 8 (a_s = 0 for all 8). Cost 18.4 UA per replica on average (estimate was ~25).
+  - Pilot 400 K (exploration, no claim), E_pot over prod 100–200 ps, mean ± SE of 5 blocks of
+    20 ps (10 blocks of 10 ps):
+    - reag −312953.34 ± 0.57 (0.39) eV; ion −312986.52 ± 0.09 (0.12) eV; neut −312987.05 ±
+      0.21 (0.15) eV. T 399.50, 400.21, 400.21 K; p 3897, 4119, 4190 bar.
+    - neut − ion −0.53 ± 0.24 eV/box (−0.35 ± 0.16 meV/atom); neut − reag −33.71 ± 0.60 eV/box
+      (−22.30 ± 0.40 meV/atom); ion − reag −33.18 ± 0.58 eV/box.
+    - reag still falling: 20-ps block means from −312921.38 (0–20 ps) to −312954.77 eV
+      (180–200 ps), −0.60 eV over the last two blocks; its SE understates the error. From 40 ps
+      on, the 20-ps block means of ion span 0.62 eV and those of neut 1.83 eV.
+    - Potential energy only (not free energy); equal energy does not mean equal speciation.
+- Decisions (owner, 2026-12-16):
+  - Scan the first batch: "ok, pode rodar o urea_scan e pt_events".
+  - Register (name `w300pt-mlmd333-b1-2026-12-16`, proposed by the agent) and charge the
+    ledger: "ok, pode registrar e lançar no ledger".
+  - Neutro energy first: "Começa com o item 4"; register it: "ok, pode registrar o item 4".
+  - `docs/model.md`: "pode corrigir o model.md, mostra o diff", then "ok, pode aplicar no
+    model.md".
+- Problems:
+  - First run of the scan over 23 replicas: every replica failed, no output. Root cause: `ls`
+    is aliased to `ls --color=auto -hF` in the agent's shell, so the run names carried a
+    trailing `/` and the output paths were invalid. The 24 bad `MANIFEST.tsv` rows were removed;
+    the failed attempt stays in `run.log`. Fix: strip a trailing `/` in the script; use
+    `command ls`.
+  - `mv` is aliased to `mv -i`: a `mv` waited on a prompt and the agent stopped its own task
+    after 600 s. Fix: `command mv -f` on the agent's own files.
+- Next:
+  - Owner: on neumann, the `COORD_FILE_NAME` grep + `sha256sum` of the 7 T333 starts in
+    `/home/eudes/alcl3-urea/runs/aimd-t333-v1/<seed>/` (command in chat 2026-12-16; path from
+    the delivery's `export/*.EXPORT.json`).
+  - If they equal the T400 starts: prepare and submit the 21 replicas (ask first), then
+    `pt_events.py judge` on the 15 seeds and the ID-3 reading.
+
 ## 2026-12-15 — sdumont — ID-3: AIMD reference complete, driver check passed, 24 replicas submitted
 - Goal: receive the neumann events of the 7 new 333 K seeds; write the ID-3 configs; check the
   driver; submit the first replicas.

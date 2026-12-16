@@ -1,0 +1,19 @@
+{
+ "csv": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r15-T333-ionA-s3.prod.csv",
+ "seed": "r15_ionA",
+ "kind": "mlmd",
+ "replica": 3,
+ "expect_frames": 1001,
+ "frames": 1001,
+ "min_frames": 10,
+ "pt_frames": 0,
+ "pt_fraction": 0.0,
+ "tautomer_frames": 0,
+ "events": [],
+ "n_events": 0,
+ "has_event": false,
+ "first_event_frame": null,
+ "flickers": 0,
+ "flicker_frames": 0,
+ "complete": true
+}

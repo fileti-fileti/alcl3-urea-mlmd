@@ -1,0 +1,78 @@
+start 2026-12-16T05:31:11-03:00 commit 6d1d2904ed0054c9a514a5ff1f50465becddee06 urea_scan 345611aa6aa96d0672e78e60be23a71cd2c44d3a4b5c4e50b4235761428c7835 pt_events 8bebac151a5a6876e0cba4dcbafbd79af5d638facf1be8d94d2836aebf984b65
+done w300pt-r10-T333-ion-s1 05:31:20
+end 2026-12-16T05:31:20-03:00; outputs: 1 events json
+start 2026-12-16T05:31:25-03:00 commit 6d1d2904ed0054c9a514a5ff1f50465becddee06 urea_scan 345611aa6aa96d0672e78e60be23a71cd2c44d3a4b5c4e50b4235761428c7835 pt_events 8bebac151a5a6876e0cba4dcbafbd79af5d638facf1be8d94d2836aebf984b65
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r10-T333-ion-s1/.scan.log: No such file or directory
+FAILED w300pt-r10-T333-ion-s1/ urea_scan (see out/w300pt-r10-T333-ion-s1/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r10-T333-ion-s2/.scan.log: No such file or directory
+FAILED w300pt-r10-T333-ion-s2/ urea_scan (see out/w300pt-r10-T333-ion-s2/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r10-T333-ion-s3/.scan.log: No such file or directory
+FAILED w300pt-r10-T333-ion-s3/ urea_scan (see out/w300pt-r10-T333-ion-s3/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r10-T333-mist-s1/.scan.log: No such file or directory
+FAILED w300pt-r10-T333-mist-s1/ urea_scan (see out/w300pt-r10-T333-mist-s1/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r10-T333-mist-s2/.scan.log: No such file or directory
+FAILED w300pt-r10-T333-mist-s2/ urea_scan (see out/w300pt-r10-T333-mist-s2/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r10-T333-mist-s3/.scan.log: No such file or directory
+FAILED w300pt-r10-T333-mist-s3/ urea_scan (see out/w300pt-r10-T333-mist-s3/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r13-T333-ionA-s1/.scan.log: No such file or directory
+FAILED w300pt-r13-T333-ionA-s1/ urea_scan (see out/w300pt-r13-T333-ionA-s1/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r13-T333-ionA-s2/.scan.log: No such file or directory
+FAILED w300pt-r13-T333-ionA-s2/ urea_scan (see out/w300pt-r13-T333-ionA-s2/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r13-T333-ionA-s3/.scan.log: No such file or directory
+FAILED w300pt-r13-T333-ionA-s3/ urea_scan (see out/w300pt-r13-T333-ionA-s3/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r13-T333-ionB-s1/.scan.log: No such file or directory
+FAILED w300pt-r13-T333-ionB-s1/ urea_scan (see out/w300pt-r13-T333-ionB-s1/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r13-T333-ionB-s2/.scan.log: No such file or directory
+FAILED w300pt-r13-T333-ionB-s2/ urea_scan (see out/w300pt-r13-T333-ionB-s2/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r13-T333-ionB-s3/.scan.log: No such file or directory
+FAILED w300pt-r13-T333-ionB-s3/ urea_scan (see out/w300pt-r13-T333-ionB-s3/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r13-T333-mist-s1/.scan.log: No such file or directory
+FAILED w300pt-r13-T333-mist-s1/ urea_scan (see out/w300pt-r13-T333-mist-s1/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r13-T333-mist-s2/.scan.log: No such file or directory
+FAILED w300pt-r13-T333-mist-s2/ urea_scan (see out/w300pt-r13-T333-mist-s2/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r13-T333-mist-s3/.scan.log: No such file or directory
+FAILED w300pt-r13-T333-mist-s3/ urea_scan (see out/w300pt-r13-T333-mist-s3/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r15-T333-ionA-s1/.scan.log: No such file or directory
+FAILED w300pt-r15-T333-ionA-s1/ urea_scan (see out/w300pt-r15-T333-ionA-s1/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r15-T333-ionA-s2/.scan.log: No such file or directory
+FAILED w300pt-r15-T333-ionA-s2/ urea_scan (see out/w300pt-r15-T333-ionA-s2/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r15-T333-ionA-s3/.scan.log: No such file or directory
+FAILED w300pt-r15-T333-ionA-s3/ urea_scan (see out/w300pt-r15-T333-ionA-s3/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r15-T333-ionB-s1/.scan.log: No such file or directory
+FAILED w300pt-r15-T333-ionB-s1/ urea_scan (see out/w300pt-r15-T333-ionB-s1/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r15-T333-ionB-s2/.scan.log: No such file or directory
+FAILED w300pt-r15-T333-ionB-s2/ urea_scan (see out/w300pt-r15-T333-ionB-s2/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r15-T333-ionB-s3/.scan.log: No such file or directory
+FAILED w300pt-r15-T333-ionB-s3/ urea_scan (see out/w300pt-r15-T333-ionB-s3/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r15-T333-mist-s1/.scan.log: No such file or directory
+FAILED w300pt-r15-T333-mist-s1/ urea_scan (see out/w300pt-r15-T333-mist-s1/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r15-T333-mist-s2/.scan.log: No such file or directory
+FAILED w300pt-r15-T333-mist-s2/ urea_scan (see out/w300pt-r15-T333-mist-s2/.scan.log)
+runs/w300pt-mlmd-scan/run_scan.sh: line 31: /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/w300pt-mlmd-scan/out/w300pt-r15-T333-mist-s3/.scan.log: No such file or directory
+FAILED w300pt-r15-T333-mist-s3/ urea_scan (see out/w300pt-r15-T333-mist-s3/.scan.log)
+end 2026-12-16T05:31:27-03:00; outputs: 1 events json
+start 2026-12-16T05:41:59-03:00 commit 6d1d2904ed0054c9a514a5ff1f50465becddee06 urea_scan 345611aa6aa96d0672e78e60be23a71cd2c44d3a4b5c4e50b4235761428c7835 pt_events 8bebac151a5a6876e0cba4dcbafbd79af5d638facf1be8d94d2836aebf984b65
+done w300pt-r10-T333-ion-s2 05:42:01
+done w300pt-r10-T333-ion-s3 05:42:03
+done w300pt-r10-T333-mist-s1 05:42:05
+done w300pt-r10-T333-mist-s2 05:42:07
+done w300pt-r10-T333-mist-s3 05:42:09
+done w300pt-r13-T333-ionA-s1 05:42:11
+done w300pt-r13-T333-ionA-s2 05:42:12
+done w300pt-r13-T333-ionA-s3 05:42:14
+done w300pt-r13-T333-ionB-s1 05:42:16
+done w300pt-r13-T333-ionB-s2 05:42:17
+done w300pt-r13-T333-ionB-s3 05:42:19
+done w300pt-r13-T333-mist-s1 05:42:21
+done w300pt-r13-T333-mist-s2 05:42:22
+done w300pt-r13-T333-mist-s3 05:42:24
+done w300pt-r15-T333-ionA-s1 05:42:26
+done w300pt-r15-T333-ionA-s2 05:42:28
+done w300pt-r15-T333-ionA-s3 05:42:30
+done w300pt-r15-T333-ionB-s1 05:42:32
+done w300pt-r15-T333-ionB-s2 05:42:33
+done w300pt-r15-T333-ionB-s3 05:42:35
+done w300pt-r15-T333-mist-s1 05:42:43
+done w300pt-r15-T333-mist-s2 05:42:45
+done w300pt-r15-T333-mist-s3 05:42:47
+end 2026-12-16T05:42:47-03:00; outputs: 24 events json

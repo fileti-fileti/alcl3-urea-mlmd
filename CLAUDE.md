@@ -157,22 +157,20 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-15 — sdumont
+- Updated: 2026-12-16 — sdumont
 - State: on SDumont and GitHub; model warm300 (ADR-0021, float64; 333 K production waits for
   claim ID-3), run2r10m0 exploration record; boxes r = 1.0 v2 + neutro only; env `mace0316_env`;
-  engine ASE; NVT at 1.5398 g/cm³ (ADR-0019); pilot 400 K (run2r10m0) reag, ion, neutro done
-  (neutro: no proton transfer in 200 ps); claims ID-2 (hybrid check) and ID-3 (warm300 transfer
-  at 333 K; rule fixed 2026-12-15, a_s known for all 15 seeds, driver check passed) pending.
+  engine ASE; NVT at 1.5398 g/cm³ (ADR-0019, extrapolated density); pilot 400 K (run2r10m0) reag,
+  ion, neutro done (neutro: no proton transfer in 200 ps; energy readout registered); claims ID-2
+  (hybrid check) and ID-3 (warm300 transfer at 333 K; rule fixed 2026-12-15; first batch of 24
+  replicas done and scanned, second batch of 21 not submitted) pending.
 - Now (SDumont):
-  - ID-3 first batch, jobs 11788416–11788439 (24 replicas, 8 existing seeds): exit codes, 1001 prod frames, `urea_scan` + `pt_events events`, register, ledger.
   - ID-3 second batch (21 replicas, 7 new seeds): prepare and submit after the owner's T333 = T400 start check (ask first).
   - ID-3 reading: `pt_events.py judge` on the 15 seeds, apply the fixed rule in `docs/claims.md`.
-  - Neutro energy against reag and ion (400 K pilot, exploration).
 - Later:
   - 333 K equilibration protocol for the 1512-atom boxes (experiment doc) after ID-3; reading rule + ID-1 after it.
   - float32 vs float64 check on warm300 (smoke-bench job, ADR-0021).
   - Start boxes for r = 1.3 and 1.5 (request to neumann) once the owner's neumann check is in.
-  - `docs/model.md`: 1.5398 g/cm³ is extrapolated (Carrasco-Busturia 2021 from Liu et al. 2017), not measured (diff first).
   - `bond_width.py`: report pairs beyond the cut apart and the std of intact pairs (+ test).
   - Census: `extract_species.py` (sha256) into `src/` + a test reproducing a neumann census on one AIMD frame.
   - Backup of the models (run2r10m0, warm300), boxes and setup-check start outside `/scratch` (60-day purge).
@@ -180,7 +178,8 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - Production matrix at 333 K (r = 1.0, 1.3, 1.5; starts); GROMACS NNPot once the collaborator's numbers arrive.
   - `CLAUDE.md` is over its ~160-line guideline: move history out of the status block.
 - Waiting on owner:
-  - T333 start check on neumann: `sha256sum` of the 7 new seeds' `T333/*/init.xyz` (command in chat 2026-12-15), to compare with `docs/handoffs/2026-12-15-neumann-pt-events-333K.md`.
+  - T333 start check on neumann: `COORD_FILE_NAME` grep + `sha256sum` of the 7 new seeds' starts in `/home/eudes/alcl3-urea/runs/aimd-t333-v1/<seed>/` (command in chat 2026-12-16), to compare with `docs/handoffs/2026-12-15-neumann-pt-events-333K.md`.
+  - Source of the r = 1.3 density (AIMD box 1.5711 g/cm³; `docs/model.md`, Limits).
   - neumann box check (one `ssh` command, chat 2026-12-15): which r = 1.3 / 1.5 boxes exist there.
   - warm300: zip sha256 on the Mac and Davi's; warm start and no 333 K active learning agreed with Davi?; where the 333 K MLMD with "spurious" transfer ran; who labelled the 787 frames; neumann handoff of the 333 K AIMD (manifest, sha256, commit).
   - Send `docs/handoffs/2026-12-02-request-neumann-hybrid-pt-check.md` to neumann; its open items: third hybrid, cost limit, DLPNO-CCSD(T) or not.
@@ -193,5 +192,5 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - `extract_species.py` from neumann (`git ls-files` in alcl3-urea finds it); does it classify ureate and uronium?
   - Backup location outside `/scratch` (e.g. `$HOME`): ok to copy ~20 MB there.
   - UA of GPU jobs: does LNCC bill the CPU cores on top of the GPU? (ADR-0017 counts both until known.)
-- Last sync — sdumont: 2026-12-15, end-of-session commit on top of a3c649b
+- Last sync — sdumont: 2026-12-16, end-of-session commit on top of 6d1d290
 <!-- END STATUS -->

@@ -34,5 +34,7 @@ ID-1 is reserved for the pilot (`docs/experiments/pilot-r10-T400.md`).
 - Reading: none yet.
 - Limits: 15 seeds at 333 K in AIMD-size boxes (396–448 atoms), 5 ps per trajectory, one AIMD and
   3 MLMD replicas per seed; in-distribution for most seeds; the reference is PBE-D3(BJ) (ID-2).
-- Evidence: none yet (`results/warm300-pt-333K-<date>/` once registered).
-- Method: `docs/experiments/warm300-pt-333K.md`. Jobs: none yet. Cost: from the ledger.
+- Evidence: none yet (`results/warm300-pt-333K-<date>/` once registered); first batch scanned:
+  `results/w300pt-mlmd333-b1-2026-12-16`.
+- Method: `docs/experiments/warm300-pt-333K.md`. Jobs: 11788416–11788439 (first batch, 24
+  replicas); second batch not submitted. Cost: from the ledger.

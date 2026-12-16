@@ -175,4 +175,13 @@ the PBE-D3(BJ) AIMD allows, starting from the same structures?
   T400 starts used here (sha256 table in the handoff).
 
 ## Results
-- Pending.
+- Reading: pending, after the second batch (`pt_events.py judge` on the 15 seeds).
+- First batch (8 existing seeds, 24 replicas), reported per trajectory, not judged:
+  - Jobs 11788416–11788439: all COMPLETED 0:0 (ended 2026-12-15 21:36–23:44), all stages done,
+    no stopped replica; 1001 prod frames each. Cost 440.8128 UA (ledger).
+  - `urea_scan.py` (`345611aa…7835`) + `pt_events.py events` (`8bebac15…4b65`), run
+    2026-12-16 at commit `6d1d290`, clean tree; box and seed from each `run.json`.
+  - Every replica: 0 events, 0 frames with a ureate or uronium, 0 tautomer frames, 0 flickers.
+    With a_s = 0 for these 8 seeds, m_s = 0 for each.
+  - Evidence: `results/w300pt-mlmd333-b1-2026-12-16` (124 files; `MANIFEST.tsv`,
+    `out/*.events.json`).

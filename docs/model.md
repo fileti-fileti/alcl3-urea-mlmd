@@ -86,7 +86,11 @@ The model of ADR-0015. Delivered by Davi on 2026-11-19
 - No stress in training: stress and pressure are untrained and untested. NPT only as a
   short pressure relaxation (ADR-0016).
 - The AIMD runs (and Davi's MLMD) at 400 and 450 K are at the 333 K density: the training
-  data cover that density only.
+  data cover that density only. That density is not measured for every r (journal
+  2026-11-28): r = 1.0, 1.5398 g/cm³, is extrapolated by Carrasco-Busturia et al.,
+  ChemSusChem 14, 2034 (2021), from the r = 1.2–1.5 densities of Liu et al., J. Mol. Liq.
+  247, 57 (2017); r = 1.5, 1.5921 g/cm³, is measured (Liu, 333 K); r = 1.3 (AIMD box
+  1.5711 g/cm³): TODO(owner): source of this density.
 - Davi's validation: one model (member 0), one MLMD per trajectory.
 
 ## Software
