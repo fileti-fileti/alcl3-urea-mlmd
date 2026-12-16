@@ -7,6 +7,8 @@ Usage (the venv's python with its Python module loaded; job scripts from scripts
 <run_dir>/run.json holds the whole configuration:
   model {path, sha256}, dtype, structure {path (.pdb or .xyz), box_A}, seed,
   min_distance_A, check_every, ckpt_every, stages [...]
+  optional masses_amu {element: mass}: replaces the masses of those elements in every
+  structure the driver loads (start, stage end, checkpoint), e.g. {"H": 2.014101778}
 Stage kinds (each has a unique `name`):
   minimise       FIRE at fixed cell: fmax_eV_A, max_steps
   nvt            Bussi (CSVR) thermostat: dt_fs, ps, T_K, taut_fs [, T_start_K: linear ramp
@@ -93,6 +95,11 @@ def load_config(path):
     ce, ck = int(cfg["check_every"]), int(cfg["ckpt_every"])
     if ce < 1 or ck < ce or ck % ce:
         raise ConfigError("ckpt_every must be a positive multiple of check_every")
+    masses = cfg.get("masses_amu", {})
+    if not isinstance(masses, dict) or not all(
+            re.match(r"^[A-Z][a-z]?$", str(el)) and isinstance(m, (int, float))
+            and not isinstance(m, bool) and m > 0 for el, m in masses.items()):
+        raise ConfigError("masses_amu must map element symbols to positive masses")
     names = set()
     for st in cfg["stages"]:
         name, kind = st.get("name", ""), st.get("kind", "")
@@ -165,6 +172,19 @@ def load_structure(spec):
     atoms.pbc = True
     atoms.wrap()
     return atoms
+
+
+def apply_masses(atoms, masses):
+    """Set the masses (amu) of the elements in `masses` (run.json masses_amu)."""
+    if not masses:
+        return
+    m, sym = atoms.get_masses(), atoms.get_chemical_symbols()
+    for el, val in masses.items():
+        idx = [i for i, s in enumerate(sym) if s == el]
+        if not idx:
+            raise ConfigError("masses_amu: no {} atoms in the structure".format(el))
+        m[idx] = float(val)
+    atoms.set_masses(m)
 
 
 # ---------- checks ----------
@@ -422,6 +442,9 @@ def run(run_dir, budget_s=None, device="cuda", calc_factory=None, clock=time.mon
                 atoms = load_structure(r.cfg["structure"])
                 r.log("start: {} atoms, L = {} A, model sha256 checked".format(
                     len(atoms), r.cfg["structure"]["box_A"]))
+                if r.cfg.get("masses_amu"):
+                    r.log("masses_amu: {}".format(r.cfg["masses_amu"]))
+            apply_masses(atoms, r.cfg.get("masses_amu"))
             atoms.calc = calc
             r.log("{}: {} stage".format(name, st["kind"]))
             if st["kind"] == "minimise":

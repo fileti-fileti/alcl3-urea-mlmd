@@ -53,6 +53,29 @@ class TestBondWidth(unittest.TestCase):
         self.assertAlmostEqual(s2, 0.02, delta=0.002)
         self.assertAlmostEqual(out["blocks"][0]["mean_A"], 1.0, delta=0.001)
 
+    def test_intact_bonds_exclude_pairs_beyond_the_cut(self):
+        import numpy as np
+        rng = np.random.default_rng(1)
+        L, nf, nb = 12.0, 100, 8
+        n_pos = np.array([[1.5 + 3.0 * (k % 4), 1.5 + 3.0 * (k // 4), 6.0] for k in range(nb)])
+        lines = []
+        for f in range(nf):
+            r = 1.0 + rng.normal(0, 0.01, nb)
+            if f >= nf // 2:
+                r[0] = 1.6                          # the H of bond 0 leaves in the second half
+            h_pos = n_pos + r[:, None] * np.array([0.0, 0.0, 1.0])
+            lines += [str(2 * nb), "i = {}".format(f)]
+            lines += ["N {:.8f} {:.8f} {:.8f}".format(*p) for p in n_pos]
+            lines += ["H {:.8f} {:.8f} {:.8f}".format(*p) for p in h_pos]
+        p = self.tmp / "t.xyz"
+        p.write_text("\n".join(lines) + "\n")
+        sym, X = self.m.read_xyz(str(p))
+        b1, b2 = self.m.widths(sym, X, L, "N", "H", 1.2, 2)["blocks"]
+        self.assertEqual((b1["beyond_cut"], b2["beyond_cut"]), (0, nf // 2))
+        self.assertAlmostEqual(b1["intact_std_A"], b1["std_A"])
+        self.assertAlmostEqual(b2["intact_std_A"], 0.01, delta=0.002)
+        self.assertGreater(b2["std_A"], 0.1)
+
     def test_bad_file(self):
         p = self.tmp / "bad.xyz"
         p.write_text("3\nc\nN 0 0 0\nH 1 0 0\n")

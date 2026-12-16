@@ -7,8 +7,10 @@ Usage (numpy needed: the MLMD venv):
 Bonds: each atom of the second element is paired, in the first frame, with its nearest atom of
 the first element if closer than --cut (minimum image, cubic box); the pairs are kept for all
 frames. Per block of consecutive frames: the standard deviation of all those bond lengths
-pooled (A) and their mean. Frames: plain xyz (element x y z ...), as src/mlmd.py and CP2K write.
-Used by docs/experiments/thermostat-check-r10neut-T400.md.
+pooled (A) and their mean; the same over intact bonds only (a bond counts in a frame only if
+shorter than --cut: intact_std_A, intact_mean_A) and the number of bond-frames beyond the cut
+(beyond_cut). Frames: plain xyz (element x y z ...), as src/mlmd.py and CP2K write.
+Used by docs/experiments/thermostat-check-r10neut-T400.md and dt-check-r15reag-T333.md.
 """
 import argparse
 import json
@@ -43,8 +45,15 @@ def widths(sym, X, box, a, b, cut, nblocks):
     ok = D.min(axis=1) < cut
     pb, pa = ib[ok], ia[D.argmin(axis=1)][ok]
     r = np.linalg.norm(mic(X[:, pb] - X[:, pa]), axis=2)
-    blocks = [{"first_frame": int(i[0]), "last_frame": int(i[-1]), "std_A": float(r[i].std()),
-               "mean_A": float(r[i].mean())} for i in np.array_split(np.arange(len(X)), nblocks)]
+    blocks = []
+    for i in np.array_split(np.arange(len(X)), nblocks):
+        ri = r[i]
+        ok_i = ri[ri < cut]
+        blocks.append({"first_frame": int(i[0]), "last_frame": int(i[-1]), "std_A": float(ri.std()),
+                       "mean_A": float(ri.mean()),
+                       "intact_std_A": float(ok_i.std()) if ok_i.size else float("nan"),
+                       "intact_mean_A": float(ok_i.mean()) if ok_i.size else float("nan"),
+                       "beyond_cut": int(ri.size - ok_i.size)})
     return {"pair": "{}-{}".format(a, b), "cut_A": cut, "bonds": int(ok.sum()), "frames": len(X),
             "blocks": blocks}
 
@@ -62,8 +71,10 @@ def main(argv=None):
     out = dict(widths(sym, X, a.box, a.pair[0], a.pair[1], a.cut, a.blocks), traj=a.traj, box_A=a.box)
     print("{} bonds {} in {} frames of {}".format(out["bonds"], out["pair"], out["frames"], a.traj))
     for k, blk in enumerate(out["blocks"], 1):
-        print("block {} (frames {}-{}): std {:.4f} A, mean {:.4f} A".format(
-            k, blk["first_frame"], blk["last_frame"], blk["std_A"], blk["mean_A"]))
+        print("block {} (frames {}-{}): std {:.4f} A, mean {:.4f} A; intact std {:.4f} A, "
+              "mean {:.4f} A; {} bond-frames beyond the cut".format(
+                  k, blk["first_frame"], blk["last_frame"], blk["std_A"], blk["mean_A"],
+                  blk["intact_std_A"], blk["intact_mean_A"], blk["beyond_cut"]))
     if a.o:
         with open(a.o, "w") as f:
             json.dump(out, f, indent=1)

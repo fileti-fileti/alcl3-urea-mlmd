@@ -217,6 +217,35 @@ class TestMLMD(unittest.TestCase):
         ca, cb = self.thermo(a / "ou.thermo.csv"), self.thermo(b / "ou.thermo.csv")
         self.assertTrue(np.allclose(ca["conserved_eV"], cb["conserved_eV"], atol=1e-8))
 
+    def test_masses_amu_applied_and_kept_across_restarts(self):
+        import numpy as np
+        from ase import Atoms
+        from ase.io import read
+        x = Atoms("ArH", positions=[[0, 0, 0], [1, 0, 0]])
+        self.m.apply_masses(x, {"H": 2.014101778})
+        self.assertAlmostEqual(x.get_masses()[1], 2.014101778)
+        self.assertAlmostEqual(x.get_masses()[0], Atoms("Ar").get_masses()[0])
+        stages = [dict(self.OU, ps=0.2, dump_every=10), dict(self.NVE, ps=0.2, dump_every=10)]
+        cfg = self.config(stages=stages, masses_amu={"Ar": 80.0})
+        a, b = self.rundir("a", cfg), self.rundir("b", cfg)
+        self.assertEqual(self.run_(a), 0)
+        codes = []
+        for _ in range(100):
+            codes.append(self.run_(b, budget_s=1.0, clock=FakeClock()))
+            if codes[-1] != 3:
+                break
+        self.assertEqual(codes[-1], 0)
+        self.assertGreater(codes.count(3), 5)
+        fa, fb = read(str(a / "nve.final.traj")), read(str(b / "nve.final.traj"))
+        self.assertTrue(np.allclose(fa.positions, fb.positions, atol=1e-8))
+        c = self.rundir("c", self.config(stages=stages))      # default Ar mass: other dynamics
+        self.assertEqual(self.run_(c), 0)
+        fc = read(str(c / "nve.final.traj"))
+        self.assertFalse(np.allclose(fa.positions, fc.positions, atol=1e-6))
+        for k, bad in enumerate(({"Xe": 80.0}, {"Ar": 0}, {"ar": 80.0}, [80.0])):
+            with self.assertRaises(self.m.ConfigError):
+                self.run_(self.rundir("x{}".format(k), self.config(stages=stages, masses_amu=bad)))
+
     def test_npt_box_scaled_to_mean_volume(self):
         from ase.io import read
         d = self.rundir("a", self.config())
