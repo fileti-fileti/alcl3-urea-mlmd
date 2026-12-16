@@ -1,8 +1,13 @@
 # Production at 333 K: Al speciation from opposite starts (1512 atoms, warm300)
 
-Status: draft, written by the agent on 2026-12-16 at the owner's request ("ok, começa o doc da
-produção"). Nothing here is approved yet. Nothing runs before the owner's ok of the design and
-of phase 1, and before the gates below are open.
+Status: written by the agent on 2026-12-16 at the owner's request ("ok, começa o doc da
+produção").
+- The owner approved the design and the shape of the reading rule the same day, before any run:
+  "ok, aprovo o desenho e a regra do doc da produção".
+- The agent's question also listed the reuse of ID-1 and the agent reads the answer as covering
+  it; the owner can correct this.
+- Phase 1 runs only after the gates below are open and the owner gives an ok for its cost. The
+  phase-2 numbers (τ, block length, W, maximum length) are fixed after phase 1.
 
 Origin: the project question (`CLAUDE.md`); ADR-0020 (333 K; "a 333 K equilibration protocol is
 fixed in an experiment doc before production"); ADR-0021 (warm300; production after ID-3); the
@@ -83,7 +88,7 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
   - TODO(owner): the SDumont allocation and the budget for this production. The maximum length
     (below) follows from it.
 
-## Reading rule — proposal; details fixed after phase 1, before phase 2
+## Reading rule (shape fixed 2026-12-16, owner's ok; numbers fixed after phase 1, before phase 2)
 - Census quantity: per frame, the fraction of Al in each species class
   (`extract_species.py` classes).
   - Primary: x(AlCl4⁻), the fraction of Al that are AlCl4⁻. One Al is 1/126 ≈ 0.008.
@@ -109,7 +114,8 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
 
   Then the pending claim ID-1 enters `docs/claims.md`.
 - ID-1 was reserved for the 400 K pilot. That pilot stays exploration only (ADR-0020) and its
-  phase 2 never ran, so ID-1 goes to r = 1.0 at 333 K. TODO(owner): ok to reuse ID-1.
+  phase 2 never ran, so ID-1 goes to r = 1.0 at 333 K (owner's ok of 2026-12-16, as read
+  above).
 - Reported, not judged:
   - T, E_pot, the N-H spread (`bond_width.py`, intact pairs) and PT per frame (`urea_scan.py`);
   - stops by the guards;
