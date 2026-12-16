@@ -124,8 +124,22 @@ the PBE-D3(BJ) AIMD allows, starting from the same structures?
     1001 prod frames as complete.
   - Expected length: about 12 min. The setup check of 2026-11-24 (432 atoms, float64, same
     architecture) ran eq 1 ps in 2.2 min and prod 5 ps in 9.2 min at 18.4 steps/s.
-- Jobs for the 45 replicas: the packing (one job in sequence, or one job per seed) is proposed
-  after the driver check. Ask first.
+  - Done 2026-12-15 (owner's go: "continuemos"): job 11788398, COMPLETED 0:0, 13:57 wall on
+    sdumont8086 at commit `62fc4ce`, 24.6450 UA (ledger).
+    - 2:53 from the job start to the driver's first line (module, imports, model load).
+    - eq 2:08; prod 8:41 at 19.7 steps/s.
+    - Prod second half: T 331.8 ± 11.9 K; conserved-quantity drift −0.0118 eV over 5 ps.
+    - `urea_scan.py` + `pt_events.py events` on its prod: 1001 frames, complete.
+    - The outputs stay in the run dir and are never used for ID-3.
+- Jobs for the 45 replicas: one job per replica with `scripts/prep_mlmd.py` (`sequana_gpu`,
+  `--time 00:30:00`, `--max-chain 2`).
+  - The 24 replicas of the 8 existing seeds go first; the 21 of the 7 new seeds follow after
+    the start check. This fits the limit of 24 submitted jobs.
+  - Estimate: about 25 UA per replica (the driver check measured 24.6 UA), so about 1.1k UA in
+    all.
+  - Proposed by the agent from the driver check (no new code; a single job in sequence would
+    save the ~3 min fixed cost per run but needs a new script). Owner, 2026-12-15: "ok, pode
+    preparar e submeter os 24 jobs".
 
 ## AIMD reference a_s (fixed before any MLMD output)
 - Eight existing seeds, 2026-12-15: a_s = 0 for r10_ion, r10_mist, r13_ionA, r13_ionB, r13_mist,
