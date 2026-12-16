@@ -160,16 +160,15 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 - Updated: 2026-12-16 — sdumont
 - State: on SDumont and GitHub; model warm300 (ADR-0021, float64), run2r10m0 exploration record;
   boxes r = 1.0 v2 + neutro only; env `mace0316_env`; engine ASE; NVT at 1.5398 g/cm³ (ADR-0019,
-  extrapolated density); `src/mlmd.py` takes `masses_amu` (D mass for H). Claims ID-2 (hybrid
-  check) and ID-3 (warm300 transfer at 333 K, dt 0.5 fs) pending: ID-3 first batch 24 replicas
-  done, no event; second batch 18 of 21 in the queue (11788923–11788940). dt check (1 fs, real
-  and D mass) in the queue (11788904–11788909). Production doc `docs/experiments/prod-T333.md`
-  approved (shape of the ID-1 rule); phase 1 waits for ID-3 "consistent" and the dt check.
+  extrapolated density). Production dt 1 fs with H at the D mass (ADR-0022; dt check inconclusive,
+  owner's decision). Claim ID-3 final, negative (consistent); ID-2 pending. Production phase 1 at
+  333 K running (11789650 reag, 11789651 ion, 11789652 neut; `557833e`; ≈ 3.0k UA approved). Plan
+  (chat, 2026-12-16): one trajectory per start, regime A (sampling, as configured) until ID-1
+  converges, then regime B (dynamics; protocol in an ADR after phase 1).
 - Now (SDumont):
-  - ID-3: ask to submit r15_neut s1–s3 once the queue has room (24-job limit).
-  - dt check ended → apply its rule (M1–M3); if 1 fs passes, propose the ADR for the production dt.
-  - ID-3 second batch ended → `urea_scan.py` + `pt_events.py events`, register, `judge` on 15 seeds, reading (limit: 0.5 fs only).
-  - After both gates: configs `prod-r10-T333-{reag,ion,neut}` and phase 1 (ask first; ≈ 3.0–5.9k UA by dt).
+  - Phase 1: real speed (steps/s) in the first segment against the ≈ 9.5 h per start estimate.
+  - Phase 1 ended → thermo, guards, N-H spread (`bond_width.py`), PT per frame (`urea_scan.py`); register (exploration, not judged).
+  - Draft `docs/analysis-plan.md` (paper properties → needs → regime A / B) and the ADR for regimes A / B; owner's ok before phase 2.
 - Later:
   - float32 vs float64 check on warm300 (smoke-bench job, ADR-0021); not proposed now (owner: no more tests).
   - Start boxes for r = 1.3 and 1.5 (request to neumann) once the owner's neumann check is in.
@@ -180,18 +179,18 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - `CLAUDE.md` is over its ~160-line guideline: move history out of the status block.
 - Waiting on owner:
   - `extract_species.py` from neumann (sha256; `git ls-files` in alcl3-urea finds it); does it classify ureate and uronium? Blocks the phase-1 reading.
-  - SDumont allocation and the UA budget for the production: sets the maximum length of ID-1.
+  - SDumont allocation and the UA budget: sets the maximum length of ID-1 and of the regime-B dynamics.
+  - Paper: experiments at 333 K to compare with (Raman, ²⁷Al NMR, conductivity, viscosity, S(q)?); do dynamic properties enter the paper? Sets regime B. Is r = 1.0 liquid at room temperature?
   - Backup location outside `/scratch` (e.g. `$HOME`): ~20 MB now; production ≈ 1.1 GB per ns per start.
   - Source of the r = 1.3 density (AIMD box 1.5711 g/cm³; `docs/model.md`, Limits).
   - neumann box check (one `ssh` command, chat 2026-12-15): which r = 1.3 / 1.5 boxes exist there.
   - warm300: zip sha256 on the Mac and Davi's; warm start and no 333 K active learning agreed with Davi?; where the 333 K MLMD with "spurious" transfer ran; who labelled the 787 frames; neumann handoff of the 333 K AIMD (manifest, sha256, commit).
   - Send `docs/handoffs/2026-12-02-request-neumann-hybrid-pt-check.md` to neumann; its open items: third hybrid, cost limit, DLPNO-CCSD(T) or not.
   - Cost on neumann of one AIMD and of one 1000 Ry label (ADR-0020).
-  - Experiments at 333 K for the paper (speciation: Raman, NMR?); is r = 1.0 liquid at room temperature?
   - Globs for the setup check, thermostat check, LAMMPS benchmark and the first phase-1 files ADR-0019 cites.
   - ADR-0019 TODO: DFT stress on a few AIMD frames (neumann).
   - `~/.bashrc` lines 97–102 (`mace_env/lib` first in `LD_LIBRARY_PATH`) break the venv on the login node: scope them to LAMMPS?
   - GROMACS NNPot from the collaborator: model (MACE? size), atoms, GPU, ns/day; export script/wrapper; version and build recipe.
   - UA of GPU jobs: does LNCC bill the CPU cores on top of the GPU? (ADR-0017 counts both until known.)
-- Last sync — sdumont: 2026-12-16, end-of-session commit on top of a9a90ff
+- Last sync — sdumont: 2026-12-16, end-of-session commit on top of 557833e
 <!-- END STATUS -->

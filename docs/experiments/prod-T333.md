@@ -147,4 +147,6 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
   phase-2 numbers above with the owner, add the pending ID-1, then extend.
 
 ## Results
-- None yet.
+- Phase 1 submitted 2026-12-16 at commit `557833e` (owner: "ok, pode submeter os 3 jobs da fase 1"):
+  reag 11789650, ion 11789651, neut 11789652. All three started at 15:13:46 (model sha256 checked,
+  `masses_amu` applied). No output read yet.

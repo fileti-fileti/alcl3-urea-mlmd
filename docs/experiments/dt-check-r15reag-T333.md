@@ -145,7 +145,7 @@ energy and keep the N-H bond width of the 0.5 fs run? Asked twice: (a) with the 
 ## Results
 - Jobs submitted 2026-12-16 at commit `833692b` (owner: "ok, pode submeter os 6 jobs do teste de
   dt"): ou05 11788904, nve05 11788905, ou10 11788906, nve10 11788907, ou10d 11788908, nve10d
-  11788909. All six COMPLETED (exit 0:0), 283.5 UA in all (sacct).
+  11788909. All six COMPLETED (exit 0:0), 283.4911 UA in all (ledger).
 - Read 2026-12-16 with `runs/dtcheck-r15-T333-analysis/dtcheck_read.py` (stdlib; written after
   the runs, applies the rule above as written). Registered: `results/dtcheck-r15-t333-2026-12-16`
   (script sha256 in its `MANIFEST.tsv`).

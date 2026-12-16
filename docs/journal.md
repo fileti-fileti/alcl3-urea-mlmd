@@ -14,6 +14,103 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+## 2026-12-16 — sdumont — dt check and ID-3 read; ADR-0022; production phase 1 submitted
+- Goal:
+  - Sync, then the Now tasks: r15_neut s1–s3, the dt-check rule, the ID-3 second batch and its
+    reading.
+  - Production configs and phase 1 at 333 K.
+- Done:
+  - Push of the 6 commits the previous end of session had left unpushed (`c58db35..d287017`),
+    owner's ok.
+  - ID-3 r15_neut s1–s3 submitted from the dirs prepared at `833692b` (tree clean at `d287017`):
+    jobs 11789585–11789587, COMPLETED 0:0.
+  - dt check (jobs 11788904–11788909, all COMPLETED 0:0, 283.4911 UA in the ledger):
+    - Read with `runs/dtcheck-r15-T333-analysis/dtcheck_read.py` (stdlib, written after the runs;
+      checked on a synthetic case: slope 2.0, std 1.0), `bond_width.py` (M3) and `urea_scan.py` +
+      `pt_events.py events` on the six prods.
+    - Registered `results/dtcheck-r15-t333-2026-12-16` (30 files). ADR-0022, the dt-check Results
+      and the dt lines of `prod-T333.md`: `859fd7d`.
+  - ID-3 second batch (21 replicas, jobs 11788923–11788940 and 11789585–11789587, 396.8817 UA in
+    the ledger):
+    - Scan with `runs/w300pt-mlmd-scan-b2/run_scan.sh` (copy of the first-batch script, output dir
+      only) at `859fd7d`, clean tree; 21 of 21 complete.
+    - `pt_events.py judge` on 60 event files. Registered `results/w300pt-mlmd333-b2-2026-12-16`
+      (112 files, judge included). Claim ID-3, the ID-3 doc and the ID-3 gate of `prod-T333.md`:
+      `826ee55`.
+  - Production:
+    - Configs `configs/mlmd/prod/prod-r10-T333-{reag,ion,neut}.json` (`557833e`). Checked with
+      `load_config`, the model sha256, 1512 atoms, `pbc`, and 504 H at 2.014101778 amu.
+    - Run dirs prepared at `557833e`; their structure sha256 match the box manifests.
+    - Phase 1 submitted: 11789650 (reag), 11789651 (ion), 11789652 (neut). At the end of the
+      session all three had started (15:13:46: model sha256 checked, `masses_amu` applied, min
+      stage).
+  - Ledger: 27 rows added (3 ended jobs outside the project skipped).
+  - Glossary: regimes A / B.
+- Results:
+  - dt check (a test, no claim):
+    - Reference check pass; M1 6 of 6; M2 pass (nve05 −0.0010, nve10 −0.0035, nve10d −0.0031
+      meV/atom/ps).
+    - M3 inconclusive for both candidates (cut 0.03): 10 R = 1.0166 ± 0.0078 (|R − 1| + 2·SE
+      0.0323); 10d R = 1.0157 ± 0.0085 (0.0326).
+    - Reported: ou10 had 1859 PT frames and 3450 tautomer frames (ou05 234 and 0; ou10d 181 and
+      0). Thermostatted drift 0.0031, 0.0240 and 0.0099 meV/atom/ps (ou05, ou10, ou10d).
+  - ID-3: consistent. T = 4, p_excess = 1, p_deficit = 0.09375; 15 seeds, 0 stopped replicas.
+    Claim final, negative.
+- Decisions (owner, 2026-12-16):
+  - Push and r15_neut: "ok, pode dar push e submeter os 3 r15_neut".
+  - Production dt (dt check inconclusive):
+    - First "opcao 2. 1fs H real.".
+    - After the PT part, on the agent's recommendation: "troca para 1 fs com massa D".
+    - ADR-0022 and the doc diffs: "ok, pode aplicar e commitar".
+  - ID-3 reading, the label "final, negative" and the diffs: "ok, pode aplicar e commitar".
+  - Phase-1 cost (≈ 3.0k UA) and configs: "ok, aprovo o custo da fase 1, pode escrever os
+    configs".
+  - Configs (eq without frames, as the doc's table) and run dirs: "ok, pode commitar e preparar
+    os run dirs".
+  - Analyses before production: the owner asked to plan the paper's analyses first ("antes de
+    submeter precisamos avaliar cuidadosamente quais sao as analises que pretenderemos fazer
+    para o artigo").
+    - The agent's table: the production protocol (D mass, `massive_ou` τ 100 fs) supports
+      structure, speciation, PT populations and energies, and dynamics only qualitatively.
+    - Viscosity is out (no trained stress). IR/Raman intensities and NMR shifts would need DFT
+      on snapshots.
+  - Owner's proposal to run the dynamics protocol from the start ("se vamos ter que fazer a
+    dinamica da mesma forma, pq já nao partir direto pra ela").
+    - The agent's evidence: at 400 K the pilot reag was still falling at 200 ps and sat 33 eV per
+      box above ion and neut. The transient is useless for dynamics. A global thermostat cooled
+      the N-H during relaxation (ADR-0018).
+    - The agent's proposal: one trajectory per start in two regimes. A runs as configured until
+      ID-1 converges; then B uses real masses, 0.5 fs and a weak thermostat.
+    - Owner: "ok, pode submeter os 3 jobs da fase 1". The agent reads this as accepting regime A
+      now, with regime B to be decided after phase 1.
+- Problems:
+  - The agent presented the dt options before running the reported PT part of the dt check.
+    - The owner first chose 1 fs with real H. The PT part then showed a tautomer only in ou10,
+      and the choice changed.
+    - Root cause: the agent stopped at M1–M3. Next time: finish every reported item before a
+      decision is asked.
+  - In chat the agent said the ou10 tautomer lasted "from 1.7 ps to the end". It first appears at
+    1.7 ps and is in every frame from 4 ps on. Corrected before the docs.
+  - `rm` and `cp` are aliased to `-i` in this shell.
+    - The first `cp` of five docs overwrote nothing: the prompt was answered "no", with no error.
+    - Fix: `command cp` / `command rm`, then `cmp` after copying.
+  - `register_result.py` refuses upper-case names (`dtcheck-r15-t333-2026-12-16`).
+  - `pt_events.py events` needs `--replica` for `--kind mlmd`; the first call failed.
+  - `RUNS=$(…)` inside an `&&` chain took the exit status of the last loop test, so the chain
+    stopped. The scan ran on the second try.
+  - A read-only check (the judge table rebuilt from the registered copies through `sed` + `xargs`)
+    was denied by the permission check. It was not attempted another way.
+  - The previous status block still had both batches in the queue, and the previous end-of-session
+    push had not run (6 commits ahead).
+- Next:
+  - Phase 1 (11789650–11789652): the real speed from the first `mlmd.log` lines. At the end:
+    thermo, N-H spread, guards and PT per frame.
+  - `docs/analysis-plan.md` and the ADR for regimes A / B (protocol and output of B), before
+    phase 2.
+  - `extract_species.py` into `src/` with its test, before the phase-1 reading.
+  - Owner: `extract_species.py`; 333 K experiments; dynamics in the paper; UA budget; backup
+    location.
+
 ## 2026-12-16 — sdumont — ID-3 second batch and dt check submitted; production doc approved
 - Goal:
   - T333 start check of the 7 new seeds, then the ID-3 second batch.

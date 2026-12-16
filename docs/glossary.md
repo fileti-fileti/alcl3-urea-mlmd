@@ -32,6 +32,7 @@ One line per term.
 - **r**: AlCl3:urea molar ratio (r = 1.3: 39 Al per 30 urea in the AIMD seed).
 - **rdf-aimd-v1**: the owner's test comparing MLMD and AIMD RDFs (`docs/rdf-references.md`).
 - **Reading rule**: question, metric, threshold and yes/no/inconclusive, fixed before the result (ADR-0013).
+- **Regimes A / B (production)**: one trajectory per start in two regimes (chat, 2026-12-16; ADR pending before phase 2): A = sampling (D mass, dt 1 fs, `massive_ou` τ 100 fs; ADR-0022) until ID-1 converges; B = the same runs continued for dynamics (real masses, dt 0.5 fs, weak thermostat, denser output), protocol not fixed yet.
 - **reagentes / ionico**: the two opposite r = 1.0 start boxes: molecular (Al2Cl6 + urea) and fully ionic ([AlCl2(urea)2]+ + AlCl4-).
 - **run2r10m0**: the earlier MACE model (run 2, round 10, committee member 0; ADR-0015), exploration record since ADR-0021 (`docs/model.md`).
 - **Setup check**: a repeat of one of Davi's MLMD with our driver and env, its RDF compared with his (`docs/experiments/setup-check-r10neut-T400.md`).

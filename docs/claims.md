@@ -45,4 +45,4 @@ ID-1 is reserved for the pilot (`docs/experiments/pilot-r10-T400.md`).
   `results/w300pt-aimd333-local-2026-12-15`; `results/w300pt-aimd333-neumann-2026-12-15`.
 - Method: `docs/experiments/warm300-pt-333K.md`. Jobs: 11788416–11788439 (first batch, 24
   replicas); 11788923–11788940 and 11789585–11789587 (second batch, 21 replicas). Cost:
-  first batch 440.8128 UA (ledger); second batch 396.8817 UA (sacct; ledger at end-session).
+  first batch 440.8128 UA (ledger); second batch 396.8817 UA (ledger).

@@ -199,7 +199,7 @@ the PBE-D3(BJ) AIMD allows, starting from the same structures?
     `out/*.events.json`).
 - Second batch (7 new seeds, 21 replicas), reported per trajectory:
   - Jobs 11788923–11788940 and 11789585–11789587: all COMPLETED 0:0, all stages done, no
-    stopped replica; 1001 prod frames each. Cost 396.8817 UA (sacct; ledger at end-session).
+    stopped replica; 1001 prod frames each. Cost 396.8817 UA (ledger).
   - Same scan and hashes as the first batch (`runs/w300pt-mlmd-scan-b2/run_scan.sh`, a copy
     that differs only in its output dir), run 2026-12-16 at commit `859fd7d`, clean tree.
   - Replicas with any ureate or uronium frame (frames 5 fs apart):
