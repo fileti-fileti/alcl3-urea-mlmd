@@ -158,27 +158,30 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 ## Status
 <!-- BEGIN STATUS -->
 - Updated: 2026-12-16 — sdumont
-- State: on SDumont and GitHub; model warm300 (ADR-0021, float64; 333 K production waits for
-  claim ID-3), run2r10m0 exploration record; boxes r = 1.0 v2 + neutro only; env `mace0316_env`;
-  engine ASE; NVT at 1.5398 g/cm³ (ADR-0019, extrapolated density); pilot 400 K (run2r10m0) reag,
-  ion, neutro done (neutro: no proton transfer in 200 ps; energy readout registered); claims ID-2
-  (hybrid check) and ID-3 (warm300 transfer at 333 K; rule fixed 2026-12-15; first batch of 24
-  replicas done and scanned, second batch of 21 not submitted) pending.
+- State: on SDumont and GitHub; model warm300 (ADR-0021, float64), run2r10m0 exploration record;
+  boxes r = 1.0 v2 + neutro only; env `mace0316_env`; engine ASE; NVT at 1.5398 g/cm³ (ADR-0019,
+  extrapolated density); `src/mlmd.py` takes `masses_amu` (D mass for H). Claims ID-2 (hybrid
+  check) and ID-3 (warm300 transfer at 333 K, dt 0.5 fs) pending: ID-3 first batch 24 replicas
+  done, no event; second batch 18 of 21 in the queue (11788923–11788940). dt check (1 fs, real
+  and D mass) in the queue (11788904–11788909). Production doc `docs/experiments/prod-T333.md`
+  approved (shape of the ID-1 rule); phase 1 waits for ID-3 "consistent" and the dt check.
 - Now (SDumont):
-  - ID-3 second batch (21 replicas, 7 new seeds): prepare and submit after the owner's T333 = T400 start check (ask first).
-  - ID-3 reading: `pt_events.py judge` on the 15 seeds, apply the fixed rule in `docs/claims.md`.
+  - ID-3: ask to submit r15_neut s1–s3 once the queue has room (24-job limit).
+  - dt check ended → apply its rule (M1–M3); if 1 fs passes, propose the ADR for the production dt.
+  - ID-3 second batch ended → `urea_scan.py` + `pt_events.py events`, register, `judge` on 15 seeds, reading (limit: 0.5 fs only).
+  - After both gates: configs `prod-r10-T333-{reag,ion,neut}` and phase 1 (ask first; ≈ 3.0–5.9k UA by dt).
 - Later:
-  - 333 K equilibration protocol for the 1512-atom boxes (experiment doc) after ID-3; reading rule + ID-1 after it.
-  - float32 vs float64 check on warm300 (smoke-bench job, ADR-0021).
+  - float32 vs float64 check on warm300 (smoke-bench job, ADR-0021); not proposed now (owner: no more tests).
   - Start boxes for r = 1.3 and 1.5 (request to neumann) once the owner's neumann check is in.
-  - `bond_width.py`: report pairs beyond the cut apart and the std of intact pairs (+ test).
-  - Census: `extract_species.py` (sha256) into `src/` + a test reproducing a neumann census on one AIMD frame.
-  - Backup of the models (run2r10m0, warm300), boxes and setup-check start outside `/scratch` (60-day purge).
+  - Census: `extract_species.py` (sha256) into `src/` + a test reproducing a neumann census on one AIMD frame (before the phase-1 reading).
+  - Backup of the models (run2r10m0, warm300), boxes, setup-check start and production trajectories outside `/scratch` (60-day purge).
   - 450 K AIMD for the ion/ionA/ionB/mist seeds (optional, factorial design).
-  - Production matrix at 333 K (r = 1.0, 1.3, 1.5; starts); GROMACS NNPot once the collaborator's numbers arrive.
+  - Production at r = 1.3 and 1.5 (prod-T333.md, own claims); GROMACS NNPot once the collaborator's numbers arrive.
   - `CLAUDE.md` is over its ~160-line guideline: move history out of the status block.
 - Waiting on owner:
-  - T333 start check on neumann: `COORD_FILE_NAME` grep + `sha256sum` of the 7 new seeds' starts in `/home/eudes/alcl3-urea/runs/aimd-t333-v1/<seed>/` (command in chat 2026-12-16), to compare with `docs/handoffs/2026-12-15-neumann-pt-events-333K.md`.
+  - `extract_species.py` from neumann (sha256; `git ls-files` in alcl3-urea finds it); does it classify ureate and uronium? Blocks the phase-1 reading.
+  - SDumont allocation and the UA budget for the production: sets the maximum length of ID-1.
+  - Backup location outside `/scratch` (e.g. `$HOME`): ~20 MB now; production ≈ 1.1 GB per ns per start.
   - Source of the r = 1.3 density (AIMD box 1.5711 g/cm³; `docs/model.md`, Limits).
   - neumann box check (one `ssh` command, chat 2026-12-15): which r = 1.3 / 1.5 boxes exist there.
   - warm300: zip sha256 on the Mac and Davi's; warm start and no 333 K active learning agreed with Davi?; where the 333 K MLMD with "spurious" transfer ran; who labelled the 787 frames; neumann handoff of the 333 K AIMD (manifest, sha256, commit).
@@ -189,8 +192,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - ADR-0019 TODO: DFT stress on a few AIMD frames (neumann).
   - `~/.bashrc` lines 97–102 (`mace_env/lib` first in `LD_LIBRARY_PATH`) break the venv on the login node: scope them to LAMMPS?
   - GROMACS NNPot from the collaborator: model (MACE? size), atoms, GPU, ns/day; export script/wrapper; version and build recipe.
-  - `extract_species.py` from neumann (`git ls-files` in alcl3-urea finds it); does it classify ureate and uronium?
-  - Backup location outside `/scratch` (e.g. `$HOME`): ok to copy ~20 MB there.
   - UA of GPU jobs: does LNCC bill the CPU cores on top of the GPU? (ADR-0017 counts both until known.)
-- Last sync — sdumont: 2026-12-16, end-of-session commit on top of 6d1d290
+- Last sync — sdumont: 2026-12-16, end-of-session commit on top of a9a90ff
 <!-- END STATUS -->

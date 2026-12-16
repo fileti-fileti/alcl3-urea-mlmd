@@ -146,6 +146,14 @@ the PBE-D3(BJ) AIMD allows, starting from the same structures?
   - First batch: prepared at commit `a3c649b` and submitted 2026-12-15, jobs 11788416–11788439,
     in this order: r10_ion s1–s3, r10_mist, r13_ionA, r13_ionB, r13_mist, r15_ionA, r15_ionB,
     r15_mist.
+  - Second batch, after the owner's T333 = T400 start check (2026-12-16):
+    - First prepared at `6bf49a4`. Prepared again at `833692b`, after the driver commit
+      `cbdef99`, so that the recorded commit is the driver the jobs run. Same configs; no
+      `masses_amu`, so the dynamics is unchanged. Journal 2026-12-16.
+    - 18 replicas submitted 2026-12-16 (owner: "ok, pode submeter os 18 do ID-3"): jobs
+      11788923–11788940, s1–s3 of r10_reag, r10_neut, r10_fora, r13_reag, r13_neut and r15_reag,
+      in that order.
+    - r15_neut s1–s3 wait for free slots under the limit of 24 submitted jobs.
 
 ## AIMD reference a_s (fixed before any MLMD output)
 - Eight existing seeds, 2026-12-15: a_s = 0 for r10_ion, r10_mist, r13_ionA, r13_ionB, r13_mist,

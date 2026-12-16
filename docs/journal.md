@@ -14,6 +14,86 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+## 2026-12-16 — sdumont — ID-3 second batch and dt check submitted; production doc approved
+- Goal:
+  - T333 start check of the 7 new seeds, then the ID-3 second batch.
+  - The owner's dt ≥ 1 fs request (dt check).
+  - The production doc at 333 K.
+- Done:
+  - T333 = T400 start check (owner, on neumann): every input of the 7 new seeds reads
+    `COORD_FILE_NAME init.xyz`. The sha256 of the 7 T333 `init.xyz` equal the T400 table of
+    the handoff and `data/w300pt-starts/SHA256SUMS` (7 of 7). Recorded in the ID-3 doc and the
+    handoff (`6bf49a4`).
+  - Code, with tests (`cbdef99`):
+    - `src/mlmd.py`: optional `masses_amu`, applied to every structure the driver loads.
+    - `src/bond_width.py`: intact-pair std and mean, plus `beyond_cut`.
+    - Tests: `test_mlmd` 14 OK and `test_bond_width` 3 OK in the MLMD venv; stdlib suite 108
+      OK.
+  - dt check:
+    - Doc `docs/experiments/dt-check-r15reag-T333.md`, reading rule fixed before any run
+      (`cbdef99`).
+    - 6 configs (`833692b`). 6 jobs submitted at `833692b`: 11788904–11788909.
+  - ID-3 second batch:
+    - Prepared at `6bf49a4`, deleted, and prepared again at `833692b` so that the recorded
+      commit is the driver the jobs run.
+    - 18 jobs submitted: 11788923–11788940.
+    - r15_neut s1–s3 not submitted (limit of 24 submitted jobs).
+  - Production doc `docs/experiments/prod-T333.md`: draft `ca6ac3a`, approval recorded in
+    `a9a90ff`.
+  - Ledger: 0 rows added (3 ended jobs outside the project skipped).
+  - Glossary: D mass, dt check, intact pairs, production phases, x(AlCl4⁻).
+- Results: none (no experiment ended this session).
+- Decisions (owner, 2026-12-16):
+  - ID-3 at once: "nao", the owner asked for a single job first. The agent noted that the
+    driver check and the 24 first-batch replicas had already validated the 0.5 fs protocol.
+  - Time step: "as simulacoes MLMD devem ser feitas em 1ft de time step ou maior".
+    - ID-3 stays at 0.5 fs: "mantenha ID-3 a 0.5ft.".
+    - dt check with a 1 fs heavy-H variant: "Escreve doc tod teste de dt."; "inclua a opcao/teste a
+      1fs com H pesado.".
+    - The dt-check rule (3 % cut, no claim), the two diffs with commit and the recreation of
+      the 21 ID-3 run dirs: "ok".
+    - Submit the 6 dt-check jobs: "ok, pode submeter os 6 jobs do teste de dt".
+  - Stop adding tests and focus on production trajectories: "Nao , vamos parar com tanto
+    testes!". The M2 script for the dt check was not written ahead of the data.
+  - Submit 18 of the ID-3 second batch: "ok, pode submeter os 18 do ID-3".
+  - Production doc: "ok, aprovo o desenho e a regra do doc da produção". That is: direct at
+    333 K; three starts; phase 1 of 200 ps; pairwise agreement within 2 SE with SE ≤ 0.02 at two
+    consecutive check points. The agent reads ID-1's reuse as included.
+  - Owner's question on proton transfer, answered from the record (ADR-0020, ADR-0021, card):
+    - PT was studied as a question of model validity.
+    - 787 frames of the 333 K AIMD were labelled; 666 of them are in warm300's training, with
+      up to 20 per reag run at PT events.
+    - There were no rare-event trajectories and no 333 K active learning.
+- Problems:
+  - The agent told the owner that "54 run dirs" ran at dt ≤ 0.5 fs. The right count is 34
+    (55 `run.json`, of which 21 had not run). Corrected in chat; the doc says 34.
+  - The first comparison against the handoff table gave "DIFF" for all 7 seeds. Root cause:
+    the agent's grep missed the indented table lines. Parsed again: 7 of 7 equal.
+  - The first preparation loop wrote to an unset `$TMPDIR`. The redirection failed and
+    `prep_mlmd.py` never ran (still 24 dirs). Fix: the session scratchpad.
+  - `python -I -m unittest tests.test_mlmd` gave import errors, because `-I` drops the cwd
+    from `sys.path`. Fix: `-m unittest discover -s tests -p <file>`.
+  - The 21 ID-3 run dirs prepared at `6bf49a4` held only `run.json` and `job.sbatch` and were
+    never submitted.
+    - They were deleted with `rm` + `rmdir`, under the owner's ok to "recriar".
+    - That goes against the glossary convention: a superseded run is moved to
+      `runs/_superseded/<run>-<commit>-<reason>`, never deleted.
+    - Nothing was lost: they can be rebuilt from the committed configs at `6bf49a4`.
+    - Next time: move them to `_superseded`.
+- Next:
+  - dt check (jobs 11788904–11788909): apply its rule (M1–M3). If 1 fs passes, propose the
+    ADR for the production dt.
+  - ID-3:
+    - Ask to submit r15_neut s1–s3 once the queue has room.
+    - Then run `urea_scan.py` + `pt_events.py events` on the 21, as for the first batch, and
+      register.
+    - Then `pt_events.py judge` on the 15 seeds and the reading. Add to the limits that ID-3
+      ran at 0.5 fs and does not certify 1 fs.
+  - Production: after both gates, write the configs `prod-r10-T333-{reag,ion,neut}` and submit
+    phase 1 (ask first; ≈ 3.0–5.9k UA).
+  - Owner: `extract_species.py` (blocks the phase-1 reading); production budget in UA; backup
+    location.
+
 ## 2026-12-16 — sdumont — ID-3 first batch scanned (no event); pilot energy readout
 - Goal: check and scan the 24 ID-3 replicas of the first batch; neutro energy against reag and
   ion (400 K pilot, exploration); `docs/model.md` density note.

@@ -143,4 +143,6 @@ energy and keep the N-H bond width of the 0.5 fs run? Asked twice: (a) with the 
   - Register everything as `results/dtcheck-r15-T333-<date>`.
 
 ## Results
-- None yet.
+- Jobs submitted 2026-12-16 at commit `833692b` (owner: "ok, pode submeter os 6 jobs do teste de
+  dt"): ou05 11788904, nve05 11788905, ou10 11788906, nve10 11788907, ou10d 11788908, nve10d
+  11788909. No output read yet.

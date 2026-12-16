@@ -37,4 +37,5 @@ ID-1 is reserved for the pilot (`docs/experiments/pilot-r10-T400.md`).
 - Evidence: none yet (`results/warm300-pt-333K-<date>/` once registered); first batch scanned:
   `results/w300pt-mlmd333-b1-2026-12-16`.
 - Method: `docs/experiments/warm300-pt-333K.md`. Jobs: 11788416–11788439 (first batch, 24
-  replicas); second batch not submitted. Cost: from the ledger.
+  replicas); 11788923–11788940 (second batch, 18 of 21 replicas, submitted 2026-12-16);
+  r15_neut s1–s3 not yet submitted. Cost: from the ledger.

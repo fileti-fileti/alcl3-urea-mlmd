@@ -12,11 +12,14 @@ One line per term.
 - **Claim**: a statement in `docs/claims.md` with a reading rule fixed before the result.
 - **Committee**: models trained alike with different seeds; their disagreement estimates the model's uncertainty. Not used here (ADR-0015).
 - **CSVR**: canonical sampling through velocity rescaling (Bussi thermostat); used in Davi's MLMD.
+- **D mass (heavy H)**: `masses_amu {"H": 2.014101778}` in `run.json` (`src/mlmd.py`): H at the deuterium mass to allow a longer time step; same classical equilibrium, slower kinetics (`docs/experiments/dt-check-r15reag-T333.md`).
 - **Deploy key**: an ssh key with access to one GitHub repo only; one per (repo, machine) (ADR-0012).
 - **Driver check**: one test run of a new MLMD protocol before its counted runs (load, stability, speed, outputs read by the analysis); never counted in a claim (e.g. `runs/w300ptcheck-r10-T333-neut` for ID-3).
+- **dt check**: the test of dt = 1 fs (real H and D mass) against 0.5 fs with warm300 on r15_reag at 333 K: stability, NVE drift, N-H width (`docs/experiments/dt-check-r15reag-T333.md`).
 - **ΔE_PT**: proton-transfer energy E(H on O) − E(H on N) at one fixed geometry, within one functional (`docs/experiments/hybrid-pt-check.md`).
 - **Free urea**: a urea none of whose N and O atoms is within 2.0 Å of an Al (census radii Al 1.0, N 1.0, O 1.0 Å).
 - **Handoff**: a note from another site (neumann, Davi) about what was sent; `docs/handoffs/`.
+- **Intact pairs**: in `src/bond_width.py`, a bond counts in a frame only if shorter than the cut (`intact_std_A`, `intact_mean_A`); the rest are counted as `beyond_cut`.
 - **Legacy result**: a result made outside this repo, registered verbatim as `results/legacy-*` (ADR-0008).
 - **massive_ou / nve**: stage kinds of `src/mlmd.py`: one Ornstein-Uhlenbeck thermostat per degree of freedom (Davi's massive CSVR), and velocity Verlet without thermostat.
 - **MLMD**: molecular dynamics driven by a machine-learned force field (here MACE).
@@ -24,6 +27,7 @@ One line per term.
 - **Neutral start (neutro)**: an r = 1.0 start of neutral adducts [AlCl3(urea)] (urea O-bound), as the AIMD seed r10_neut and model P4 of Carrasco-Busturia et al. 2021; no 1512-atom box yet (journal 2026-11-28).
 - **NPT relaxation**: short NPT stage that only brings the start-box pressure to plausible values; not a measurement (ADR-0016). Superseded by ADR-0019: no NPT stage.
 - **Pilot phases**: phase 1 = the first 200 ps of production, exploration, never judged; phase 2 = its extension (`prod2`), judged by the reading rule fixed between the phases (`docs/experiments/pilot-r10-T400.md`).
+- **Production phases**: the pilot phases applied to the 333 K production (`docs/experiments/prod-T333.md`): phase 1 = prod 0–200 ps, never judged; phase 2 judged at check points every 250 ps.
 - **PT event / flicker**: in one trajectory, at least 10 consecutive frames (50 fs at one frame every 5 fs) with one or more ureate or uronium; shorter stretches are flickers (`src/pt_events.py`, claim ID-3).
 - **r**: AlCl3:urea molar ratio (r = 1.3: 39 Al per 30 urea in the AIMD seed).
 - **rdf-aimd-v1**: the owner's test comparing MLMD and AIMD RDFs (`docs/rdf-references.md`).
@@ -42,3 +46,4 @@ One line per term.
 - **warm300** (`t333_warm300_m0`): the MACE model of this repo since ADR-0021; run2r10m0 warm-started and trained 300 epochs with 666 frames at 333 K added (`docs/model.md`).
 - **Urea scan**: `src/urea_scan.py`; per frame, the ureas free / Al-O / Al-N / Al-NO and normal / tautomer (4 H, one or more on O) / ureate / uronium, with the census radii.
 - **Urea proton transfer**: an H moves from an Al-bound urea, which becomes a ureate (3 H, bound to Al through N and O), to the O of a free urea, which becomes a uronium (5 H); H counted with the census radii (N-H, O-H < 1.37 Å). Seen only in starts with free urea (journal 2026-11-28).
+- **x(AlCl4⁻)**: the fraction of the Al that are AlCl4⁻ in a frame (1 Al = 1/126 at r = 1.0); the primary census quantity of ID-1 (`docs/experiments/prod-T333.md`).
