@@ -145,4 +145,51 @@ energy and keep the N-H bond width of the 0.5 fs run? Asked twice: (a) with the 
 ## Results
 - Jobs submitted 2026-12-16 at commit `833692b` (owner: "ok, pode submeter os 6 jobs do teste de
   dt"): ou05 11788904, nve05 11788905, ou10 11788906, nve10 11788907, ou10d 11788908, nve10d
-  11788909. No output read yet.
+  11788909. All six COMPLETED (exit 0:0), 283.5 UA in all (sacct).
+- Read 2026-12-16 with `runs/dtcheck-r15-T333-analysis/dtcheck_read.py` (stdlib; written after
+  the runs, applies the rule above as written). Registered: `results/dtcheck-r15-t333-2026-12-16`
+  (script sha256 in its `MANIFEST.tsv`).
+- Reference check: pass. M1: 6 of 6 pass (every stage done, no `STOPPED`).
+- M2 (slope of `conserved_eV`, 20 ps, meV/atom/ps; limit 0.026): nve05 −0.0010, nve10 −0.0035,
+  nve10d −0.0031. All pass.
+- M3 (`intact_std_A`, 20 blocks of 1 ps; 128 N-H pairs):
+
+  | Run | w ± SE (Å) | R ± SE_R | \|R − 1\| + 2·SE_R | Outcome |
+  |---|---|---|---|---|
+  | ou05 | 0.02975 ± 0.00018 | — | — | reference |
+  | ou10 | 0.03024 ± 0.00014 | 1.0166 ± 0.0078 | 0.0323 | 10: **inconclusive** |
+  | ou10d | 0.03022 ± 0.00017 | 1.0157 ± 0.0085 | 0.0326 | 10d: **inconclusive** |
+
+- Consequence under the rule: neither candidate passes, so the production stays at 0.5 fs and
+  the next options are the owner's.
+- Reported, not judged:
+  - Mean T of the ou runs 332.5, 333.2 and 333.9 K. The NVE runs heat as the start relaxes:
+    first to last ps 348 → 462 K (nve05), 347 → 466 K (nve10), 360 → 472 K (nve10d).
+    σ(etot) in NVE: 0.006, 0.024 and 0.014 eV.
+  - Conserved drift of the ou runs: ou05 0.0031, ou10 0.0240, ou10d 0.0099 meV/atom/ps.
+  - E_pot, first to last ps (eV): ou05 −100020.77 → −100033.43; ou10 −100020.98 → −100034.01;
+    ou10d −100020.80 → −100033.57.
+  - Intact N-H mean 1.0277, 1.0271 and 1.0275 Å; pair-frames beyond the cut 4088, 4819 and 343
+    (ou05, ou10, ou10d).
+  - PT (`urea_scan.py` + `pt_events.py events`, 4001 frames, events ≥ 10 frames = 50 fs):
+
+    | Run | PT frames | tautomer frames | events | flickers |
+    |---|---|---|---|---|
+    | ou05 | 234 | 0 | 3 | 12 |
+    | ou10 | 1859 | 3450 | 7 | 5 |
+    | ou10d | 181 | 0 | 2 | 16 |
+    | nve05 | 4001 | 0 | 1 | 0 |
+    | nve10 | 4001 | 0 | 1 | 0 |
+    | nve10d | 32 | 0 | 0 | 12 |
+
+    In ou10 a tautomer first appears at 1.7 ps and is in every frame from 4 ps to the end, and
+    PT is in every frame of the last 6 ps. nve05 and nve10 share their start state; the D-mass runs start from another
+    equilibration. One trajectory per variant cannot tell a dt effect from chance.
+  - Speed 19.5–20.1 steps/s.
+  - Harmonic expectation (Background, not part of the rule): +4.3 % (H) and +1.6 % (D);
+    measured R − 1: +1.7 % and +1.6 %.
+- Decision (owner, 2026-12-16): dt 1 fs with H at the D mass for the production, ADR-0022.
+  - The agent first offered the options before reading the PT part; the owner chose "opcao 2.
+    1fs H real.".
+  - After the PT part, the agent recommended the D mass; the owner: "troca para 1 fs com massa
+    D".

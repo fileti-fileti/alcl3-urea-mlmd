@@ -1,0 +1,390 @@
+{
+ "traj": "runs/dtcheck-r15-T333-reag-nve10/prod.xyz",
+ "box_A": 20.550878,
+ "ureas": 32,
+ "partial_last_frame": false,
+ "frames": 4001,
+ "frames_with_transfer": 4001,
+ "first_transfer_frame": 0,
+ "max": {
+  "free": 18,
+  "al_O": 22,
+  "al_N": 7,
+  "al_NO": 4,
+  "normal": 30,
+  "tautomer": 0,
+  "ureate": 3,
+  "uronium": 3,
+  "h_on_O": 3,
+  "orphan_NO": 0,
+  "unbonded_H": 0
+ },
+ "first": {
+  "free": 13,
+  "al_O": 13,
+  "al_N": 6,
+  "al_NO": 0,
+  "normal": 30,
+  "tautomer": 0,
+  "ureate": 1,
+  "uronium": 1,
+  "h_on_O": 0,
+  "orphan_NO": 0,
+  "unbonded_H": 0
+ },
+ "last": {
+  "free": 8,
+  "al_O": 20,
+  "al_N": 2,
+  "al_NO": 2,
+  "normal": 28,
+  "tautomer": 0,
+  "ureate": 2,
+  "uronium": 2,
+  "h_on_O": 2,
+  "orphan_NO": 0,
+  "unbonded_H": 0
+ },
+ "blocks": [
+  {
+   "first_frame": 0,
+   "last_frame": 200,
+   "mean": {
+    "free": 15.27363184079602,
+    "al_O": 12.965174129353233,
+    "al_N": 3.7611940298507465,
+    "al_NO": 0.0,
+    "normal": 30.0,
+    "tautomer": 0.0,
+    "ureate": 1.0,
+    "uronium": 1.0,
+    "h_on_O": 0.0,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 201,
+   "last_frame": 400,
+   "mean": {
+    "free": 14.375,
+    "al_O": 13.46,
+    "al_N": 3.705,
+    "al_NO": 0.46,
+    "normal": 30.0,
+    "tautomer": 0.0,
+    "ureate": 1.0,
+    "uronium": 1.0,
+    "h_on_O": 0.0,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 401,
+   "last_frame": 600,
+   "mean": {
+    "free": 13.5,
+    "al_O": 15.095,
+    "al_N": 2.215,
+    "al_NO": 1.19,
+    "normal": 30.0,
+    "tautomer": 0.0,
+    "ureate": 1.0,
+    "uronium": 1.0,
+    "h_on_O": 0.0,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 601,
+   "last_frame": 800,
+   "mean": {
+    "free": 11.94,
+    "al_O": 16.49,
+    "al_N": 1.715,
+    "al_NO": 1.855,
+    "normal": 29.06,
+    "tautomer": 0.0,
+    "ureate": 1.47,
+    "uronium": 1.47,
+    "h_on_O": 0.47,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 801,
+   "last_frame": 1000,
+   "mean": {
+    "free": 11.11,
+    "al_O": 16.845,
+    "al_N": 1.85,
+    "al_NO": 2.195,
+    "normal": 28.0,
+    "tautomer": 0.0,
+    "ureate": 2.0,
+    "uronium": 2.0,
+    "h_on_O": 1.0,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 1001,
+   "last_frame": 1200,
+   "mean": {
+    "free": 11.0,
+    "al_O": 16.94,
+    "al_N": 1.82,
+    "al_NO": 2.24,
+    "normal": 28.0,
+    "tautomer": 0.0,
+    "ureate": 2.0,
+    "uronium": 2.0,
+    "h_on_O": 1.01,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 1201,
+   "last_frame": 1400,
+   "mean": {
+    "free": 11.13,
+    "al_O": 16.695,
+    "al_N": 2.015,
+    "al_NO": 2.16,
+    "normal": 27.97,
+    "tautomer": 0.0,
+    "ureate": 2.015,
+    "uronium": 2.015,
+    "h_on_O": 1.015,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 1401,
+   "last_frame": 1600,
+   "mean": {
+    "free": 11.055,
+    "al_O": 16.74,
+    "al_N": 1.91,
+    "al_NO": 2.295,
+    "normal": 28.0,
+    "tautomer": 0.0,
+    "ureate": 2.0,
+    "uronium": 2.0,
+    "h_on_O": 1.0,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 1601,
+   "last_frame": 1800,
+   "mean": {
+    "free": 10.275,
+    "al_O": 17.425,
+    "al_N": 2.04,
+    "al_NO": 2.26,
+    "normal": 28.0,
+    "tautomer": 0.0,
+    "ureate": 2.0,
+    "uronium": 2.0,
+    "h_on_O": 0.935,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 1801,
+   "last_frame": 2000,
+   "mean": {
+    "free": 10.175,
+    "al_O": 17.485,
+    "al_N": 2.085,
+    "al_NO": 2.255,
+    "normal": 28.0,
+    "tautomer": 0.0,
+    "ureate": 2.0,
+    "uronium": 2.0,
+    "h_on_O": 0.905,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 2001,
+   "last_frame": 2200,
+   "mean": {
+    "free": 10.31,
+    "al_O": 17.595,
+    "al_N": 1.825,
+    "al_NO": 2.27,
+    "normal": 28.0,
+    "tautomer": 0.0,
+    "ureate": 2.0,
+    "uronium": 2.0,
+    "h_on_O": 0.995,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 2201,
+   "last_frame": 2400,
+   "mean": {
+    "free": 10.22,
+    "al_O": 17.765,
+    "al_N": 1.78,
+    "al_NO": 2.235,
+    "normal": 28.0,
+    "tautomer": 0.0,
+    "ureate": 2.0,
+    "uronium": 2.0,
+    "h_on_O": 0.905,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 2401,
+   "last_frame": 2600,
+   "mean": {
+    "free": 10.295,
+    "al_O": 17.985,
+    "al_N": 1.48,
+    "al_NO": 2.24,
+    "normal": 28.0,
+    "tautomer": 0.0,
+    "ureate": 2.0,
+    "uronium": 2.0,
+    "h_on_O": 0.99,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 2601,
+   "last_frame": 2800,
+   "mean": {
+    "free": 9.125,
+    "al_O": 19.34,
+    "al_N": 1.295,
+    "al_NO": 2.24,
+    "normal": 28.0,
+    "tautomer": 0.0,
+    "ureate": 2.0,
+    "uronium": 2.0,
+    "h_on_O": 1.785,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 2801,
+   "last_frame": 3000,
+   "mean": {
+    "free": 8.645,
+    "al_O": 19.69,
+    "al_N": 1.51,
+    "al_NO": 2.155,
+    "normal": 28.0,
+    "tautomer": 0.0,
+    "ureate": 2.0,
+    "uronium": 2.0,
+    "h_on_O": 1.765,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 3001,
+   "last_frame": 3200,
+   "mean": {
+    "free": 8.795,
+    "al_O": 19.485,
+    "al_N": 1.465,
+    "al_NO": 2.255,
+    "normal": 28.0,
+    "tautomer": 0.0,
+    "ureate": 2.0,
+    "uronium": 2.0,
+    "h_on_O": 1.98,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 3201,
+   "last_frame": 3400,
+   "mean": {
+    "free": 8.445,
+    "al_O": 19.44,
+    "al_N": 1.895,
+    "al_NO": 2.22,
+    "normal": 28.0,
+    "tautomer": 0.0,
+    "ureate": 2.0,
+    "uronium": 2.0,
+    "h_on_O": 1.975,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 3401,
+   "last_frame": 3600,
+   "mean": {
+    "free": 8.23,
+    "al_O": 19.515,
+    "al_N": 1.97,
+    "al_NO": 2.285,
+    "normal": 28.0,
+    "tautomer": 0.0,
+    "ureate": 2.0,
+    "uronium": 2.0,
+    "h_on_O": 2.0,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 3601,
+   "last_frame": 3800,
+   "mean": {
+    "free": 8.07,
+    "al_O": 19.45,
+    "al_N": 2.195,
+    "al_NO": 2.285,
+    "normal": 27.97,
+    "tautomer": 0.0,
+    "ureate": 2.015,
+    "uronium": 2.015,
+    "h_on_O": 2.0,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  },
+  {
+   "first_frame": 3801,
+   "last_frame": 4000,
+   "mean": {
+    "free": 8.165,
+    "al_O": 19.445,
+    "al_N": 2.15,
+    "al_NO": 2.24,
+    "normal": 27.97,
+    "tautomer": 0.0,
+    "ureate": 2.015,
+    "uronium": 2.015,
+    "h_on_O": 2.015,
+    "orphan_NO": 0.0,
+    "unbonded_H": 0.0
+   }
+  }
+ ]
+}

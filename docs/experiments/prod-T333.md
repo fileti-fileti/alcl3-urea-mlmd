@@ -23,6 +23,8 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
   first.
 - dt and H mass fixed by the dt check (`dt-check-r15reag-T333.md`). If they differ from
   ADR-0018/0019 (0.5 fs, real masses), an ADR comes first.
+  - Closed 2026-12-16 by ADR-0022: dt 1 fs with H at the D mass. The dt check read
+    "inconclusive"; the choice is the owner's.
 - The owner's ok of this design and of the phase-1 cost.
 
 ## Design
@@ -42,12 +44,12 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
   |---|---|---|---|---|---|
   | min | FIRE, fixed cell | — | fmax 0.05 eV/Å or 2000 steps | — | log |
   | eq | `massive_ou`, 333 K | 0.25 fs | 2 ps | τ 10 fs | thermo / 10 fs |
-  | prod | `massive_ou`, 333 K | dt check (0.5 or 1 fs) | phase 1: 200 ps; phase 2: extensions | τ 100 fs | thermo / 10 fs, frames / 50 fs |
+  | prod | `massive_ou`, 333 K | 1 fs (ADR-0022) | phase 1: 200 ps; phase 2: extensions | τ 100 fs | thermo / 10 fs, frames / 50 fs |
 
   - The pilot's protocol (ADR-0018, ADR-0019), at 333 K instead of 400 K.
   - Guards (non-finite energy or forces, a pair closer than 0.6 Å) run every 10 fs. A
     checkpoint is written every 2000 steps.
-  - The H mass is the one the dt check chose (`masses_amu`, if D).
+  - H at the D mass in every stage: `masses_amu` `{"H": 2.014101778}` (ADR-0022).
 - Direct at 333 K, without annealing at a higher T.
   - ADR-0020 named "equilibrate at 400 K and cool" as an example. The agent advises against it:
     both starts would then pass through the same 400 K state, and 333 K dynamics may be too slow
@@ -77,7 +79,7 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
     ran at 6.13 steps/s in float64 (smoke bench, ADR-0018); the real speed comes from the
     first segment.
 
-  | | dt 0.5 fs | dt 1 fs |
+  | | dt 0.5 fs | dt 1 fs (ADR-0022) |
   |---|---|---|
   | phase 1 (200 ps), per start | ≈ 18.6 h, ≈ 2.0k UA | ≈ 9.5 h, ≈ 1.0k UA |
   | phase 1, three starts | ≈ 5.9k UA | ≈ 3.0k UA |
@@ -126,8 +128,10 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
   stress, so NVT only.
 - The per-degree-of-freedom thermostat (friction 1/τ = 10 ps⁻¹) slows the kinetics by an
   unmeasured amount (ADR-0018). It does not change the equilibrium.
-- With a D mass for H (if the dt check chooses it), the kinetics is slower but the classical
-  equilibrium is the same.
+- With the D mass for H (ADR-0022), motions of H alone are slower by up to √2 and PT rates do
+  not compare with the AIMD; the classical equilibrium is the same.
+- dt 1 fs is the owner's decision: the dt check read "inconclusive" for 1 fs with either mass
+  (448 atoms, 20 ps, one trajectory per variant). It did not test the 1512-atom box.
 - The model has no committee, so uncertainty shows only as instability or in comparisons with
   the AIMD (ADR-0021). Whether PBE-D3(BJ) is right about the PT is ID-2.
 - `/scratch` purges files unmodified for 60 days. TODO(owner): the backup location for the

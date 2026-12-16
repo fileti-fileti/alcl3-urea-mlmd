@@ -1,0 +1,19 @@
+{
+ "csv": "runs/dtcheck-r15-T333-analysis/pt-nve10d.per_frame.csv",
+ "seed": "r15_reag",
+ "kind": "mlmd",
+ "replica": 1,
+ "expect_frames": 4001,
+ "frames": 4001,
+ "min_frames": 10,
+ "pt_frames": 32,
+ "pt_fraction": 0.007998000499875032,
+ "tautomer_frames": 0,
+ "events": [],
+ "n_events": 0,
+ "has_event": false,
+ "first_event_frame": null,
+ "flickers": 12,
+ "flicker_frames": 32,
+ "complete": true
+}

@@ -1,5 +1,6 @@
 # 0018. One thermostat per degree of freedom (massive_ou) for MLMD equilibration and production
-- Status: Accepted. NPT stage superseded by [0019](0019-nvt-at-training-density.md).
+- Status: Accepted. NPT stage superseded by [0019](0019-nvt-at-training-density.md); production
+  time step (0.5 fs) superseded by [0022](0022-dt-1fs-deuterium-mass.md).
 - Date: 2026-11-25. Decided by: owner (Eudes Fileti). Process: ADR-0013.
 
 ## Context

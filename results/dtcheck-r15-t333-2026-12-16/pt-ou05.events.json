@@ -1,0 +1,32 @@
+{
+ "csv": "runs/dtcheck-r15-T333-analysis/pt-ou05.per_frame.csv",
+ "seed": "r15_reag",
+ "kind": "mlmd",
+ "replica": 1,
+ "expect_frames": 4001,
+ "frames": 4001,
+ "min_frames": 10,
+ "pt_frames": 234,
+ "pt_fraction": 0.058485378655336165,
+ "tautomer_frames": 0,
+ "events": [
+  [
+   0,
+   136
+  ],
+  [
+   3842,
+   3895
+  ],
+  [
+   3922,
+   3933
+  ]
+ ],
+ "n_events": 3,
+ "has_event": true,
+ "first_event_frame": 0,
+ "flickers": 12,
+ "flicker_frames": 31,
+ "complete": true
+}

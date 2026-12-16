@@ -1,6 +1,7 @@
 # 0019. NVT at the training density for both starts; no NPT stage
 - Status: Accepted. Supersedes [0016](0016-npt-pressure-relaxation.md) and the NPT stage of
-  [0018](0018-per-dof-thermostat.md).
+  [0018](0018-per-dof-thermostat.md). Production time step (0.5 fs) superseded by
+  [0022](0022-dt-1fs-deuterium-mass.md).
 - Date: 2026-11-27. Decided by: owner (Eudes Fileti). Process: ADR-0013.
 
 ## Context

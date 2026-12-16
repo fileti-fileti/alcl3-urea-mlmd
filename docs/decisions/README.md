@@ -28,10 +28,11 @@ this project.
 | [0015](0015-scope-sites-model-engine.md) | Scope, sites, fixed model and MLMD engine | Accepted; model superseded by 0021 |
 | [0016](0016-npt-pressure-relaxation.md) | Short NPT to relax the start-box pressure with a stress-free model | Superseded by 0019 |
 | [0017](0017-sdumont-cost-unit-ua.md) | SDumont cost unit: UA from sacct | Accepted |
-| [0018](0018-per-dof-thermostat.md) | One thermostat per degree of freedom (massive_ou) for MLMD | Accepted; NPT stage superseded by 0019 |
-| [0019](0019-nvt-at-training-density.md) | NVT at the training density for both starts; no NPT stage | Accepted |
+| [0018](0018-per-dof-thermostat.md) | One thermostat per degree of freedom (massive_ou) for MLMD | Accepted; NPT stage superseded by 0019, production dt by 0022 |
+| [0019](0019-nvt-at-training-density.md) | NVT at the training density for both starts; no NPT stage | Accepted; production dt superseded by 0022 |
 | [0020](0020-target-temperature-333K.md) | Target temperature 333 K; training to cover it with priority | Accepted |
 | [0021](0021-model-warm300.md) | Model warm300 replaces run2r10m0 | Accepted |
+| [0022](0022-dt-1fs-deuterium-mass.md) | Production time step 1 fs, with the deuterium mass for H | Accepted |
 
 ## Template
 
