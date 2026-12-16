@@ -14,6 +14,64 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+## 2026-12-15 — sdumont — ID-3: AIMD reference complete, driver check passed, 24 replicas submitted
+- Goal: receive the neumann events of the 7 new 333 K seeds; write the ID-3 configs; check the
+  driver; submit the first replicas.
+- Done:
+  - Neumann delivery `w300pt-aimd-t333-v1.tar.gz`: sha256 `dc1de4cc…4470` equals the sender's.
+    - It has its line in `data/inbox/SHA256SUMS`, is extracted read-only to
+      `data/w300pt-aimd-t333-v1/`, and is registered as
+      `results/w300pt-aimd333-neumann-2026-12-15` (47 files).
+    - Handoff: `docs/handoffs/2026-12-15-neumann-pt-events-333K.md` (`62fc4ce`).
+  - Starts: 15 `init.xyz` copied read-only to `data/w300pt-starts/` (`SHA256SUMS`). For the 8
+    existing seeds, the T333 start equals the T400 one.
+  - Configs: 46 in `configs/mlmd/w300pt/` (45 replicas plus the driver check), validated by
+    `src/mlmd.py` `load_config` (`62fc4ce`).
+  - Driver check: job 11788398 (`sequana_gpu_dev`, commit `62fc4ce`), COMPLETED 0:0, 13:57
+    wall, 24.6450 UA in the ledger (`a3c649b`).
+  - First batch: 24 replicas of the 8 existing seeds, prepared at `a3c649b` and submitted as
+    jobs 11788416–11788439 (`sequana_gpu`, 30 min). At the end of the session 1 was running
+    and 23 pending.
+- Results:
+  - ID-3 AIMD reference, fixed before any MLMD output: a_s = 1 for r10_reag, r10_fora, r13_reag
+    and r15_reag; a_s = 0 for the other 11 seeds (`docs/experiments/warm300-pt-333K.md`).
+    - `pt_events.py`, rerun here, reproduces the 11 delivered events files.
+    - The 4 legacy seeds delivered twice give scan CSVs identical frame by frame to those from
+      Davi's copy, although their joined trajectories differ by sha256.
+  - Driver check (a test, not in ID-3): warm300 loads and runs.
+    - 19.7 steps/s for 432 atoms in float64.
+    - T 331.8 ± 11.9 K over the second half of prod; conserved-quantity drift −0.0118 eV over
+      5 ps.
+    - 2:53 of fixed cost before the driver starts.
+    - `urea_scan` + `pt_events` read its 1001 prod frames as complete.
+- Decisions (owner, 2026-12-15):
+  - Write the configs and prepare the check: "pode escrever as configs e preparar o job de
+    checagem".
+  - Submit the check: "continuemos", given in reply to the agent's question whether to submit
+    it.
+  - One job per replica, first batch of 24 (recorded in the experiment doc): "ok, pode
+    preparar e submeter os 24 jobs".
+- Problems:
+  - The delivery differs from the request: no `init_check.txt`, `inputs.sha256` or
+    `versions.txt`, and 4 legacy seeds came on top. The T333 = T400 start check of the 7 new
+    seeds is still open.
+  - The README reports that AIMD transfer counts of the new seeds (frame pool, 2026-12-03) were
+    known before the ID-3 rule. Those are reference counts, not MLMD outcomes; recorded in the
+    experiment doc.
+  - The Claude Code session dropped once during the driver check, and its background wait
+    died with it.
+    - A second VS Code extension host started at about 21:17. The cause was not established:
+      SSH or VPN drop, or a window reload.
+    - The login-node CPU limit is 1800 s, soft and hard alike.
+    - Advice given: `ServerAliveInterval` in the Mac's ssh config, and `caffeinate` on the Mac.
+  - `ps -u`/`-U` fails on sdumont17 ("user name does not exist"); `/proc` works.
+- Next:
+  - The 24 jobs: exit codes, 1001 frames each, `urea_scan` + `pt_events events`, register,
+    ledger.
+  - The owner's start check (sha256 of the 7 T333 `init.xyz` on neumann), then prepare and
+    submit the 21 replicas (ask first).
+  - Then run `pt_events.py judge` on the 15 seeds and read ID-3 by the fixed rule.
+
 ## 2026-12-15 — sdumont — warm300 arrives: ADR-0021, claim ID-3 rule fixed, neutro scanned
 - Goal: close the neutro run; receive Davi's new model; check the start boxes; fix the rule of
   the 333 K proton-transfer test.

@@ -13,6 +13,7 @@ One line per term.
 - **Committee**: models trained alike with different seeds; their disagreement estimates the model's uncertainty. Not used here (ADR-0015).
 - **CSVR**: canonical sampling through velocity rescaling (Bussi thermostat); used in Davi's MLMD.
 - **Deploy key**: an ssh key with access to one GitHub repo only; one per (repo, machine) (ADR-0012).
+- **Driver check**: one test run of a new MLMD protocol before its counted runs (load, stability, speed, outputs read by the analysis); never counted in a claim (e.g. `runs/w300ptcheck-r10-T333-neut` for ID-3).
 - **ΔE_PT**: proton-transfer energy E(H on O) − E(H on N) at one fixed geometry, within one functional (`docs/experiments/hybrid-pt-check.md`).
 - **Free urea**: a urea none of whose N and O atoms is within 2.0 Å of an Al (census radii Al 1.0, N 1.0, O 1.0 Å).
 - **Handoff**: a note from another site (neumann, Davi) about what was sent; `docs/handoffs/`.

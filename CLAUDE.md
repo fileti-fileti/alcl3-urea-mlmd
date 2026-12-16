@@ -162,9 +162,11 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   claim ID-3), run2r10m0 exploration record; boxes r = 1.0 v2 + neutro only; env `mace0316_env`;
   engine ASE; NVT at 1.5398 g/cm³ (ADR-0019); pilot 400 K (run2r10m0) reag, ion, neutro done
   (neutro: no proton transfer in 200 ps); claims ID-2 (hybrid check) and ID-3 (warm300 transfer
-  at 333 K; rule fixed 2026-12-15, a_s = 0 for the 8 existing seeds) pending.
+  at 333 K; rule fixed 2026-12-15, a_s known for all 15 seeds, driver check passed) pending.
 - Now (SDumont):
-  - ID-3: neumann tarball of the 7 new seeds (`docs/handoffs/2026-12-15-request-neumann-pt-events-333K.md`): check, register, a_s; then configs, a driver check on one AIMD box, job packing (ask first).
+  - ID-3 first batch, jobs 11788416–11788439 (24 replicas, 8 existing seeds): exit codes, 1001 prod frames, `urea_scan` + `pt_events events`, register, ledger.
+  - ID-3 second batch (21 replicas, 7 new seeds): prepare and submit after the owner's T333 = T400 start check (ask first).
+  - ID-3 reading: `pt_events.py judge` on the 15 seeds, apply the fixed rule in `docs/claims.md`.
   - Neutro energy against reag and ion (400 K pilot, exploration).
 - Later:
   - 333 K equilibration protocol for the 1512-atom boxes (experiment doc) after ID-3; reading rule + ID-1 after it.
@@ -176,8 +178,9 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - Backup of the models (run2r10m0, warm300), boxes and setup-check start outside `/scratch` (60-day purge).
   - 450 K AIMD for the ion/ionA/ionB/mist seeds (optional, factorial design).
   - Production matrix at 333 K (r = 1.0, 1.3, 1.5; starts); GROMACS NNPot once the collaborator's numbers arrive.
+  - `CLAUDE.md` is over its ~160-line guideline: move history out of the status block.
 - Waiting on owner:
-  - Run the 2026-12-15 neumann request (paths T333/T400 there; numpy in `analysis`?); tarball to `data/inbox/` + its sha256.
+  - T333 start check on neumann: `sha256sum` of the 7 new seeds' `T333/*/init.xyz` (command in chat 2026-12-15), to compare with `docs/handoffs/2026-12-15-neumann-pt-events-333K.md`.
   - neumann box check (one `ssh` command, chat 2026-12-15): which r = 1.3 / 1.5 boxes exist there.
   - warm300: zip sha256 on the Mac and Davi's; warm start and no 333 K active learning agreed with Davi?; where the 333 K MLMD with "spurious" transfer ran; who labelled the 787 frames; neumann handoff of the 333 K AIMD (manifest, sha256, commit).
   - Send `docs/handoffs/2026-12-02-request-neumann-hybrid-pt-check.md` to neumann; its open items: third hybrid, cost limit, DLPNO-CCSD(T) or not.
@@ -190,5 +193,5 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - `extract_species.py` from neumann (`git ls-files` in alcl3-urea finds it); does it classify ureate and uronium?
   - Backup location outside `/scratch` (e.g. `$HOME`): ok to copy ~20 MB there.
   - UA of GPU jobs: does LNCC bill the CPU cores on top of the GPU? (ADR-0017 counts both until known.)
-- Last sync — sdumont: 2026-12-15, end-of-session commit on top of 8b4dd46
+- Last sync — sdumont: 2026-12-15, end-of-session commit on top of a3c649b
 <!-- END STATUS -->

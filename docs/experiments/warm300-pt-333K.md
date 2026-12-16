@@ -140,6 +140,9 @@ the PBE-D3(BJ) AIMD allows, starting from the same structures?
   - Proposed by the agent from the driver check (no new code; a single job in sequence would
     save the ~3 min fixed cost per run but needs a new script). Owner, 2026-12-15: "ok, pode
     preparar e submeter os 24 jobs".
+  - First batch: prepared at commit `a3c649b` and submitted 2026-12-15, jobs 11788416–11788439,
+    in this order: r10_ion s1–s3, r10_mist, r13_ionA, r13_ionB, r13_mist, r15_ionA, r15_ionB,
+    r15_mist.
 
 ## AIMD reference a_s (fixed before any MLMD output)
 - Eight existing seeds, 2026-12-15: a_s = 0 for r10_ion, r10_mist, r13_ionA, r13_ionB, r13_mist,
