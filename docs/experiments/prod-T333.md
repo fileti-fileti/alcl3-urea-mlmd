@@ -106,6 +106,12 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
 - Error: block averages with blocks of at least 2 τ, where τ is the largest integrated
   autocorrelation time of x(AlCl4⁻) over the three starts in phase 1. The block length is
   rounded up to a multiple of 10 ps.
+  - τ estimator (fixed 2026-12-18, before any τ was computed; owner: "sim"):
+    τ = 1 + 2 Σ_{t=1..M} ρ(t) on the per-frame series (50 fs) of each start, M the smallest
+    window with M ≥ 5 τ (Sokal's automatic window); reliable only if N/τ ≥ 50. Convention:
+    emcee's, twice Sokal's τ_int (the conservative one). `src/autocorr.py` (`8cf29a5`).
+    Agent's justification: fixed before the curves are seen, so the estimator cannot be
+    chosen for a small τ (small SE, easier "yes").
 - Convergence at a check point: over the trailing window W, the following must hold.
   - For every pair of starts, |x̄_i − x̄_j| < 2·√(SE_i² + SE_j²).
   - Each SE ≤ 0.02, so that a noisy run cannot pass by its large error.
