@@ -5,6 +5,7 @@ One line per term.
 - **ADR**: Architecture Decision Record, `docs/decisions/NNNN-*.md`; never edited once accepted, only superseded.
 - **AIMD system labels** (`r10_mist`, `r13_ionA`, `r15_neut`, ...): start seeds of the neumann AIMD; `rNN` is r × 10. TODO(owner): meaning of mist, neut, fora, reag, ion, ionA, ionB.
 - **AIMD**: ab initio molecular dynamics (here CP2K, PBE-D3(BJ)/DZVP, on neumann); the quantum reference for the MLMD RDFs.
+- **Analysis plan**: `docs/analysis-plan.md`; the paper's properties, what each needs from a trajectory, and whether regime A or B gives it (draft, 2026-12-17).
 - **Block error**: standard error from contiguous blocks of frames; a lower bound when blocks are shorter than the correlation time.
 - **Census**: count of Al species per frame with the neumann bond criterion (CLAUDE.md, Same model, same census).
 - **Chain**: the self-resubmitting sequence of 24 h jobs of one run (`scripts/prep_mlmd.py`): exit 3 of `src/mlmd.py` (budget reached, checkpoint written) submits the next job, up to `--max-chain`.

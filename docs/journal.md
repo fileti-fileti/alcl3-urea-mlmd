@@ -14,6 +14,66 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+## 2026-12-17 — sdumont — production phase 1 read; analysis plan and ADR-0023 drafted
+- Goal: the Now tasks: phase-1 speed, the phase-1 reading (thermo, guards, N-H spread, PT per
+  frame) and its registration; the analysis plan and the ADR for regimes A / B.
+- Done:
+  - Start: in sync with `origin/main` at `cd55fa4`, no pull.
+  - Phase 1 (jobs 11789650 reag, 11789651 ion, 11789652 neut): COMPLETED 0:0, ended 2026-12-17
+    00:47–01:03, one segment each, every stage done, no guard stop, 4001 prod frames each.
+  - Thermo: `runs/prod-r10-T333-analysis/phase1_thermo.py` (stdlib, after the pilot's
+    `energy.py`). Checked with awk: the reag 180–200 ps E_pot block (−312954.91 eV, 2001 rows),
+    the neut conserved slope (+0.0074 eV/ps) and the reag E_pot slope over 100–200 ps
+    (−0.0651 eV/ps) equal the script's.
+  - N-H spread and PT per frame: `runs/prod-r10-T333-analysis/run_scan.sh` (clean shell;
+    `bond_width.py` d5c91687… and `urea_scan.py` 345611aa… enforced; 10 blocks of 20 ps) at
+    `cd55fa4`, clean tree; 5 min on the login node.
+  - Registered `results/prod-r10-t333-phase1-2026-12-17` (36 files, `--check` OK).
+  - `docs/analysis-plan.md` (draft) and ADR-0023 (Proposed); `prod-T333.md` Results and the ADR
+    index: `6b48b69`.
+  - Ledger: 3 rows added (1041.1850 + 1013.7133 + 1023.9600 UA). Skipped: 1 ended job outside
+    the project (11789710 `dc1-b1-windows`, work dir in `pb-mace-store`).
+  - Glossary: Analysis plan.
+- Results (exploration, never judged; `prod-T333.md` Results):
+  - Speed 5.90 / 6.07 / 6.01 steps/s (reag / ion / neut): 9.41 / 9.15 / 9.25 h per 200 ps of
+    prod (estimate ≈ 9.5 h).
+  - T 333.16 / 332.72 / 333.24 K; conserved drift +0.0086 / +0.0080 / +0.0049 meV/atom/ps.
+  - ion and neut: no PT frame; all 126 ureas O-bound and normal; neut − ion E_pot −0.03 ± 0.16
+    eV per box over 100–200 ps; intact N-H std 0.0272–0.0276 Å, flat.
+  - reag: E_pot 47.03 ± 0.95 (vs ion) and 47.06 ± 0.95 (vs neut) eV per box higher, still
+    falling (−0.065 eV/ps). PT in all 4001 frames. Per 20 ps block, first → last: free ureas
+    69.6 → 49.1, pairs 4.9 → 7.7, tautomers 0 → 2.0. Intact N-H std 0.0303 → 0.0294 Å.
+  - For context, the 400 K pilot reag (`results/urea-scan-2026-11-28`, run2r10m0, 0.5 fs, real
+    H): free ureas 80 → 36 in 200 ps; a tautomer in 12734 of 20001 frames (at most 1). So
+    tautomers in reag are not specific to the 1 fs / D-mass protocol.
+  - Cost per ns per start at the phase-1 speed and 106 UA/h: ≈ 4.9–5.0k UA at 1 fs (A),
+    ≈ 9.7–10.0k UA at 0.5 fs (B).
+- Decisions (owner, 2026-12-17):
+  - Phase-1 reading: "comece a leitura".
+  - Register, then the plan and the ADR, then record: "faz 1, depois 2. E entao registra."
+  - Commit and the two diffs (`prod-T333.md` Results, ADR index): "commita. e aplicas os
+    diffs."
+  - The agent's small choices, reported in chat:
+    - `bond_width.py` and `urea_scan.py` use 10 blocks of 20 ps; the pilot used 5 of 40 ps.
+      The per-frame CSV allows any blocking.
+    - Pressure is not read (warm300 has no trained stress).
+    - `pt_events.py` is not run (production does not use the 5 fs event rule).
+  - ADR-0023 (regimes A / B): Proposed; the owner's ok is pending.
+- Problems:
+  - In chat the agent said the reag tautomer was "estável a partir de ~40 ps". The per-frame
+    counts show gaps until 123.25 ps: at least one tautomer in 333 of 400 frames of the
+    40–60 ps block, and in 394–400 of each later block. Corrected before the docs.
+    - Root cause: persistence read from block means, as with the ou10 tautomer on 2026-12-16.
+    - Next time: check the per-frame series before saying when a state starts or holds.
+  - In the drafts, "47.1 ± 1.0" rounded two differences (47.03 and 47.06 ± 0.95) into one.
+    Corrected before they were shown.
+- Next:
+  - Owner: the ADR-0023 answer; `analysis-plan.md` questions 1–6; `extract_species.py`; the
+    UA budget; the backup location (3 × 217 MB of phase-1 frames only on `/scratch`).
+  - Agent: `extract_species.py` into `src/` with its test. Then the phase-1 census, τ, the
+    phase-2 numbers and the pending ID-1, the owner's ok, and the request to extend.
+  - Agent: phase-1 RDFs with `src/rdf_aimd_v1/rdf.py` (reported, not judged).
+
 ## 2026-12-16 — sdumont — dt check and ID-3 read; ADR-0022; production phase 1 submitted
 - Goal:
   - Sync, then the Now tasks: r15_neut s1–s3, the dt-check rule, the ID-3 second batch and its
