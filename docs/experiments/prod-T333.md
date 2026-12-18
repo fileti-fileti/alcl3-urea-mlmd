@@ -70,6 +70,13 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
 - Phases (as the pilot, ADR-0013):
   - Phase 1, 0–200 ps of prod, exploration only and never judged. It gives the
     autocorrelation time of the census quantity, the trend of each start and the real speed.
+  - Phase 1b, reag only: prod 200–1000 ps (stage `prod1b`, 800 ps, appended to the same run
+    as the pilot's extension), exploration only and never judged. Added 2026-12-17 (owner:
+    "aprovo a fase 1B."), before any census and before the phase-2 numbers. Reason: reag
+    was still relaxing at 200 ps (E_pot ≈ 47 eV per box above ion and neut, −0.065 eV/ps),
+    so it needs this burn-in whatever the rule says; ion and neut (flat, in agreement)
+    wait. For the rule, reag's phase 1 is prod + prod1b (0–1000 ps). Its phase 2 continues
+    from the end of `prod1b`. Estimate ≈ 37.6 h, ≈ 4.0k UA, ≈ 0.87 GB of frames.
   - Phase 2: the same runs extended (a `prod2` stage, as in the pilot doc). It is judged only
     on its own frames.
   - Phase 1 is not an extra test: it is the start of the production runs.
