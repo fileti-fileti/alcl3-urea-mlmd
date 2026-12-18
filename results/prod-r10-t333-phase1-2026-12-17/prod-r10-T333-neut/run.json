@@ -1,0 +1,67 @@
+{
+ "description": "Production r = 1.0, 333 K, neutral-adduct start: phase 1, prod 0-200 ps (claim ID-1, docs/experiments/prod-T333.md). warm300 float64 (ADR-0021); NVT at the training density 1.5398 g/cm3 (ADR-0019); per-degree-of-freedom thermostat (ADR-0018); prod dt 1 fs with H at the deuterium mass in every stage (ADR-0022).",
+ "model": {
+  "path": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/data/models/t333_warm300_m0/alcl3_urea_t333_warm300_m0.model",
+  "sha256": "91d2214d50a4bb31a338b9e943aba5648044d5ceccecea6e79293f71313cce58"
+ },
+ "dtype": "float64",
+ "structure": {
+  "path": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/data/boxes/mlmd-boxes-r1.0-neutro-v2/r1.0_neutro.pdb",
+  "box_A": 29.729979
+ },
+ "seed": 3,
+ "min_distance_A": 0.6,
+ "check_every": 10,
+ "ckpt_every": 2000,
+ "stages": [
+  {
+   "name": "min",
+   "kind": "minimise",
+   "fmax_eV_A": 0.05,
+   "max_steps": 2000
+  },
+  {
+   "name": "eq",
+   "kind": "massive_ou",
+   "dt_fs": 0.25,
+   "ps": 2.0,
+   "T_K": 333,
+   "taut_fs": 10,
+   "thermo_every": 40,
+   "dump_every": 0
+  },
+  {
+   "name": "prod",
+   "kind": "massive_ou",
+   "dt_fs": 1.0,
+   "ps": 200.0,
+   "T_K": 333,
+   "taut_fs": 100,
+   "thermo_every": 10,
+   "dump_every": 50
+  }
+ ],
+ "masses_amu": {
+  "H": 2.014101778
+ },
+ "provenance": {
+  "commit": "557833ea8a53d1778e45f92edfa0df12c6a3947f",
+  "config": "configs/mlmd/prod/prod-r10-T333-neut.json",
+  "config_sha256": "e4337cc00012c95a997a3c64a22cb0d86fb4b9272be4a9209b42e08de5c705b4",
+  "structure_sha256": "1a2291b71d1bb7908e7de1b056af456c5f236565dad077d21681fa39bc7709bb",
+  "machine": "sdumont",
+  "host": "sdumont18",
+  "created": "2026-12-16T14:59:18",
+  "slurm": {
+   "partition": "sequana_gpu",
+   "time": "1-00:00:00",
+   "cpus": 6,
+   "mem": "32G",
+   "max_chain": 30,
+   "exclude": "sdumont8042",
+   "margin_s": 600
+  },
+  "env": "/scratch/acmes/eudes.fileti3/projects/shared/envs/mace0316_env",
+  "module": "python/3.10.16_sequana"
+ }
+}

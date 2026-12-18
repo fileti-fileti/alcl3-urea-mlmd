@@ -1,0 +1,54 @@
+model sha256 91d2214d50a4bb31a338b9e943aba5648044d5ceccecea6e79293f71313cce58, dtype float64, box 29.729979 A, masses {'H': 2.014101778}
+stages [('min', 'minimise', None, None, None, None), ('eq', 'massive_ou', 2.0, 333, 0.25, 10), ('prod', 'massive_ou', 200.0, 333, 1.0, 100)]
+composition {'Al': 126, 'C': 126, 'Cl': 378, 'H': 504, 'N': 252, 'O': 126} (1512 atoms, 126 AlCl3 units)
+reag: r1.0_reagentes.pdb seed 1 commit 557833ea8a53 (20001 prod rows, 0.0-200.0 ps)
+ion: r1.0_ionico.pdb seed 2 commit 557833ea8a53 (20001 prod rows, 0.0-200.0 ps)
+neut: r1.0_neutro.pdb seed 3 commit 557833ea8a53 (20001 prod rows, 0.0-200.0 ps)
+
+Guards (min_distance 0.6 A, checked every 10 steps):
+reag  DONE True, STOPPED file False, flagged log lines 0, last line 'all stages done'
+ion   DONE True, STOPPED file False, flagged log lines 0, last line 'all stages done'
+neut  DONE True, STOPPED file False, flagged log lines 0, last line 'all stages done'
+
+Speed (prod wall clock): reag 5.90 steps/s, 9.41 h; ion 6.07 steps/s, 9.15 h; neut 6.01 steps/s, 9.25 h
+
+E_pot (eV), prod blocks of 20 ps:
+block_ps           reag            ion           neut
+  0-20       -312927.37     -312992.93     -312993.10
+ 20-40       -312941.52     -312997.69     -312998.25
+ 40-60       -312944.65     -312997.81     -312999.02
+ 60-80       -312947.63     -312998.69     -312999.78
+ 80-100      -312948.32     -312999.19     -313000.33
+100-120      -312950.22     -313000.07     -313000.19
+120-140      -312951.64     -312999.76     -312999.95
+140-160      -312953.38     -313000.26     -312999.99
+160-180      -312955.08     -313000.37     -313000.01
+180-200      -312954.91     -312999.92     -313000.42
+
+T (K), prod blocks of 20 ps:
+block_ps           reag            ion           neut
+  0-20           333.80         332.93         334.20
+ 20-40           332.50         332.20         333.45
+ 40-60           333.48         333.54         333.01
+ 60-80           333.43         333.25         333.73
+ 80-100          333.28         333.30         332.41
+100-120          333.07         331.70         332.69
+120-140          332.97         332.28         333.25
+140-160          333.30         332.35         333.78
+160-180          331.00         332.51         332.14
+180-200          334.74         333.12         333.76
+
+Whole prod: T mean, T std (rows); conserved-energy slope
+reag  T 333.16 K, std 7.04 K; drift +0.0130 eV/ps = +0.0086 meV/atom/ps
+ion   T 332.72 K, std 6.94 K; drift +0.0122 eV/ps = +0.0080 meV/atom/ps
+neut  T 333.24 K, std 6.95 K; drift +0.0074 eV/ps = +0.0049 meV/atom/ps
+
+Second half (100-200 ps): mean +- SE (5 blocks of 20 ps | 10 blocks of 10 ps)
+reag  E_pot -312953.05 +- 0.94 | +- 0.65 eV; slope -0.0651 eV/ps; T 333.02 +- 0.60 K
+ion   E_pot -313000.08 +- 0.11 | +- 0.09 eV; slope -0.0014 eV/ps; T 332.39 +- 0.23 K
+neut  E_pot -313000.11 +- 0.09 | +- 0.11 eV; slope -0.0025 eV/ps; T 333.13 +- 0.32 K
+
+Differences, second half (error: larger SE of each, in quadrature):
+neut - reag: -47.06 +- 0.95 eV/box = -31.13 +- 0.63 meV/atom = -36.04 +- 0.72 kJ/mol per AlCl3 unit
+neut - ion: -0.03 +- 0.16 eV/box = -0.02 +- 0.10 meV/atom = -0.03 +- 0.12 kJ/mol per AlCl3 unit
+ion - reag: -47.03 +- 0.95 eV/box = -31.11 +- 0.63 meV/atom = -36.01 +- 0.72 kJ/mol per AlCl3 unit

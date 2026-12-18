@@ -1,0 +1,11 @@
+504 bonds N-H in 4001 frames of /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-ion/prod.xyz
+block 1 (frames 0-400): std 0.0275 A, mean 1.0237 A; intact std 0.0275 A, mean 1.0237 A; 0 bond-frames beyond the cut
+block 2 (frames 401-800): std 0.0275 A, mean 1.0236 A; intact std 0.0275 A, mean 1.0236 A; 0 bond-frames beyond the cut
+block 3 (frames 801-1200): std 0.0275 A, mean 1.0236 A; intact std 0.0275 A, mean 1.0236 A; 0 bond-frames beyond the cut
+block 4 (frames 1201-1600): std 0.0274 A, mean 1.0234 A; intact std 0.0274 A, mean 1.0234 A; 0 bond-frames beyond the cut
+block 5 (frames 1601-2000): std 0.0275 A, mean 1.0235 A; intact std 0.0275 A, mean 1.0235 A; 0 bond-frames beyond the cut
+block 6 (frames 2001-2400): std 0.0274 A, mean 1.0234 A; intact std 0.0274 A, mean 1.0234 A; 0 bond-frames beyond the cut
+block 7 (frames 2401-2800): std 0.0274 A, mean 1.0234 A; intact std 0.0274 A, mean 1.0234 A; 0 bond-frames beyond the cut
+block 8 (frames 2801-3200): std 0.0274 A, mean 1.0234 A; intact std 0.0274 A, mean 1.0234 A; 0 bond-frames beyond the cut
+block 9 (frames 3201-3600): std 0.0274 A, mean 1.0233 A; intact std 0.0274 A, mean 1.0233 A; 0 bond-frames beyond the cut
+block 10 (frames 3601-4000): std 0.0276 A, mean 1.0233 A; intact std 0.0276 A, mean 1.0233 A; 0 bond-frames beyond the cut

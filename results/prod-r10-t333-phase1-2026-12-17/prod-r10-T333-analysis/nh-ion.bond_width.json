@@ -1,0 +1,100 @@
+{
+ "pair": "N-H",
+ "cut_A": 1.2,
+ "bonds": 504,
+ "frames": 4001,
+ "blocks": [
+  {
+   "first_frame": 0,
+   "last_frame": 400,
+   "std_A": 0.027484120519347472,
+   "mean_A": 1.0236854103048945,
+   "intact_std_A": 0.027484120519347472,
+   "intact_mean_A": 1.0236854103048945,
+   "beyond_cut": 0
+  },
+  {
+   "first_frame": 401,
+   "last_frame": 800,
+   "std_A": 0.02746918467608042,
+   "mean_A": 1.0235862966450946,
+   "intact_std_A": 0.02746918467608042,
+   "intact_mean_A": 1.0235862966450946,
+   "beyond_cut": 0
+  },
+  {
+   "first_frame": 801,
+   "last_frame": 1200,
+   "std_A": 0.027503732348723834,
+   "mean_A": 1.023571911424349,
+   "intact_std_A": 0.027503732348723834,
+   "intact_mean_A": 1.023571911424349,
+   "beyond_cut": 0
+  },
+  {
+   "first_frame": 1201,
+   "last_frame": 1600,
+   "std_A": 0.027436740704496993,
+   "mean_A": 1.0234498461091661,
+   "intact_std_A": 0.027436740704496993,
+   "intact_mean_A": 1.0234498461091661,
+   "beyond_cut": 0
+  },
+  {
+   "first_frame": 1601,
+   "last_frame": 2000,
+   "std_A": 0.02752114032293278,
+   "mean_A": 1.023493988487837,
+   "intact_std_A": 0.02752114032293278,
+   "intact_mean_A": 1.023493988487837,
+   "beyond_cut": 0
+  },
+  {
+   "first_frame": 2001,
+   "last_frame": 2400,
+   "std_A": 0.027416738872840258,
+   "mean_A": 1.0234312550733258,
+   "intact_std_A": 0.027416738872840258,
+   "intact_mean_A": 1.0234312550733258,
+   "beyond_cut": 0
+  },
+  {
+   "first_frame": 2401,
+   "last_frame": 2800,
+   "std_A": 0.027409064572929395,
+   "mean_A": 1.02335870039343,
+   "intact_std_A": 0.027409064572929395,
+   "intact_mean_A": 1.02335870039343,
+   "beyond_cut": 0
+  },
+  {
+   "first_frame": 2801,
+   "last_frame": 3200,
+   "std_A": 0.02735497121995089,
+   "mean_A": 1.0234294013993182,
+   "intact_std_A": 0.02735497121995089,
+   "intact_mean_A": 1.0234294013993182,
+   "beyond_cut": 0
+  },
+  {
+   "first_frame": 3201,
+   "last_frame": 3600,
+   "std_A": 0.0274304695451262,
+   "mean_A": 1.0232990418884758,
+   "intact_std_A": 0.0274304695451262,
+   "intact_mean_A": 1.0232990418884758,
+   "beyond_cut": 0
+  },
+  {
+   "first_frame": 3601,
+   "last_frame": 4000,
+   "std_A": 0.027623888661140125,
+   "mean_A": 1.0233341135218335,
+   "intact_std_A": 0.027623888661140125,
+   "intact_mean_A": 1.0233341135218335,
+   "beyond_cut": 0
+  }
+ ],
+ "traj": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-ion/prod.xyz",
+ "box_A": 29.729979
+}

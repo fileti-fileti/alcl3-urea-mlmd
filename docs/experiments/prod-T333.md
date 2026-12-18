@@ -150,3 +150,24 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
 - Phase 1 submitted 2026-12-16 at commit `557833e` (owner: "ok, pode submeter os 3 jobs da fase 1"):
   reag 11789650, ion 11789651, neut 11789652. All three started at 15:13:46 (model sha256 checked,
   `masses_amu` applied). No output read yet.
+- Phase 1 ended 2026-12-17 (00:47–01:03): the three jobs COMPLETED 0:0, one segment each, every
+  stage done, no guard stop; 4001 prod frames per start. Prod speed 5.90 (reag), 6.07 (ion),
+  6.01 (neut) steps/s: 9.2–9.4 h per 200 ps (estimate ≈ 9.5 h). Cost 1041.1850, 1013.7133,
+  1023.9600 UA (scheduler accounting).
+- Read 2026-12-17 (exploration, not judged; owner: "comece a leitura"), registered as
+  `results/prod-r10-t333-phase1-2026-12-17` (36 files): `phase1_thermo.py` (stdlib; one block
+  and two slopes checked with awk) and `run_scan.sh` (`bond_width.py` d5c91687…, `urea_scan.py`
+  345611aa…, both enforced; 10 blocks of 20 ps) at `cd55fa4`, clean tree.
+  - T 333.16 / 332.72 / 333.24 K (reag / ion / neut), std 7.0 K. Conserved-energy drift
+    +0.0086 / +0.0080 / +0.0049 meV/atom/ps.
+  - ion and neut: no PT frame; all 126 ureas O-bound to Al and normal in every block (at most
+    2 free ureas in a frame); intact N-H std 0.0272–0.0276 Å, flat. E_pot, 100–200 ps: neut −
+    ion −0.03 ± 0.16 eV per box.
+  - reag: E_pot 47.03 ± 0.95 (vs ion) and 47.06 ± 0.95 (vs neut) eV per box higher, still
+    falling at −0.065 eV/ps over 100–200 ps (its SE understates the error). PT in all 4001
+    frames (3 ureate/uronium pairs at prod frame 0, from min/eq). Means per 20 ps block,
+    first → last: free ureas 69.6 → 49.1, Al–O 43.0 → 58.8, pairs 4.9 → 7.7, tautomers 0 → 2.0
+    (first at 10.4 ps; at least one in 333 of 400 frames of the 40–60 ps block and in 394–400
+    of each later block; two in 384 of the 401 frames of the last block). Intact N-H std
+    0.0303 → 0.0294 Å.
+  - Not read yet: the census (`extract_species.py`), so neither τ nor the phase-2 numbers.

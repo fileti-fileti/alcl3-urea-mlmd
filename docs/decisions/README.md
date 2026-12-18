@@ -33,6 +33,7 @@ this project.
 | [0020](0020-target-temperature-333K.md) | Target temperature 333 K; training to cover it with priority | Accepted |
 | [0021](0021-model-warm300.md) | Model warm300 replaces run2r10m0 | Accepted |
 | [0022](0022-dt-1fs-deuterium-mass.md) | Production time step 1 fs, with the deuterium mass for H | Accepted |
+| [0023](0023-production-regimes-a-b.md) | Production in two regimes: A (sampling) until ID-1 is read, B (dynamics) after | Proposed |
 
 ## Template
 

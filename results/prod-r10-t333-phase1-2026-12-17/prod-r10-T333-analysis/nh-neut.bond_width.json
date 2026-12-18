@@ -1,0 +1,100 @@
+{
+ "pair": "N-H",
+ "cut_A": 1.2,
+ "bonds": 504,
+ "frames": 4001,
+ "blocks": [
+  {
+   "first_frame": 0,
+   "last_frame": 400,
+   "std_A": 0.02747140184828128,
+   "mean_A": 1.0232594239520327,
+   "intact_std_A": 0.02747140184828128,
+   "intact_mean_A": 1.0232594239520327,
+   "beyond_cut": 0
+  },
+  {
+   "first_frame": 401,
+   "last_frame": 800,
+   "std_A": 0.027262101292661864,
+   "mean_A": 1.0230778948938322,
+   "intact_std_A": 0.027262101292661864,
+   "intact_mean_A": 1.0230778948938322,
+   "beyond_cut": 0
+  },
+  {
+   "first_frame": 801,
+   "last_frame": 1200,
+   "std_A": 0.02738466066971157,
+   "mean_A": 1.0230265410384525,
+   "intact_std_A": 0.02738466066971157,
+   "intact_mean_A": 1.0230265410384525,
+   "beyond_cut": 0
+  },
+  {
+   "first_frame": 1201,
+   "last_frame": 1600,
+   "std_A": 0.02731381368853464,
+   "mean_A": 1.0229294133145153,
+   "intact_std_A": 0.02731381368853464,
+   "intact_mean_A": 1.0229294133145153,
+   "beyond_cut": 0
+  },
+  {
+   "first_frame": 1601,
+   "last_frame": 2000,
+   "std_A": 0.027221509911412225,
+   "mean_A": 1.022930223466047,
+   "intact_std_A": 0.027221509911412225,
+   "intact_mean_A": 1.022930223466047,
+   "beyond_cut": 0
+  },
+  {
+   "first_frame": 2001,
+   "last_frame": 2400,
+   "std_A": 0.027397888493333356,
+   "mean_A": 1.0229098535405396,
+   "intact_std_A": 0.027397888493333356,
+   "intact_mean_A": 1.0229098535405396,
+   "beyond_cut": 0
+  },
+  {
+   "first_frame": 2401,
+   "last_frame": 2800,
+   "std_A": 0.027518372047536814,
+   "mean_A": 1.0229492663314457,
+   "intact_std_A": 0.027518372047536814,
+   "intact_mean_A": 1.0229492663314457,
+   "beyond_cut": 0
+  },
+  {
+   "first_frame": 2801,
+   "last_frame": 3200,
+   "std_A": 0.027441835927057585,
+   "mean_A": 1.022953576784583,
+   "intact_std_A": 0.027441835927057585,
+   "intact_mean_A": 1.022953576784583,
+   "beyond_cut": 0
+  },
+  {
+   "first_frame": 3201,
+   "last_frame": 3600,
+   "std_A": 0.027342675064971712,
+   "mean_A": 1.0228795596831413,
+   "intact_std_A": 0.027342675064971712,
+   "intact_mean_A": 1.0228795596831413,
+   "beyond_cut": 0
+  },
+  {
+   "first_frame": 3601,
+   "last_frame": 4000,
+   "std_A": 0.027453468115013493,
+   "mean_A": 1.0229851825852336,
+   "intact_std_A": 0.027453468115013493,
+   "intact_mean_A": 1.0229851825852336,
+   "beyond_cut": 0
+  }
+ ],
+ "traj": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-neut/prod.xyz",
+ "box_A": 29.729979
+}

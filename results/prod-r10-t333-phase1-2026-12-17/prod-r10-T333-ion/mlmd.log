@@ -1,0 +1,11 @@
+[2026-12-16T15:13:46] start: 1512 atoms, L = 29.729979 A, model sha256 checked
+[2026-12-16T15:13:46] masses_amu: {'H': 2.014101778}
+[2026-12-16T15:13:46] min: minimise stage
+[2026-12-16T15:15:54] min: FIRE 755 steps, fmax 0.0441 eV/A, converged=True
+[2026-12-16T15:15:54] min: done
+[2026-12-16T15:15:54] eq: massive_ou stage
+[2026-12-16T15:15:54] eq: Maxwell-Boltzmann velocities at 333.0 K
+[2026-12-16T15:37:44] eq: done
+[2026-12-16T15:37:44] prod: massive_ou stage
+[2026-12-17T00:46:53] prod: done
+[2026-12-17T00:46:53] all stages done
