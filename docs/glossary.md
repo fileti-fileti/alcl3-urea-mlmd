@@ -27,6 +27,7 @@ One line per term.
 - **N-H spread**: standard deviation of the N-H bond lengths per block of frames (`src/bond_width.py`); a thermometer for the N-H stretches (classical value at 400 K ≈ 0.029 Å from the model's curvature).
 - **Neutral start (neutro)**: an r = 1.0 start of neutral adducts [AlCl3(urea)] (urea O-bound), as the AIMD seed r10_neut and model P4 of Carrasco-Busturia et al. 2021; no 1512-atom box yet (journal 2026-11-28).
 - **NPT relaxation**: short NPT stage that only brings the start-box pressure to plausible values; not a measurement (ADR-0016). Superseded by ADR-0019: no NPT stage.
+- **Phase 1b (production)**: reag only, prod 200–1000 ps (stage `prod1b`, appended to the phase-1 run), exploration, never judged; for the reading rule reag's phase 1 is 0–1000 ps (`docs/experiments/prod-T333.md`, 2026-12-17).
 - **Pilot phases**: phase 1 = the first 200 ps of production, exploration, never judged; phase 2 = its extension (`prod2`), judged by the reading rule fixed between the phases (`docs/experiments/pilot-r10-T400.md`).
 - **Production phases**: the pilot phases applied to the 333 K production (`docs/experiments/prod-T333.md`): phase 1 = prod 0–200 ps, never judged; phase 2 judged at check points every 250 ps.
 - **PT event / flicker**: in one trajectory, at least 10 consecutive frames (50 fs at one frame every 5 fs) with one or more ureate or uronium; shorter stretches are flickers (`src/pt_events.py`, claim ID-3).

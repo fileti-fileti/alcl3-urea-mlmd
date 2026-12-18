@@ -14,6 +14,59 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+## 2026-12-17 — sdumont — reag phase 1b submitted (prod 200–1000 ps, exploration)
+- Goal: the start-session recap; the owner's question before 36 h offline: which simulations
+  can be queued now.
+- Done:
+  - Start: 2 commits ahead of `origin/main` (`6b48b69`, `8566f0c`), no pull. Pushed this
+    session with the phase-1b doc (`cd55fa4..736250d`).
+  - Assessment (chat): only the reag extension can be queued. Phase 2 (ID-1) needs τ from the
+    census, and `extract_species.py` is not in `data/inbox/`. Regime B needs ADR-0023 and a
+    converged A state. r = 1.3 / 1.5 have no boxes. The float32 check is out (owner).
+  - Checks before the extension: `src/mlmd.py` and `scripts/prep_mlmd.py` unchanged since the
+    run commit `557833e`. `prod.final.traj`: 1512 atoms, L = 29.729979 Å, PBC, momenta present
+    (T_kin 330.94 K), H mass 2.014102, equal to the last `prod.xyz` frame within 5e-9 Å.
+    `tests/test_mlmd.py`: 14 OK (venv, clean shell), incl. `test_extend_after_done_equals_planned`.
+  - `prod-T333.md` Phases: phase 1b (`736250d`).
+  - `runs/prod-r10-T333-reag/run.json`: stage `prod1b` appended (`massive_ou`, 333 K, dt 1 fs,
+    800 ps, τ 100 fs, thermo / 10 fs, frames / 50 fs) and `provenance.extensions` (commit
+    `736250d`, the owner's answer); `DONE` removed (the pilot's extension procedure).
+    `load_config` OK (prod1b 800000 steps), model sha256 OK, `state.json` with no stage in
+    progress.
+  - Job 11791417 (reag phase 1b) submitted from the run dir: PENDING (Priority) at the end of
+    the session.
+  - Ledger: 0 rows added; 0 ended jobs outside the project skipped.
+  - Glossary: Phase 1b (production).
+- Results: none (no job ended).
+- Decisions (owner, 2026-12-17):
+  - Phase 1b of reag only (800 ps, ≈ 37.6 h, ≈ 4.0k UA), exploration, never judged: "aprovo a
+    fase 1B." Agent's justification: reag was still relaxing at 200 ps (E_pot ≈ 47 eV per box
+    above ion and neut, −0.065 eV/ps), so it needs this burn-in whatever the rule says; ion and
+    neut (flat, in agreement) wait; frames run before the rule is fixed never enter ID-1
+    (ADR-0013).
+  - Mechanism: the pilot's in-place extension (same run dir; velocities and RNG state kept),
+    not the new run dir with seed 101 the agent first proposed. Stage `prod1b`, because `prod2`
+    is reserved for phase 2. For the rule, reag's phase 1 is prod + prod1b (0–1000 ps), fixed
+    before any census. Owner: "pode aplicar e submeter."
+  - The agent advised against fixing the rule now with a guessed τ: an underestimated SE could
+    give a false "yes".
+- Problems:
+  - The previous end-of-session (`8566f0c`) was not pushed: the clone was 2 commits ahead at
+    start. Root cause: unknown; that entry does not record the push.
+    - Next time: after the push, `session_facts.py` must show `vs origin/main: in sync`.
+  - `rm runs/prod-r10-T333-reag/DONE` hung: `rm` is `rm -i` in the login shell, so it waited for
+    input in the background. The agent stopped its own task and used `command rm -f` on that
+    file only; nothing else was deleted.
+    - Next time: `command rm` in agent commands.
+- Next:
+  - Owner (back in ~36 h): `extract_species.py` (sha256); ADR-0023 and `analysis-plan.md`
+    questions 1–6; the UA budget; the backup location.
+  - Agent: job 11791417: `mlmd.log` shows `prod1b: massive_ou stage` without a Maxwell–Boltzmann
+    draw; segments chain on exit 3; no STOPPED. At its end: ledger, then the phase-1b reading
+    (thermo, `urea_scan.py`, `bond_width.py`; exploration). `run_scan.sh` reads `prod.xyz` only
+    and requires `DONE`: prod1b needs its own script.
+  - Agent: phase-1 RDFs with `src/rdf_aimd_v1/rdf.py` (reported, not judged).
+
 ## 2026-12-17 — sdumont — production phase 1 read; analysis plan and ADR-0023 drafted
 - Goal: the Now tasks: phase-1 speed, the phase-1 reading (thermo, guards, N-H spread, PT per
   frame) and its registration; the analysis plan and the ADR for regimes A / B.
