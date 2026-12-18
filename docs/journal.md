@@ -14,6 +14,73 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+## 2026-12-18 — sdumont — neumann census in src; phase-1 census: ion and neut do not exchange Cl
+- Goal: the start-session recap; port `extract_species.py` (arrived this session), run the
+  phase-1 census and get τ for the phase-2 numbers.
+- Done:
+  - Start: in sync with `origin/main` (`65bbcb6`), no pull. Job 11791417 PENDING (Priority) all
+    session; the Slurm start estimate moved from 2026-12-19 00:10 to 00:34. Run dir untouched.
+  - Handoff `~/handoff-extract-species` (owner, `scp` from the Mac; `sha256sum -c` OK there):
+    copied read-only to `data/inbox/handoff-extract-species/` (34 files OK);
+    `docs/handoffs/2026-12-18-neumann-extract-species.md`. The received script, run verbatim
+    with L = 19.581168 / 19.487537 Å, reproduces both neumann censuses and every species file
+    byte for byte (ASE 3.29.0 here, 3.28.0 there).
+  - `src/extract_species.py` (verbatim, sha256 `0dbd8f5e…`), `src/census.py` (per frame; neumann
+    names plus dH and n_al per fragment; Lattice checked against `--box`; one BLAS thread),
+    `tests/test_census.py`, 6 tests (`ad4c900`). Full suite: 114 OK (venv); 114 OK, 34 skipped
+    (system `python3`).
+  - `src/autocorr.py` and `tests/test_autocorr.py`, 4 tests (AR(1), φ = 0.9: τ 19) (`8cf29a5`).
+    τ estimator in `prod-T333.md`, Reading rule (`60595fb`).
+  - Phase-1 census (prod 0–200 ps, three starts) in `runs/prod-r10-T333-census/`
+    (`run_census.sh` at `ad4c900`, `run_tau.sh` at `60595fb`, clean shell, clean tree). Input
+    sha256 equal to the phase-1 MANIFEST. CPU per start 212 / 194 / 196 s (reag / ion / neut,
+    login node). Registered `results/prod-r10-t333-census-phase1-2026-12-18` (20 files);
+    `census-reag.species.csv` (3.2 MB, over the 1 MiB limit) stays in the store, its sha256
+    `17d7dba0…` is in the registered `run_tau.log`.
+  - Ledger: 0 rows added; 0 ended jobs outside the project skipped.
+  - Glossary: dH (census), _ODD (census name), τ (census).
+- Results (exploration, never judged; `results/prod-r10-t333-census-phase1-2026-12-18`):
+  - `extract_species.py` does not classify ureate or uronium: such fragments get `_ODD` and a
+    charge that ignores the H. The r13_reag AIMD start already holds one pair (a ureate N-bound
+    to Al, Al–N 1.85 Å, and a uronium).
+  - x(AlCl4⁻) in 20 ps blocks, first → last: ion 0.499 → 0.500; neut 0.000 in all blocks;
+    reag 0.027 → 0.065, rising (last three blocks 0.063, 0.065, 0.065).
+  - ion: 63 AlCl4⁻ in 3939 of 4001 frames (62 in 57, 61 in 5), the other Al in [AlCl2U2]⁺.
+    neut: no AlCl4⁻ in any frame; AlCl3U holds 125.9 Al on average (0–20 and 180–200 ps).
+    reag, mean Al per species, 0–20 → 180–200 ps: Al2Cl6 15.1 → 1.8, AlCl3U 17.9 → 27.3,
+    AlCl4⁻ 3.5 → 8.2, Al2Cl7⁻ 2.8 → 12.4, plus several ureate-bearing (dH −1) fragments.
+  - τ of x(AlCl4⁻): ion 1.86 ps (N/τ 108; it measures the 62 frames of blips, not Cl
+    exchange); neut none (constant series); reag 28.1 ps, N/τ 7.1, unreliable (a trend).
+  - So phase 1 cannot give the τ the rule asks for (the largest over the three starts), and ion
+    and neut show no Al–Cl exchange in 200 ps. Agent's assessment: phase 2 with the current
+    protocol would likely spend ≈ 5k UA per ns per start toward "inconclusive".
+- Decisions:
+  - Port (owner: "ok"): verbatim copy plus `census.py` with dH; no ADR, the criterion stays
+    neumann's. The agent also added `n_al` (fractions of Al; a free Cl⁻ is `AlCl_m` with
+    n_Al = 0) and one BLAS thread (same output, 4× less CPU); both reported to the owner.
+  - τ estimator (owner: "sim", before any τ was computed): τ = 1 + 2Σρ, Sokal's automatic
+    window c = 5, reliable if N/τ ≥ 50. Agent's justification: fixed before the curves are
+    seen, so it cannot be chosen for a small τ; emcee's convention, twice Sokal's τ_int (the
+    conservative one), flagged to the owner. Written into `prod-T333.md` (owner: "aplica").
+  - Commits and the census run: owner "commita e roda o censo"; registration: owner "registra".
+  - Agent's recommendation, no answer yet: do not fix the phase-2 numbers or extend ion and
+    neut; keep 11791417 queued (reag is the only start that moves); decide the speciation
+    sampling strategy in an ADR.
+- Problems:
+  - Default BLAS threads spin on the login node: 17 s CPU at import and 0.22 s CPU per frame,
+    against 0.056 s with one thread (`ulimit -t 1800`). Fixed in `census.py`.
+  - The rule's τ has no value when a start's series is constant (neut). Found before any
+    phase-2 number was fixed; ID-1 is not in `docs/claims.md` yet.
+  - Purge: `data/setup-check/r10_neut.T400.init.xyz` (mtime 2026-10-24) reaches 60 days on
+    2026-12-23, if the rule counts mtime. No backup yet.
+- Next:
+  - Owner: the recommendation (ADR on the speciation sampling strategy?); the backup location
+    (before 2026-12-23); ADR-0023 and `analysis-plan.md` questions; the UA budget.
+  - Agent: job 11791417: start (no Maxwell–Boltzmann draw), chaining, end; then ledger and the
+    phase-1b reading, with the census of `prod1b.xyz` (≈ 16000 frames, two `--start/--stop`
+    pieces) and reag's τ over 0–1000 ps.
+  - Agent: phase-1 RDFs with `src/rdf_aimd_v1/rdf.py` (reported, not judged).
+
 ## 2026-12-17 — sdumont — reag phase 1b submitted (prod 200–1000 ps, exploration)
 - Goal: the start-session recap; the owner's question before 36 h offline: which simulations
   can be queued now.

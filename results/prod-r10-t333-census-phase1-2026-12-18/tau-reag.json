@@ -1,0 +1,84 @@
+{
+ "input": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-census/census-reag.species.csv",
+ "species": "AlCl4_m",
+ "n_al": 126,
+ "frames": 4001,
+ "first_frame": 0,
+ "frame_ps": 0.05,
+ "mean": 0.049420184636380586,
+ "std": 0.013982640226512905,
+ "tau_frames": 562.837573077581,
+ "tau_ps": 28.141878653879054,
+ "window_frames": 2816,
+ "window_found": true,
+ "n_over_tau": 7.10862279169217,
+ "reliable": false,
+ "estimator": "tau = 1 + 2 sum rho, Sokal window c = 5.0",
+ "block_means": {
+  "block_frames": 400,
+  "means": [
+   0.027440476190476192,
+   0.030992063492063487,
+   0.03593253968253968,
+   0.047678571428571424,
+   0.04763888888888889,
+   0.05083333333333334,
+   0.06051587301587302,
+   0.06349206349206349,
+   0.0649206349206349,
+   0.06472222222222221
+  ]
+ },
+ "se_by_block": [
+  {
+   "block_frames": 1,
+   "blocks": 4001,
+   "se": 0.00022105732365370522
+  },
+  {
+   "block_frames": 2,
+   "blocks": 2000,
+   "se": 0.00031225876291538353
+  },
+  {
+   "block_frames": 4,
+   "blocks": 1000,
+   "se": 0.00044113973239503335
+  },
+  {
+   "block_frames": 8,
+   "blocks": 500,
+   "se": 0.0006232295891105232
+  },
+  {
+   "block_frames": 16,
+   "blocks": 250,
+   "se": 0.0008809775061212237
+  },
+  {
+   "block_frames": 32,
+   "blocks": 125,
+   "se": 0.0012462552816896553
+  },
+  {
+   "block_frames": 64,
+   "blocks": 62,
+   "se": 0.0017698729480607315
+  },
+  {
+   "block_frames": 128,
+   "blocks": 31,
+   "se": 0.002508556475958576
+  },
+  {
+   "block_frames": 256,
+   "blocks": 15,
+   "se": 0.003620645717384532
+  },
+  {
+   "block_frames": 512,
+   "blocks": 7,
+   "se": 0.005384477040323962
+  }
+ ]
+}

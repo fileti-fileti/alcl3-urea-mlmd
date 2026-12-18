@@ -15,6 +15,7 @@ One line per term.
 - **CSVR**: canonical sampling through velocity rescaling (Bussi thermostat); used in Davi's MLMD.
 - **D mass (heavy H)**: `masses_amu {"H": 2.014101778}` in `run.json` (`src/mlmd.py`): H at the deuterium mass to allow a longer time step; same classical equilibrium, slower kinetics (`docs/experiments/dt-check-r15reag-T333.md`).
 - **Deploy key**: an ssh key with access to one GitHub repo only; one per (repo, machine) (ADR-0012).
+- **dH (census)**: n_H − 4 n_U of one census fragment (`src/census.py`): −1 one H missing (ureate), +1 one H too many (uronium), 0 otherwise; per fragment, so a ureate and a uronium in one fragment cancel.
 - **Driver check**: one test run of a new MLMD protocol before its counted runs (load, stability, speed, outputs read by the analysis); never counted in a claim (e.g. `runs/w300ptcheck-r10-T333-neut` for ID-3).
 - **dt check**: the test of dt = 1 fs (real H and D mass) against 0.5 fs with warm300 on r15_reag at 333 K: stability, NVE drift, N-H width (`docs/experiments/dt-check-r15reag-T333.md`).
 - **ΔE_PT**: proton-transfer energy E(H on O) − E(H on N) at one fixed geometry, within one functional (`docs/experiments/hybrid-pt-check.md`).
@@ -27,6 +28,7 @@ One line per term.
 - **N-H spread**: standard deviation of the N-H bond lengths per block of frames (`src/bond_width.py`); a thermometer for the N-H stretches (classical value at 400 K ≈ 0.029 Å from the model's curvature).
 - **Neutral start (neutro)**: an r = 1.0 start of neutral adducts [AlCl3(urea)] (urea O-bound), as the AIMD seed r10_neut and model P4 of Carrasco-Busturia et al. 2021; no 1512-atom box yet (journal 2026-11-28).
 - **NPT relaxation**: short NPT stage that only brings the start-box pressure to plausible values; not a measurement (ADR-0016). Superseded by ADR-0019: no NPT stage.
+- **_ODD (census name)**: suffix of `extract_species.py` for a fragment whose O, N, H are not whole ureas (ureate, uronium, ...); its charge suffix ignores the H, so `urea_ODD` is a free uronium or a free ureate (handoff 2026-12-18). A free Cl⁻ is named `AlCl_m`.
 - **Phase 1b (production)**: reag only, prod 200–1000 ps (stage `prod1b`, appended to the phase-1 run), exploration, never judged; for the reading rule reag's phase 1 is 0–1000 ps (`docs/experiments/prod-T333.md`, 2026-12-17).
 - **Pilot phases**: phase 1 = the first 200 ps of production, exploration, never judged; phase 2 = its extension (`prod2`), judged by the reading rule fixed between the phases (`docs/experiments/pilot-r10-T400.md`).
 - **Production phases**: the pilot phases applied to the 333 K production (`docs/experiments/prod-T333.md`): phase 1 = prod 0–200 ps, never judged; phase 2 judged at check points every 250 ps.
@@ -43,6 +45,7 @@ One line per term.
 - **Store**: `../alcl3-urea-mlmd-store/{data,runs,logs}`, outside git, reached through the `data`, `runs`, `logs` symlinks.
 - **Superseded run**: a prepared or finished run dir replaced by a new protocol, moved to `runs/_superseded/<run>-<commit>-<reason>`, never deleted.
 - **Target temperature**: 333 K, the production temperature of the project and the temperature of the experimental densities (ADR-0020).
+- **τ (census)**: integrated autocorrelation time of x(AlCl4⁻), τ = 1 + 2 Σρ with Sokal's automatic window (c = 5), reliable if N/τ ≥ 50 (`src/autocorr.py`; prod-T333.md, 2026-12-18).
 - **Thermostat check**: the test of what cools the N-H stretches under a global Bussi thermostat (`docs/experiments/thermostat-check-r10neut-T400.md`).
 - **Training density**: 1.5398 g/cm³ at r = 1.0 (L = 29.729979 Å for 1512 atoms), the density of the training data, of the AIMD and of the v2 boxes; every MLMD stage runs at it (ADR-0019).
 - **UA**: LNCC allocation unit: 1 per CPU core-hour, 100 per GPU-hour; the ledger counts a GPU job as cores + GPUs (ADR-0017).

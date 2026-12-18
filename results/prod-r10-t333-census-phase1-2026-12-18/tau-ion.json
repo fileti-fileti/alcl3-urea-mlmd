@@ -1,0 +1,84 @@
+{
+ "input": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-census/census-ion.species.csv",
+ "species": "AlCl4_m",
+ "n_al": 126,
+ "frames": 4001,
+ "first_frame": 0,
+ "frame_ps": 0.05,
+ "mean": 0.49986709671788404,
+ "std": 0.0010930939335837457,
+ "tau_frames": 37.148067962454725,
+ "tau_ps": 1.8574033981227362,
+ "window_frames": 186,
+ "window_found": true,
+ "n_over_tau": 107.7041208184442,
+ "reliable": true,
+ "estimator": "tau = 1 + 2 sum rho, Sokal window c = 5.0",
+ "block_means": {
+  "block_frames": 400,
+  "means": [
+   0.4988492063492064,
+   0.5,
+   0.5,
+   0.5,
+   0.4999801587301587,
+   0.5,
+   0.4999603174603175,
+   0.4999603174603175,
+   0.5,
+   0.49992063492063493
+  ]
+ },
+ "se_by_block": [
+  {
+   "block_frames": 1,
+   "blocks": 4001,
+   "se": 1.7281172621601874e-05
+  },
+  {
+   "block_frames": 2,
+   "blocks": 2000,
+   "se": 2.3208681316775284e-05
+  },
+  {
+   "block_frames": 4,
+   "blocks": 1000,
+   "se": 3.0528986835101e-05
+  },
+  {
+   "block_frames": 8,
+   "blocks": 500,
+   "se": 4.16621221829747e-05
+  },
+  {
+   "block_frames": 16,
+   "blocks": 250,
+   "se": 5.682801898562468e-05
+  },
+  {
+   "block_frames": 32,
+   "blocks": 125,
+   "se": 7.956204756890534e-05
+  },
+  {
+   "block_frames": 64,
+   "blocks": 62,
+   "se": 0.00010416700966607066
+  },
+  {
+   "block_frames": 128,
+   "blocks": 31,
+   "se": 0.00010782031957865989
+  },
+  {
+   "block_frames": 256,
+   "blocks": 15,
+   "se": 0.00011028984944837065
+  },
+  {
+   "block_frames": 512,
+   "blocks": 7,
+   "se": 0.0001267006030726152
+  }
+ ]
+}

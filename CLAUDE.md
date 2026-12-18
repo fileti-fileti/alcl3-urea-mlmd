@@ -157,19 +157,22 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-17 — sdumont
+- Updated: 2026-12-18 — sdumont
 - State: on SDumont and GitHub; model warm300 (ADR-0021, float64), run2r10m0 exploration record;
   boxes r = 1.0 v2 + neutro only; env `mace0316_env`; engine ASE; NVT at 1.5398 g/cm³ (ADR-0019,
   extrapolated density). Production dt 1 fs with H at the D mass (ADR-0022). Claim ID-3 final,
   negative; ID-2 pending. Production phase 1 at 333 K done (11789650–11789652;
   `results/prod-r10-t333-phase1-2026-12-17`, exploration): ion and neut agree in E_pot and urea
   binding, reag ≈ 47 eV per box higher and still relaxing. Reag phase 1b (prod 200–1000 ps,
-  exploration, `prod-T333.md`) submitted 2026-12-17: job 11791417. Phase 2 waits for the census
-  (τ) and the owner. ADR-0023 (regimes A / B) Proposed; `docs/analysis-plan.md` draft.
+  exploration, `prod-T333.md`) submitted 2026-12-17: job 11791417, PENDING. Census in `src/`
+  (`census.py` on neumann's `extract_species.py`, verbatim) and τ estimator (`autocorr.py`, fixed
+  in `prod-T333.md`). Phase-1 census (`results/prod-r10-t333-census-phase1-2026-12-18`,
+  exploration): ion stays at x(AlCl4⁻) = 0.5, neut at 0, reag rises 0.027 → 0.065; no τ for the
+  rule (neut constant, reag a trend). Phase 2 on hold. ADR-0023 (regimes A / B) Proposed;
+  `docs/analysis-plan.md` draft.
 - Now (SDumont):
-  - Job 11791417 (reag phase 1b): check the start (no Maxwell–Boltzmann draw), the chaining and the end; then ledger and the phase-1b reading (exploration).
+  - Job 11791417 (reag phase 1b; Slurm start estimate 2026-12-19 00:34): check the start (no Maxwell–Boltzmann draw), the chaining and the end; then ledger and the phase-1b reading (exploration), with the census of `prod1b.xyz` (two `--start/--stop` pieces) and reag's τ over 0–1000 ps.
   - ADR-0023 and `docs/analysis-plan.md`: apply the owner's answers (accept or revise).
-  - Census: `extract_species.py` into `src/` + a test reproducing a neumann census on one AIMD frame; then phase-1 census (reag 0–1000 ps) → τ → phase-2 numbers and pending ID-1 (owner's ok before phase 2).
   - Phase-1 RDFs with `src/rdf_aimd_v1/rdf.py` (reported, not judged; AIMD references when the owner sends them).
 - Later:
   - float32 vs float64 check on warm300 (smoke-bench job, ADR-0021); not proposed now (owner: no more tests).
@@ -181,10 +184,10 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - `CLAUDE.md` is over its ~160-line guideline: move history out of the status block.
 - Waiting on owner:
   - ADR-0023 (regimes A / B): ok or changes. `docs/analysis-plan.md` questions 1–6 (dynamics in the paper? experiments at 333 K? DFT for NMR/intensities? viscosity?).
-  - `extract_species.py` from neumann (sha256; `git ls-files` in alcl3-urea finds it); does it classify ureate and uronium? Blocks the phase-1 census, τ and phase 2.
+  - Speciation sampling (journal 2026-12-18): ion and neut show no Al–Cl exchange in 200 ps, so the rule's τ cannot be fixed. Agent recommends: no phase-2 numbers, no extension of ion / neut, an ADR on the sampling strategy. Ok?
   - SDumont allocation and the UA budget: sets the maximum length of ID-1 (A ≈ 4.9–5.0k UA per ns per start) and of B (≈ 9.7–10.0k).
   - Is r = 1.0 liquid at room temperature?
-  - Backup location outside `/scratch` (e.g. `$HOME`): ~20 MB + 3 × 217 MB of phase-1 frames now (+ ≈ 0.87 GB from reag phase 1b); production ≈ 1.1 GB per ns per start.
+  - Backup location outside `/scratch` (e.g. `$HOME`), before 2026-12-23 (`data/setup-check/r10_neut.T400.init.xyz`, mtime 2026-10-24): ~20 MB + 3 × 217 MB of phase-1 frames now (+ ≈ 0.87 GB from reag phase 1b); production ≈ 1.1 GB per ns per start.
   - Source of the r = 1.3 density (AIMD box 1.5711 g/cm³; `docs/model.md`, Limits).
   - neumann box check (one `ssh` command, chat 2026-12-15): which r = 1.3 / 1.5 boxes exist there.
   - warm300: zip sha256 on the Mac and Davi's; warm start and no 333 K active learning agreed with Davi?; where the 333 K MLMD with "spurious" transfer ran; who labelled the 787 frames; neumann handoff of the 333 K AIMD (manifest, sha256, commit).
@@ -195,5 +198,5 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - `~/.bashrc` lines 97–102 (`mace_env/lib` first in `LD_LIBRARY_PATH`) break the venv on the login node: scope them to LAMMPS?
   - GROMACS NNPot from the collaborator: model (MACE? size), atoms, GPU, ns/day; export script/wrapper; version and build recipe.
   - UA of GPU jobs: does LNCC bill the CPU cores on top of the GPU? (ADR-0017 counts both until known.)
-- Last sync — sdumont: 2026-12-17, end-of-session commit on top of 736250d
+- Last sync — sdumont: 2026-12-18, end-of-session commit on top of 60595fb
 <!-- END STATUS -->

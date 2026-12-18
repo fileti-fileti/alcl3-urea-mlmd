@@ -63,8 +63,8 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
   - Production does not use the 5 fs PT-event rule of ID-3.
 - Census: the neumann criterion (CLAUDE.md, Same model, same census), computed by
   `extract_species.py` on every frame.
-  - TODO(owner): the script from neumann (sha256), and whether it classifies ureate and
-    uronium.
+  - Received 2026-12-18 (`docs/handoffs/2026-12-18-neumann-extract-species.md`, sha256
+    `0dbd8f5e…`): it does not classify ureate or uronium (`_ODD`); `src/census.py` adds dH.
   - It goes into `src/` with a test that reproduces a neumann census on one AIMD frame. That
     is needed before phase 1 is read, not before it runs.
 - Phases (as the pilot, ADR-0013):
@@ -183,4 +183,10 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
     (first at 10.4 ps; at least one in 333 of 400 frames of the 40–60 ps block and in 394–400
     of each later block; two in 384 of the 401 frames of the last block). Intact N-H std
     0.0303 → 0.0294 Å.
-  - Not read yet: the census (`extract_species.py`), so neither τ nor the phase-2 numbers.
+  - Census read 2026-12-18 (owner: "commita e roda o censo"), registered as
+    `results/prod-r10-t333-census-phase1-2026-12-18` (20 files; `run_census.sh` at `ad4c900`,
+    `run_tau.sh` at `60595fb`, clean tree). x(AlCl4⁻) per 20 ps block, first → last: ion 0.499
+    → 0.500, neut 0.000 in all blocks, reag 0.027 → 0.065. τ (estimator above): ion 1.86 ps
+    (N/τ 108; the blips of 62 frames), neut none (constant), reag 28.1 ps (N/τ 7.1,
+    unreliable). So phase 1 gives no τ for the rule; the phase-2 numbers are not fixed
+    (journal 2026-12-18).
