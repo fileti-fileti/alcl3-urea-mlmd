@@ -1,0 +1,5 @@
+start 2026-12-21T14:27:36-03:00 commit 474a5530649d39163d969ebf436df859f1ec321e extract_species 0dbd8f5edfc254325380457e3c309b8a0db7c53c3799d58e237d5cfbce590c3e census 61398e3db3ce4db6afde2c90e42b50092832e4b40f8f0a637da443a56f818e00 autocorr a4c669bbff76b5acd94831ebedfd83df182dd365b636dd75af0b5fcce8da05b6
+done pilot-r10-T400-neut 14:45:22 | cpu 462.53+40.54 s wall 523.98 s | cpu 498.06+37.50 s wall 537.34 s
+done pilot-r10-T400-ion 14:45:22 | cpu 469.82+48.53 s wall 538.83 s | cpu 477.41+43.84 s wall 522.82 s
+done pilot-r10-T400-reag 14:46:56 | cpu 492.03+95.06 s wall 607.55 s | cpu 501.50+42.76 s wall 546.43 s
+end 2026-12-21T14:46:56-03:00

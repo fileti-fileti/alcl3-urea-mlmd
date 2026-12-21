@@ -1,0 +1,26 @@
+{
+ "traj": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/pilot-r10-T400-reag/prod.xyz",
+ "traj_sha256": "2322e3efab629c56c02afafb75484018dc29eb8c2f41a4e7850c40b2b3dc37be",
+ "extract_species_sha256": "0dbd8f5edfc254325380457e3c309b8a0db7c53c3799d58e237d5cfbce590c3e",
+ "box_A": 29.729979,
+ "start": 0,
+ "stop": 10000,
+ "frames": 10000,
+ "partial_last_frame": false,
+ "versions": {
+  "python": "3.10.16",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "ase": "3.29.0"
+ },
+ "argv": [
+  "src/census.py",
+  "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/pilot-r10-T400-reag/prod.xyz",
+  "--box",
+  "29.729979",
+  "--stop",
+  "10000",
+  "-o",
+  "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/pilot-r10-T400-census/census-reag.p1"
+ ]
+}

@@ -30,6 +30,7 @@ One line per term.
 - **NPT relaxation**: short NPT stage that only brings the start-box pressure to plausible values; not a measurement (ADR-0016). Superseded by ADR-0019: no NPT stage.
 - **_ODD (census name)**: suffix of `extract_species.py` for a fragment whose O, N, H are not whole ureas (ureate, uronium, ...); its charge suffix ignores the H, so `urea_ODD` is a free uronium or a free ureate (handoff 2026-12-18). A free Cl⁻ is named `AlCl_m`.
 - **Phase 1b (production)**: reag only, prod 200–1000 ps (stage `prod1b`, appended to the phase-1 run), exploration, never judged; for the reading rule reag's phase 1 is 0–1000 ps (`docs/experiments/prod-T333.md`, 2026-12-17).
+- **Phase 2 (production)**: stage `prod2` appended in place to each phase-1 run, 800 ps for every start (r = 1.0: ion and neut to 1 ns, reag to 1.8 ns); the only frames ID-1 judges, check points at 250, 500 and 750 ps (`docs/experiments/prod-T333.md`, 2026-12-21).
 - **Pilot phases**: phase 1 = the first 200 ps of production, exploration, never judged; phase 2 = its extension (`prod2`), judged by the reading rule fixed between the phases (`docs/experiments/pilot-r10-T400.md`).
 - **Production phases**: the pilot phases applied to the 333 K production (`docs/experiments/prod-T333.md`): phase 1 = prod 0–200 ps, never judged; phase 2 judged at check points every 250 ps.
 - **PT event / flicker**: in one trajectory, at least 10 consecutive frames (50 fs at one frame every 5 fs) with one or more ureate or uronium; shorter stretches are flickers (`src/pt_events.py`, claim ID-3).

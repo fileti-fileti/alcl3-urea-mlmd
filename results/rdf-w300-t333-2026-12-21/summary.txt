@@ -1,0 +1,45 @@
+rule: |dr_peak| <= 0.04 A and z_cn <= 2.0; seed fails if >= 2/3 replicas same quantity+sign; pair disagrees if >= 4/8 seeds
+missing comparisons: none
+
+per replica (r = peak shift fail, c = cn fail, sign of test - AIMD; . = pass; - = not judged)
+seed-rep    Al-Cl    Al-O    Al-N   Al-Al   Cl-Cl    Cl-H     O-H     C-O     C-N     N-H
+r10_ion-s1       .       .       .      r+       .       .       .       .       .       .
+r10_ion-s2       .       .       .      r+       .      r-       .       .       .       .
+r10_ion-s3       .       .       .      r+       .       .       .       .       .       .
+r10_mist-s1       .       .       .      r-       .      r+       .       .       .       .
+r10_mist-s2       .       .       .      r-       .      r+       .       .       .       .
+r10_mist-s3       .       .       .      r-       .      r+       .       .       .       .
+r13_ionA-s1       .       .       .       .       .       .       .       .       .       .
+r13_ionA-s2       .       .       .       .       .       .       .       .       .       .
+r13_ionA-s3       .       .       .      r+       .      r+       .       .       .       .
+r13_ionB-s1       .       .       .      r+       .      r+       .       .       .       .
+r13_ionB-s2       .       .       .       .       .       .       .       .       .       .
+r13_ionB-s3       .       .       .       .       .      r+       .       .       .       .
+r13_mist-s1       .       .       .      r-       .       .       .       .       .       .
+r13_mist-s2       .       .       .      r-       .       .       .       .       .       .
+r13_mist-s3       .       .       .       .       .       .       .       .       .       .
+r15_ionA-s1       .       .       .       .       .       .       .       .       .       .
+r15_ionA-s2       .       .       .       .       .       .       .       .       .       .
+r15_ionA-s3       .       .       .       .       .      r+       .       .       .       .
+r15_ionB-s1       .       .       .       .       .       .       .       .       .       .
+r15_ionB-s2       .       .       .      r-       .       .       .       .       .       .
+r15_ionB-s3       .       .       .      r-       .       .       .       .       .       .
+r15_mist-s1       .       .       .       .       .      r-       .       .       .       .
+r15_mist-s2       .       .       .       .       .       .       .       .       .       .
+r15_mist-s3       .       .       .      r-       .       .       .       .       .       .
+
+per pair: seeds failing (quantity+sign, >= 2/3 replicas)
+Al-Cl  agreement     -
+Al-O   agreement     -
+Al-N   agreement     -
+Al-Al  agreement     {'r+': ['r10_ion'], 'r-': ['r10_mist', 'r13_mist', 'r15_ionB']}
+Cl-Cl  agreement     -
+Cl-H   agreement     {'r+': ['r10_mist', 'r13_ionB']}
+O-H    agreement     -
+C-O    agreement     -
+C-N    agreement     -
+N-H    agreement     -
+
+r10_mist (held out of both trainings), per replica: see rows r10_mist-s1..s3 above
+
+READING: agreement for every pair

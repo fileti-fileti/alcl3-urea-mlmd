@@ -157,39 +157,46 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-18 — sdumont
-- State: on SDumont and GitHub; model warm300 (ADR-0021, float64), run2r10m0 exploration record;
-  boxes r = 1.0 v2 + neutro only; env `mace0316_env`; engine ASE; NVT at 1.5398 g/cm³ (ADR-0019,
-  extrapolated density). Production dt 1 fs with H at the D mass (ADR-0022). Claim ID-3 final,
-  negative; ID-2 pending. Production phase 1 at 333 K done (11789650–11789652;
-  `results/prod-r10-t333-phase1-2026-12-17`, exploration): ion and neut agree in E_pot and urea
-  binding, reag ≈ 47 eV per box higher and still relaxing. Reag phase 1b (prod 200–1000 ps,
-  exploration, `prod-T333.md`) submitted 2026-12-17: job 11791417, PENDING. Census in `src/`
-  (`census.py` on neumann's `extract_species.py`, verbatim) and τ estimator (`autocorr.py`, fixed
-  in `prod-T333.md`). Phase-1 census (`results/prod-r10-t333-census-phase1-2026-12-18`,
-  exploration): ion stays at x(AlCl4⁻) = 0.5, neut at 0, reag rises 0.027 → 0.065; no τ for the
-  rule (neut constant, reag a trend). Phase 2 on hold. ADR-0023 (regimes A / B) Proposed;
-  `docs/analysis-plan.md` draft.
+- Updated: 2026-12-21 — sdumont
+- State: on SDumont and GitHub; model warm300 final (ADR-0021, float64; owner 2026-12-21: ID-3
+  consistent and RDFs agree with the 333 K AIMD, `results/rdf-w300-t333-2026-12-21`); run2r10m0
+  exploration record; boxes r = 1.0 v2 + neutro only; env `mace0316_env`; engine ASE; NVT at
+  1.5398 g/cm³ (ADR-0019); dt 1 fs with H at the D mass (ADR-0022). Series: r = 1.0, 1.3, 1.5 ×
+  reag / ion / neut (9 runs). ID-1 maximum length fixed: phase 2 of 800 ps (ion / neut 1 ns, reag
+  1.8 ns); τ, block and W not yet; ID-1 not in `docs/claims.md` yet. ID-3 final, negative; ID-2
+  pending. r = 1.0: phase 1 done (census: ion 0.5, neut 0, reag 0.027 → 0.065); reag phase 1b
+  running (11792778, chain 1); phase 2 of ion 11795106 and neut 11795107 PENDING, 4-day
+  segments. 400 K pilot census (exploration): ion and neut unchanged in 200 ps, so no
+  temperature series at 400 K. ADR-0023 Proposed; `docs/analysis-plan.md` draft.
 - Now (SDumont):
-  - Job 11791417 (reag phase 1b; Slurm start estimate 2026-12-19 00:34): check the start (no Maxwell–Boltzmann draw), the chaining and the end; then ledger and the phase-1b reading (exploration), with the census of `prod1b.xyz` (two `--start/--stop` pieces) and reag's τ over 0–1000 ps.
-  - ADR-0023 and `docs/analysis-plan.md`: apply the owner's answers (accept or revise).
-  - Phase-1 RDFs with `src/rdf_aimd_v1/rdf.py` (reported, not judged; AIMD references when the owner sends them).
+  - Job 11792778 (reag phase 1b): at its end, `runs/prod-r10-T333-census/run_census_1b.sh`
+    (census of `prod1b.xyz`, τ of reag over 0–1000 ps), then reag's `prod2` (800 ps, 4 days, as
+    ion and neut) and submit it (owner's ok of 2026-12-21).
+  - Propose τ, block length and W from phase-1 numbers, and the pending ID-1 (owner's ok), before
+    any phase-2 output is read.
+  - Jobs 11795106 / 11795107 (ion / neut phase 2): check the start (no Maxwell–Boltzmann draw);
+    health only until the numbers are fixed.
+  - Phase-1 RDFs of the 1512-atom runs with `src/rdf_aimd_v1/rdf.py` (reported, not judged).
 - Later:
-  - float32 vs float64 check on warm300 (smoke-bench job, ADR-0021); not proposed now (owner: no more tests).
-  - Start boxes for r = 1.3 and 1.5 (request to neumann) once the owner's neumann check is in.
+  - r = 1.3 and 1.5 production (6 runs; r = 1.5 first, reag first; overflow to
+    `sequana_gpu_long`) once their boxes arrive; own experiment docs and claims; fix reag's
+    phase-1 length there before they run.
+  - RDFs of the neut, reag and fora seeds against their AIMD (on neumann; r10_fora is held out of
+    warm300).
   - Regime B (if ADR-0023 is accepted and the paper needs dynamics): helper writing the last regime-A frame as the B start, configs under `configs/mlmd/dyn/`.
-  - Backup of the models (run2r10m0, warm300), boxes, setup-check start and production trajectories outside `/scratch` (60-day purge).
+  - Backup of the models (run2r10m0, warm300), boxes, setup-check start, production trajectories and run-dir checkpoints outside `/scratch` (60-day purge).
   - 450 K AIMD for the ion/ionA/ionB/mist seeds (optional, factorial design).
-  - Production at r = 1.3 and 1.5 (prod-T333.md, own claims); GROMACS NNPot once the collaborator's numbers arrive.
+  - r = 1.1, 1.2, 1.4 only if needed later (owner, 2026-12-21).
+  - GROMACS NNPot once the collaborator's numbers arrive.
   - `CLAUDE.md` is over its ~160-line guideline: move history out of the status block.
 - Waiting on owner:
-  - ADR-0023 (regimes A / B): ok or changes. `docs/analysis-plan.md` questions 1–6 (dynamics in the paper? experiments at 333 K? DFT for NMR/intensities? viscosity?).
-  - Speciation sampling (journal 2026-12-18): ion and neut show no Al–Cl exchange in 200 ps, so the rule's τ cannot be fixed. Agent recommends: no phase-2 numbers, no extension of ion / neut, an ADR on the sampling strategy. Ok?
-  - SDumont allocation and the UA budget: sets the maximum length of ID-1 (A ≈ 4.9–5.0k UA per ns per start) and of B (≈ 9.7–10.0k).
-  - Is r = 1.0 liquid at room temperature?
-  - Backup location outside `/scratch` (e.g. `$HOME`), before 2026-12-23 (`data/setup-check/r10_neut.T400.init.xyz`, mtime 2026-10-24): ~20 MB + 3 × 217 MB of phase-1 frames now (+ ≈ 0.87 GB from reag phase 1b); production ≈ 1.1 GB per ns per start.
+  - Backup location outside `/scratch` (e.g. `$HOME`), before 2026-12-23 (`data/setup-check/r10_neut.T400.init.xyz`, mtime 2026-10-24); production ≈ 1.1 GB per ns per start.
+  - r = 1.3 / 1.5 boxes from neumann (reag, ion, neut each): which ionic start, ionA or ionB? The neumann box check (one `ssh` command, chat 2026-12-15).
   - Source of the r = 1.3 density (AIMD box 1.5711 g/cm³; `docs/model.md`, Limits).
-  - neumann box check (one `ssh` command, chat 2026-12-15): which r = 1.3 / 1.5 boxes exist there.
+  - UA budget for the series: ≈ 39k UA for 7.6 ns (r = 1.0 ion / neut phase 2 + six 1 ns runs at r = 1.3 / 1.5), plus ≈ 4k for reag's phase 2 at r = 1.0.
+  - ADR aligning ADR-0013 and `prod-T333.md` with the owner's empirical-first protocol (2026-12-18): ok to draft?
+  - ADR-0023 (regimes A / B): ok or changes. `docs/analysis-plan.md` questions 1–6 (dynamics in the paper? experiments at 333 K? DFT for NMR/intensities? viscosity?).
+  - Is r = 1.0 liquid at room temperature?
   - warm300: zip sha256 on the Mac and Davi's; warm start and no 333 K active learning agreed with Davi?; where the 333 K MLMD with "spurious" transfer ran; who labelled the 787 frames; neumann handoff of the 333 K AIMD (manifest, sha256, commit).
   - Send `docs/handoffs/2026-12-02-request-neumann-hybrid-pt-check.md` to neumann; its open items: third hybrid, cost limit, DLPNO-CCSD(T) or not.
   - Cost on neumann of one AIMD and of one 1000 Ry label (ADR-0020).
@@ -198,5 +205,5 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - `~/.bashrc` lines 97–102 (`mace_env/lib` first in `LD_LIBRARY_PATH`) break the venv on the login node: scope them to LAMMPS?
   - GROMACS NNPot from the collaborator: model (MACE? size), atoms, GPU, ns/day; export script/wrapper; version and build recipe.
   - UA of GPU jobs: does LNCC bill the CPU cores on top of the GPU? (ADR-0017 counts both until known.)
-- Last sync — sdumont: 2026-12-18, end-of-session commit on top of 60595fb
+- Last sync — sdumont: 2026-12-21, end-of-session commit on top of 484a681
 <!-- END STATUS -->

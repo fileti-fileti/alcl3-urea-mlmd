@@ -14,6 +14,94 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+## 2026-12-21 — sdumont — warm300 RDFs agree with the AIMD; 400 K pilot census; r = 1.0 phase 2 queued
+- Goal: the start-session recap; the owner's questions (what is ready, what is missing to settle
+  the model and run the series); warm300 RDFs against the AIMD at 333 K and the census of the
+  400 K pilot (both 0 UA); fix ID-1's maximum length; queue phase 2.
+- Done:
+  - Start: in sync with `origin/main` (`474a553`), no pull. Job 11791417 (reag phase 1b) started
+    2026-12-18 05:49, reached its budget at step 502150/800000 (rc 3) and resubmitted itself as
+    11792778 (chain 1), which waited until 2026-12-21 05:59 and resumed at step 502150 with no
+    Maxwell–Boltzmann draw. At 15:17: step 690190, 5.76 steps/s.
+  - warm300 RDFs against the AIMD (`runs/rdf-w300-T333`, `run_rdf.sh` + `summarize.py`, commit
+    `474a553`, clean shell, clean tree): the 8 seeds whose 333 K AIMD is readable here (Davi's
+    area, read-only). The owner's 4 AIMD tables copied as received (r10_ion, r10_mist, r13_ionA,
+    r13_mist); 4 computed with `rdf.py` (xyz mode) on Davi's joined `prod_pos.xyz` (r13_ionB,
+    r15_ionA, r15_ionB, r15_mist; 1001 frames, steps 0..10000 each); 24 warm300 replicas (the
+    ID-3 runs). Registered `results/rdf-w300-t333-2026-12-21` (146 files).
+  - Census of the 400 K pilot (`runs/pilot-r10-T400-census`, `run_census.sh`, commit `474a553`):
+    3 starts × 20001 frames, two pieces each, in parallel on the login node, CPU 503–587 s per
+    piece. Registered `results/pilot-r10-t400-census-2026-12-21` (26 files; the species tables
+    stay in the store, sha256 in `SHA256SUMS_store.txt`).
+  - `prod-T333.md`: maximum length (phase 2 of 800 ps) and 4-day segments (`484a681`).
+  - Phase 2 of ion and neut (r = 1.0), the in-place extension of phase 1b: stage `prod2`
+    (800 ps, as `prod`) appended to `run.json` with `provenance.extensions` (commit `484a681`, the
+    owner's words, `slurm_time` 4-00:00:00, `budget_s` 345000); `job.sbatch` `-t 4-00:00:00`,
+    `--budget-s 345000` (copies `*.pre-prod2`); `DONE` removed. `src/mlmd.py` and
+    `scripts/prep_mlmd.py` unchanged since `557833e`; `load_config` OK (prod2 800 ps). Submitted
+    11795106 (ion) and 11795107 (neut): PENDING (Priority).
+  - `runs/prod-r10-T333-census/run_census_1b.sh` written (census of `prod1b.xyz` from frame 1,
+    since its frame 0 repeats prod's last frame; joined with prod's table, prod1b rows renumbered;
+    τ of reag over 0–1000 ps). Dry run on 20 prod1b frames: 4021 consecutive frames, 0.05 ps.
+    Not run: prod1b not done.
+  - Ledger: 1 row added (11791417, 2528.3650 UA); 1 ended job outside the project skipped.
+  - Glossary: Phase 2 (production).
+- Results:
+  - RDFs (rule fixed in `run_rdf.sh` before the run: the owner's rdf-aimd-v1 rule, |Δr_peak| ≤
+    0.04 Å and |Δcn| at the AIMD first minimum ≤ 2σ per pair and replica; a pair disagrees if it
+    fails on the same quantity and sign in ≥ 2 of 3 replicas in ≥ 4 of 8 seeds): `summary.txt`
+    reads "agreement for every pair". No cn fail in the 24 comparisons. Seed-level peak-position
+    fails: Al–Al r− in r10_mist, r13_mist, r15_ionB and r+ in r10_ion; Cl–H r+ in r10_mist and
+    r13_ionB. Reported, not judged (from `compare/*.json`): N–H peak height −9.9 % to +9.3 % of
+    the AIMD's; replicas of one seed spread as much. Limits: 7 of 8 seeds gave frames to
+    training (consistency; r10_mist is the independent one); 5 ps; the neut, reag and fora
+    seeds (AIMD on neumann) not compared.
+  - 400 K pilot census (run2r10m0, exploration; rule fixed in `run_census.sh` before the run):
+    x(AlCl4⁻) per 20 ps block, first → last: ion 0.498 → 0.500, neut 0.000 in every block, reag
+    0.036 → 0.111. Reading: ion and neut do not change by 2 Al (2/126) at 400 K either, so a
+    temperature series is not viable at 400 K. τ (`tau-*.json`): ion 2.63 ps (N/τ 76.1), neut
+    none, reag 29.04 ps (N/τ 6.9).
+- Decisions (owner, 2026-12-21):
+  - warm300 in float64 is the final model ("vamos bater o martelo"); the float32 check is
+    dropped. Agent's justification: the two comparisons possible here agree (ID-3, RDFs).
+  - No sampling-strategy ADR and no enhanced sampling: the direct production series goes on
+    ("não, vamos bater o martelo e seguir para a série"). Agent's assessment, on record: ID-1
+    will likely read "inconclusive" at the maximum length (ion and neut show no Al–Cl change in
+    200 ps at 333 K and at 400 K).
+  - Series: r = 1.0, 1.3, 1.5 × reag / ion / neut, 9 runs. r = 1.1, 1.2, 1.4 (owner's memory of
+    18 runs; not found on SDumont) only if needed later.
+  - Maximum length: phase 2 of 800 ps for every start ("ok, fixa 1 ns"; "ok, aplica com reag em
+    1,8 ns"). Agent's justification: the rule judges phase-2 frames only and reag's phase 1 is
+    0–1000 ps, so 1 ns in total would leave reag with no phase 2 and ID-1 "inconclusive" by
+    construction.
+  - Segments as long as the partition allows: `sequana_gpu`, 4-00:00:00 (association MaxWall,
+    `sacctmgr`, 2026-12-21). Reason: 11792778 waited ≈ 48 h between two 24 h segments.
+  - Engine stays ASE (owner's question; LAMMPS bench 2026-11-25: 1.85 against 6.13 steps/s in
+    float64 on the 1512-atom box).
+  - Inputs and submission instead of an incremental-census tool ("em vez de escrever
+    ferramentas, vamos preparar os inputs e submete-los"). ion and neut phase 2 queued before τ
+    and W are fixed: the hard rule fixes the rule before the output is analysed; τ and W come
+    from phase-1 numbers only, and no phase-2 output is read before they are fixed.
+  - Job order (agent's proposal, no objection): r = 1.0 phase 2; then r = 1.5 before r = 1.3
+    (measured density, 1512 atoms exact); reag first within a ratio; overflow to
+    `sequana_gpu_long`.
+  - Registration of both results: owner "Register both".
+- Problems:
+  - The owner's empirical-first protocol (2026-12-18) asks the agent to propose at
+    /start-session an ADR aligning stricter project rules (ADR-0013, `prod-T333.md`); the agent
+    did not, and raised it only later in the chat. Not written yet.
+  - `ps -u $USER` fails in the agent's shell (`$USER` unset; `ps -U`: "user name does not
+    exist"); `pgrep` and `/proc/<pid>/stat` used instead.
+  - Purge: `data/setup-check/r10_neut.T400.init.xyz` (mtime 2026-10-24) reaches 60 days on
+    2026-12-23; no backup yet. Later extensions also need each run dir's checkpoint to survive.
+- Next:
+  - Agent: at the end of 11792778: check the end (rc 0, `DONE`, `prod1b.done`), run
+    `run_census_1b.sh`, prepare reag's `prod2` (as ion and neut) and submit it (owner: "segue até
+    o reag terminar e submete a fase 2"); propose τ, block length and W and the pending ID-1
+    (owner's ok) before any phase-2 output is read.
+  - Owner: backup location (before 2026-12-23); r = 1.3 / 1.5 boxes from neumann (ionA or
+    ionB?) and the r = 1.3 density source; the UA budget.
+
 ## 2026-12-18 — sdumont — neumann census in src; phase-1 census: ion and neut do not exchange Cl
 - Goal: the start-session recap; port `extract_species.py` (arrived this session), run the
   phase-1 census and get τ for the phase-2 numbers.
