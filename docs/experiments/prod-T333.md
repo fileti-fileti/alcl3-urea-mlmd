@@ -81,7 +81,9 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
     on its own frames.
   - Phase 1 is not an extra test: it is the start of the production runs.
 - Jobs: `scripts/prep_mlmd.py configs/mlmd/prod/prod-r10-T333-<start>.json --name
-  prod-r10-T333-<start>` on `sequana_gpu`, 1 V100, 24 h self-resubmitting segments.
+  prod-r10-T333-<start>` on `sequana_gpu`, 1 V100, self-resubmitting segments as long as the
+  partition allows: `--time 4-00:00:00`, the account's limit on `sequana_gpu` (sacctmgr,
+  2026-12-21; owner, 2026-12-21). Phase 1 and reag's phase 1b ran in 24 h segments.
 - Cost estimate (106 UA/h, ADR-0017):
   - warm300 at 1512 atoms has never run. Its architecture is run2r10m0's (warm start), which
     ran at 6.13 steps/s in float64 (smoke bench, ADR-0018); the real speed comes from the
@@ -126,7 +128,9 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
 - Fixed after phase 1 and before phase 2, from phase-1 numbers only and with the owner's ok:
   - τ, and from it the block length;
   - W, proposed as max(5 blocks, 250 ps);
-  - the maximum length per start (from the budget).
+  - the maximum length per start: phase 2 of 800 ps, fixed 2026-12-21 (owner: "ok, fixa 1 ns"),
+    before any phase-2 frame. That is 1 ns of prod for ion and neut and 1.8 ns for reag, whose
+    phase 1 is 0–1000 ps (phase 1b). Check points at 250, 500 and 750 ps of phase 2.
 
   Then the pending claim ID-1 enters `docs/claims.md`.
 - ID-1 was reserved for the 400 K pilot. That pilot stays exploration only (ADR-0020) and its
