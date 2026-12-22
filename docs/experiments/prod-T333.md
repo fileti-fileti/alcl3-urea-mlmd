@@ -8,6 +8,10 @@ produção").
   it; the owner can correct this.
 - Phase 1 runs only after the gates below are open and the owner gives an ok for its cost. The
   phase-2 numbers (τ, block length, W, maximum length) are fixed after phase 1.
+- Revised 2026-12-22, before any production census was read (owner: "ok, aprovo os três
+  pontos"; "ok, aprovo o prod2 de 2050 ps, prod3 e opção 2"): each run ends its equilibration by
+  an E_pot criterion and then has 2 ns of production (Equilibration and production); the τ-based
+  error is replaced by a fixed tolerance of 2 Al (Reading rule). Earlier text stays as history.
 
 Origin: the project question (`CLAUDE.md`); ADR-0020 (333 K; "a 333 K equilibration protocol is
 fixed in an experiment doc before production"); ADR-0021 (warm300; production after ID-3); the
@@ -17,6 +21,7 @@ fixed in an experiment doc before production"); ADR-0021 (warm300; production af
 At 333 K, with warm300 in 1512-atom boxes, do the molecular (`reagentes`), ionic (`ionico`)
 and neutral (`neutro`) starts reach the same Al speciation? If they do, what is it? Asked first
 for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one claim each).
+The protocol below is the same for every ratio and start.
 
 ## Gates (all open before phase 1 is submitted)
 - Claim ID-3 read "consistent" (ADR-0021). Any other reading goes to the owner (and Davi)
@@ -45,7 +50,7 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
   |---|---|---|---|---|---|
   | min | FIRE, fixed cell | — | fmax 0.05 eV/Å or 2000 steps | — | log |
   | eq | `massive_ou`, 333 K | 0.25 fs | 2 ps | τ 10 fs | thermo / 10 fs |
-  | prod | `massive_ou`, 333 K | 1 fs (ADR-0022) | phase 1: 200 ps; phase 2: extensions | τ 100 fs | thermo / 10 fs, frames / 50 fs |
+  | prod | `massive_ou`, 333 K | 1 fs (ADR-0022) | equilibration ≥ 200 ps + 2 ns of production, in stages (below) | τ 100 fs | thermo / 10 fs, frames / 50 fs |
 
   - The pilot's protocol (ADR-0018, ADR-0019), at 333 K instead of 400 K.
   - Guards (non-finite energy or forces, a pair closer than 0.6 Å) run every 10 fs. A
@@ -67,7 +72,8 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
     `0dbd8f5e…`): it does not classify ureate or uronium (`_ODD`); `src/census.py` adds dH.
   - It goes into `src/` with a test that reproduces a neumann census on one AIMD frame. That
     is needed before phase 1 is read, not before it runs.
-- Phases (as the pilot, ADR-0013):
+- Phases (as the pilot, ADR-0013; superseded on 2026-12-22 by Equilibration and production
+  below, kept as the record of what ran):
   - Phase 1, 0–200 ps of prod, exploration only and never judged. It gives the
     autocorrelation time of the census quantity, the trend of each start and the real speed.
   - Phase 1b, reag only: prod 200–1000 ps (stage `prod1b`, 800 ps, appended to the same run
@@ -100,43 +106,66 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
   - TODO(owner): the SDumont allocation and the budget for this production. The maximum length
     (below) follows from it.
 
-## Reading rule (shape fixed 2026-12-16, owner's ok; numbers fixed after phase 1, before phase 2)
+## Equilibration and production (owner, 2026-12-22; before any production census was read)
+- Every run (r = 1.0, 1.3, 1.5; reag, ion, neut): equilibration, then 2 ns of production, on the
+  prod time axis (t = 0 at the start of `prod`; `prod1b`, `prod2`, ... continue it).
+- Equilibration: at least 200 ps. It ends at t*, the first check point (every 50 ps from 200 ps)
+  where E_pot is flat: the means of the two 100 ps halves of the trailing 200 ps differ by less
+  than 2·√(SE₁² + SE₂²), SE from 10 ps blocks (`scripts/eq_point.py`).
+  - Owner: "para aqueles de equilibração mais lenta a gente prolonga a fase de equilibração até
+    ela ser alcançada"; each run has its own t*.
+  - E_pot only, read from the thermo files (health), never the census. Agent's justification:
+    t* can then be found after the frames exist, and the start of production is never chosen
+    by looking at x(AlCl4⁻).
+  - Cap: 2 ns. If t* is not reached by then, production starts at 2 ns and the run is flagged
+    "equilibration not reached".
+- Production: from t_p = t* to t_p + 2000 ps; frames after it are not judged.
+  - reag at r = 1.0: t_p = max(t*, 1000 ps), because its census over 0–1000 ps (phases 1 and
+    1b) was read on 2026-12-18 and 2026-12-22.
+- Stages: a run grows by appended stages (`prod2`, `prod3`, ...). No stage is planned past the
+  earliest possible end of production (lower bound of t* + 2000 ps), so nothing runs that the
+  rule will not use; the rest is appended once t* is known, with the owner's ok to submit.
+  `scripts/mlmd_status.py` prints where each run stands (plan:
+  `configs/mlmd/prod/series-T333.json`).
+- r = 1.0 on 2026-12-22 (`runs/prod-r10-T333-analysis/eq-{ion,reag}-2026-12-22.json`):
+  - ion: t* = 350 ps (ΔE −0.18 eV against 2 SE 0.37 eV); production 350–2350 ps. `prod2`
+    (800 ps, job 11795106), then `prod3` of 1350 ps.
+  - neut: not reached at 200 ps, its only check point so far; t* ≥ 250 ps. `prod2` set to
+    2050 ps before it started (job 11795107).
+  - reag: not reached at any check point up to 1000 ps (ΔE −0.47 eV against 2 SE 0.33 eV at
+    1000 ps); t* ≥ 1050 ps. `prod2` set to 2050 ps before it started (job 11795738).
+- Cost: ≈ 4.8k UA per ns per start (table above); on 2026-12-22 the series needs ≥ 94k UA more
+  (`mlmd_status.py`). The budget is the owner's (status block).
+
+## Reading rule (revised 2026-12-22 before any production census was read; first shape 2026-12-16)
 - Census quantity: per frame, the fraction of Al in each species class
   (`extract_species.py` classes).
   - Primary: x(AlCl4⁻), the fraction of Al that are AlCl4⁻. One Al is 1/126 ≈ 0.008.
   - The full class distribution is reported.
-- Error: block averages with blocks of at least 2 τ, where τ is the largest integrated
-  autocorrelation time of x(AlCl4⁻) over the three starts in phase 1. The block length is
-  rounded up to a multiple of 10 ps.
-  - τ estimator (fixed 2026-12-18, before any τ was computed; owner: "sim"):
-    τ = 1 + 2 Σ_{t=1..M} ρ(t) on the per-frame series (50 fs) of each start, M the smallest
-    window with M ≥ 5 τ (Sokal's automatic window); reliable only if N/τ ≥ 50. Convention:
-    emcee's, twice Sokal's τ_int (the conservative one). `src/autocorr.py` (`8cf29a5`).
-    Agent's justification: fixed before the curves are seen, so the estimator cannot be
-    chosen for a small τ (small SE, easier "yes").
-- Convergence at a check point: over the trailing window W, the following must hold.
-  - For every pair of starts, |x̄_i − x̄_j| < 2·√(SE_i² + SE_j²).
-  - Each SE ≤ 0.02, so that a noisy run cannot pass by its large error.
-  - W holds at least 5 blocks.
-- Check points: at fixed prod lengths, every 250 ps of phase 2. This avoids reading after each
-  segment.
+- Convergence at a check point (owner: "opção 2", 2026-12-22): over the trailing W = 250 ps of
+  each start's production, |x̄_i − x̄_j| ≤ 2/126 (two Al) for every pair of starts.
+  - The error of each mean is the SE of 5 blocks of 50 ps: reported, not used by the test.
+- Check points: every 250 ps of production (250, 500, ..., 2000 ps), each start on its own
+  production clock; a check point is read once all three starts have reached it.
 - Outcomes:
   - "Yes": the criterion holds at two consecutive check points. The speciation reported is the
     mean over W of the three starts, at the later point, with its block error.
-  - "Inconclusive": the maximum length is reached without that.
+  - "Inconclusive": the end of production (2 ns) is reached without that.
   - There is no "no": starts that disagree have not shown non-equilibrium. As in the pilot.
-- Fixed after phase 1 and before phase 2, from phase-1 numbers only and with the owner's ok:
-  - τ, and from it the block length;
-  - W, proposed as max(5 blocks, 250 ps);
-  - the maximum length per start: phase 2 of 800 ps, fixed 2026-12-21 (owner: "ok, fixa 1 ns"),
-    before any phase-2 frame. That is 1 ns of prod for ion and neut and 1.8 ns for reag, whose
-    phase 1 is 0–1000 ps (phase 1b). Check points at 250, 500 and 750 ps of phase 2.
-
-  Then the pending claim ID-1 enters `docs/claims.md`.
+- Why the τ-based error was dropped (history). The first shape (2026-12-16) used blocks of at
+  least 2 τ, τ the largest integrated autocorrelation time of x(AlCl4⁻) in phase 1 (estimator
+  fixed 2026-12-18, `src/autocorr.py`), W = max(5 blocks, 250 ps), and phase 2 of 800 ps
+  (fixed 2026-12-21). Phase 1 gave no usable τ: ion 1.86 ps from blips, neut constant, reag
+  141.2 ps over 0–1000 ps with N/τ 7.1 (< 50), the time of a drift. With τ = 141 ps, blocks of
+  290 ps and W = 1450 ps exceed the 800 ps of phase 2, so ID-1 was "inconclusive" by
+  construction. Agent's justification for 2 Al: the resolution already used for the 400 K pilot
+  census, and the data, not the rule's construction, then decide.
+- ID-1 entered `docs/claims.md` as pending on 2026-12-22 with this rule.
 - ID-1 was reserved for the 400 K pilot. That pilot stays exploration only (ADR-0020) and its
   phase 2 never ran, so ID-1 goes to r = 1.0 at 333 K (owner's ok of 2026-12-16, as read
   above).
 - Reported, not judged:
+  - t* and the E_pot checks of each run; the full class distribution;
   - T, E_pot, the N-H spread (`bond_width.py`, intact pairs) and PT per frame (`urea_scan.py`);
   - stops by the guards;
   - RDFs against the AIMD references (`docs/rdf-references.md`).
@@ -156,12 +185,16 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
   trajectories and census outputs outside `/scratch`.
 - r = 1.3 and 1.5 wait for their boxes (neumann) and, for r = 1.3, the source of the density
   (`docs/model.md`).
+- The equilibration criterion reads E_pot only. A run can be flat in E_pot and frozen in its
+  speciation (ion and neut at r = 1.0 in phase 1); that is what the opposite-start test reads.
 
 ## How to run
 - After the gates: write the three configs, check them with `load_config`, commit, prepare
   the run dirs and get the owner's ok to submit phase 1.
-- After phase 1: run the census (once `extract_species.py` is in `src/`), compute τ, fix the
-  phase-2 numbers above with the owner, add the pending ID-1, then extend.
+- During equilibration: `python3 scripts/mlmd_status.py` (all runs) or
+  `python3 scripts/eq_point.py runs/<run>/prod.thermo.csv [...]` (stage order); append stages as
+  in Equilibration and production, with the owner's ok before each submission.
+- After production: census of the production frames (`src/census.py`), then the rule.
 
 ## Results
 - Phase 1 submitted 2026-12-16 at commit `557833e` (owner: "ok, pode submeter os 3 jobs da fase 1"):
@@ -194,3 +227,10 @@ for r = 1.0 (claim ID-1), then for r = 1.3 and 1.5 once their boxes exist (one c
     (N/τ 108; the blips of 62 frames), neut none (constant), reag 28.1 ps (N/τ 7.1,
     unreliable). So phase 1 gives no τ for the rule; the phase-2 numbers are not fixed
     (journal 2026-12-18).
+- reag's phase 1b ended 2026-12-21 20:40 (11792778, COMPLETED 0:0, `prod1b.done`). Its census
+  was read 2026-12-22 (exploration; owner: "ok, roda o censo e submete o prod2 do reag"):
+  `runs/prod-r10-T333-census/run_census_1b.sh` at `da27e3f`, clean tree, 16000 frames,
+  registered at the end of the session. x(AlCl4⁻) per 20 ps block over 0–1000 ps: 0.027 first,
+  ≈ 0.095 over 300–580 ps, 0.108–0.118 over 600–920 ps, 0.125–0.127 over 920–980 ps, 0.119
+  last. τ 141.2 ps, N/τ 7.1 (unreliable). reag's `prod2` submitted the same day (11795738,
+  `da27e3f`).

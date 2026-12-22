@@ -10,6 +10,7 @@ Read-only: do not edit any file. Never invent a hash, job ID or number; write `u
 
 1. Run `python3 scripts/session_facts.py --fetch` from the repo root. Its output is the
    reality to check against. `--fetch` only updates remote-tracking refs.
+   Then run `python3 scripts/mlmd_status.py`: the MLMD series table (owner, 2026-12-22).
 2. Read the `CLAUDE.md` status block, the newest entry of `docs/journal.md`, and every
    doc either of them hands off to (experiment docs, claims they name).
 3. Sync (ADR-0012): if the work tree is clean and the clone is only *behind* `origin`,
@@ -21,8 +22,10 @@ Read-only: do not edit any file. Never invent a hash, job ID or number; write `u
    error lines or report numbers from their run dirs, if readable); results whose
    checksums fail; purge rule of this machine.
 5. Answer in Portuguese, at most ~25 lines, under exactly these headings:
-   **Last session** · **Jobs** · **Mismatches** · **Cost** · **Now** · **Later** ·
+   **Last session** · **Jobs** · **MLMDs** · **Mismatches** · **Cost** · **Now** · **Later** ·
    **Waiting on owner** · **Ask first**
+   - MLMDs: the table of `mlmd_status.py` as printed, outside the ~25 lines. Its "then append
+     ..." hints and ended stages go to Now and Ask first.
    - Cost: only the ended-jobs line from the facts (since/count/units); `unknown` if
      unavailable.
    - Now / Later / Waiting on owner: the status block's fields (ADR-0011), plus what the

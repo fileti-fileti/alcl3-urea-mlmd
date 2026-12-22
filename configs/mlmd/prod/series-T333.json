@@ -1,0 +1,22 @@
+{
+ "doc": "docs/experiments/prod-T333.md",
+ "note": "The production series at 333 K (owner, 2026-12-21: r = 1.0, 1.3, 1.5 x reag / ion / neut; order r = 1.5 before r = 1.3, reag first). Protocol (owner, 2026-12-22): equilibration of at least eq_min_ps of prod, ended at t* by scripts/eq_point.py (E_pot), cap eq_max_ps; then prod_ps of production. Read by scripts/mlmd_status.py.",
+ "eq_min_ps": 200,
+ "eq_max_ps": 2000,
+ "prod_ps": 2000,
+ "gpus": 1,
+ "cpus": 6,
+ "default_steps_per_s": 6.0,
+ "runs": [
+  {"system": "r1.0 ion", "run": "prod-r10-T333-ion"},
+  {"system": "r1.0 neut", "run": "prod-r10-T333-neut"},
+  {"system": "r1.0 reag", "run": "prod-r10-T333-reag", "prod_start_min_ps": 1000,
+   "why": "census read to 1000 ps (2026-12-18, 2026-12-22)"},
+  {"system": "r1.5 reag", "run": "prod-r15-T333-reag", "waiting": "boxes from neumann"},
+  {"system": "r1.5 ion", "run": "prod-r15-T333-ion", "waiting": "boxes from neumann; ionA or ionB?"},
+  {"system": "r1.5 neut", "run": "prod-r15-T333-neut", "waiting": "boxes from neumann"},
+  {"system": "r1.3 reag", "run": "prod-r13-T333-reag", "waiting": "boxes from neumann; density source"},
+  {"system": "r1.3 ion", "run": "prod-r13-T333-ion", "waiting": "boxes from neumann; ionA or ionB?; density source"},
+  {"system": "r1.3 neut", "run": "prod-r13-T333-neut", "waiting": "boxes from neumann; density source"}
+ ]
+}

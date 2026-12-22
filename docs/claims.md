@@ -14,7 +14,22 @@ result and never changed afterwards; a changed rule makes a new claim.
 - Method: link to the doc section. Jobs: IDs. Cost: from the ledger
 ```
 
-ID-1 is reserved for the pilot (`docs/experiments/pilot-r10-T400.md`).
+### ID-1. At 333 K, with warm300 in 1512-atom boxes at r = 1.0, do the molecular, ionic and neutral starts reach the same Al speciation? (pending)
+- Rule, fixed before the result (2026-12-22, owner's "ok, aprovo os três pontos" and "ok, aprovo
+  o prod2 de 2050 ps, prod3 e opção 2"; no production census read): `docs/experiments/prod-T333.md`,
+  Equilibration and production, and Reading rule. Production is 2 ns from t* (E_pot criterion,
+  at least 200 ps, cap 2 ns; reag from max(t*, 1000 ps)). At check points every 250 ps of
+  production, "yes" if x(AlCl4⁻) averaged over the trailing 250 ps differs by at most 2/126
+  between every pair of starts at two consecutive check points; otherwise "inconclusive"; no "no".
+- Numbers: none yet.
+- Reading: none yet.
+- Limits: one trajectory per start; NVT at a density extrapolated for r = 1.0 (ADR-0019); the
+  per-degree-of-freedom thermostat slows the kinetics by an unmeasured amount (ADR-0018); H at
+  the D mass (ADR-0022); no committee (ADR-0021). ID-1 was first reserved for the 400 K pilot,
+  which stays exploration only (owner's ok of 2026-12-16).
+- Evidence: none yet.
+- Method: `docs/experiments/prod-T333.md`. Jobs: 11789650, 11789651, 11789652, 11791417,
+  11792778, 11795106, 11795107, 11795738, and the extensions to come. Cost: from the ledger.
 
 ### ID-2. Does PBE-D3(BJ) over-stabilise the urea proton transfer relative to PBE0-D3(BJ) on the same geometries? (pending)
 - Rule, fixed before the result (2026-12-02, owner's "ok"): `docs/experiments/hybrid-pt-check.md`,
