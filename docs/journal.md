@@ -14,6 +14,58 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+## 2026-12-22 — sdumont — reag phase-1b census; t* + 2 ns protocol and 2-Al rule; ID-1 pending
+- Note: written 2026-12-23 by the agent; the session of 2026-12-22 ended without
+  `/end-session`. Sources: commit `6a29883`, `docs/experiments/prod-T333.md` and
+  `docs/claims.md` as committed there, the run dirs and `sacct`. That chat is not readable
+  here: the owner's words only as those files quote them.
+- Goal: the 12-21 Next: census of reag's phase 1b and reag's `prod2`; the phase-2 numbers and
+  the pending ID-1 before any phase-2 output is read.
+- Done:
+  - 11792778 (reag phase 1b, chain 1) COMPLETED 0:0 on 2026-12-21 20:40, `prod1b.done`.
+  - Census of `prod1b.xyz` (owner: "ok, roda o censo e submete o prod2 do reag"):
+    `runs/prod-r10-T333-census/run_census_1b.sh` at `da27e3f`, clean tree, 04:21–04:29; two
+    pieces of 8000 frames (CPU 413 s and 432 s); joined table 0–1000 ps, 20001 frames, sha256
+    `31618280…`. Registered 2026-12-23 as `results/prod-r10-t333-census-phase1b-2026-12-22`
+    (12 files; the three species tables stay in the store, sha256 in `SHA256SUMS_store_1b.txt`).
+  - reag `prod2` submitted 04:22 (11795738, `da27e3f`) as 800 ps, as ion and neut; set to
+    2050 ps in its `run.json` at 04:55, before it started (`provenance.extensions`; copy
+    `run.json.prod2-800`). neut's `prod2` (11795107, still PENDING) set to 2050 ps the same way.
+    ion's `prod2` stays 800 ps (11795106, running since 2026-12-21 15:56).
+  - t* of ion and reag with `scripts/eq_point.py`:
+    `runs/prod-r10-T333-analysis/eq-{ion,reag}-2026-12-22.json`.
+  - `6a29883` (05:13): `prod-T333.md` revised (Decisions); ID-1 pending in `docs/claims.md`;
+    `scripts/eq_point.py`, `scripts/mlmd_status.py` and their tests; plan
+    `configs/mlmd/prod/series-T333.json`; `/start-session` prints the MLMDs table. Not pushed.
+- Results (exploration, never judged):
+  - reag x(AlCl4⁻) per 20 ps block over 0–1000 ps (`tau-reag-0-1000.json`): 0.027 first;
+    0.095–0.098 over 300–580 ps; 0.108–0.118 over 580–920 ps; 0.125–0.127 over 920–980 ps;
+    0.119 last. τ 141.2 ps, N/τ 7.1 (reliable: false), the time of a drift.
+  - t* (E_pot only): ion 350 ps (ΔE −0.18 eV against 2 SE 0.37 eV; data to 483 ps); reag not
+    reached up to 1000 ps (ΔE −0.47 eV against 2 SE 0.33 eV at 1000 ps); neut not reached at
+    200 ps, its only check point then (`prod-T333.md`).
+- Decisions (owner, 2026-12-22, before any production census was read; recorded in
+  `prod-T333.md` and ID-1):
+  - "ok, aprovo os três pontos"; "ok, aprovo o prod2 de 2050 ps, prod3 e opção 2". Content:
+    equilibration ≥ 200 ps ended at t* by E_pot (cap 2 ns), then 2 ns of production per run
+    (reag r = 1.0 from max(t*, 1000 ps)); stages appended only up to the earliest possible end
+    of production; convergence |x̄_i − x̄_j| ≤ 2/126 over the trailing 250 ps at check points
+    every 250 ps, "yes" at two consecutive ones, else "inconclusive", no "no". The τ-based
+    error is dropped (phase 1 gave no usable τ).
+  - Agent's justification on record: t* from E_pot only, so production never starts by looking
+    at x(AlCl4⁻); 2 Al is the resolution of the 400 K pilot census.
+  - MLMDs table (`scripts/mlmd_status.py`) at every `/start-session` (owner).
+- Problems:
+  - No `/end-session`: no journal, status block, ledger or push on 2026-12-22. The census
+    registration that `prod-T333.md` puts "at the end of the session" and the ledger row of
+    11792778 were done on 2026-12-23.
+  - The 2050 ps extensions in both `run.json` cite commit `da27e3f`; the doc text they cite
+    entered git at `6a29883`, 18 min later.
+  - Cost: the revised plan needs ≥ 94k UA more for the series (`prod-T333.md`), against
+    ≈ 39k + 4k in the 12-21 status block; the budget is not approved.
+- Next: ion `prod3` (1350 ps) when 11795106 ends, with the owner's ok to submit; t* of neut and
+  reag from their `prod2` thermo, then their extensions; push `6a29883`.
+
 ## 2026-12-21 — sdumont — warm300 RDFs agree with the AIMD; 400 K pilot census; r = 1.0 phase 2 queued
 - Goal: the start-session recap; the owner's questions (what is ready, what is missing to settle
   the model and run the series); warm300 RDFs against the AIMD at 333 K and the census of the
