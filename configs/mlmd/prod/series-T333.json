@@ -13,10 +13,10 @@
   {"system": "r1.0 reag", "run": "prod-r10-T333-reag", "prod_start_min_ps": 1000,
    "why": "census read to 1000 ps (2026-12-18, 2026-12-22)"},
   {"system": "r1.5 reag", "run": "prod-r15-T333-reag", "waiting": "boxes from neumann"},
-  {"system": "r1.5 ion", "run": "prod-r15-T333-ion", "waiting": "boxes from neumann; ionA or ionB?"},
+  {"system": "r1.5 ion", "run": "prod-r15-T333-ion", "waiting": "boxes from neumann (ionA)"},
   {"system": "r1.5 neut", "run": "prod-r15-T333-neut", "waiting": "boxes from neumann"},
-  {"system": "r1.3 reag", "run": "prod-r13-T333-reag", "waiting": "boxes from neumann; density source"},
-  {"system": "r1.3 ion", "run": "prod-r13-T333-ion", "waiting": "boxes from neumann; ionA or ionB?; density source"},
-  {"system": "r1.3 neut", "run": "prod-r13-T333-neut", "waiting": "boxes from neumann; density source"}
+  {"system": "r1.3 reag", "run": "prod-r13-T333-reag", "waiting": "boxes from neumann"},
+  {"system": "r1.3 ion", "run": "prod-r13-T333-ion", "waiting": "boxes from neumann (ionA)"},
+  {"system": "r1.3 neut", "run": "prod-r13-T333-neut", "waiting": "boxes from neumann"}
  ]
 }

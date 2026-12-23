@@ -103,8 +103,9 @@ The protocol below is the same for every ratio and start.
 
   - float32 ran 1.46× faster for run2r10m0 (smoke bench). For warm300 it needs the float32
     check of ADR-0021, which is not proposed here.
-  - TODO(owner): the SDumont allocation and the budget for this production. The maximum length
-    (below) follows from it.
+  - Budget approved by the owner on 2026-12-23 ("Orçamento aprovado"), against ≥ 65k UA for the
+    six r = 1.3 / 1.5 runs and ≥ 92k UA for the series (`mlmd_status.py`, 2026-12-23).
+    TODO(owner): the balance of the SDumont allocation.
 
 ## Equilibration and production (owner, 2026-12-22; before any production census was read)
 - Every run (r = 1.0, 1.3, 1.5; reag, ion, neut): equilibration, then 2 ns of production, on the
@@ -135,7 +136,7 @@ The protocol below is the same for every ratio and start.
   - reag: not reached at any check point up to 1000 ps (ΔE −0.47 eV against 2 SE 0.33 eV at
     1000 ps); t* ≥ 1050 ps. `prod2` set to 2050 ps before it started (job 11795738).
 - Cost: ≈ 4.8k UA per ns per start (table above); on 2026-12-22 the series needs ≥ 94k UA more
-  (`mlmd_status.py`). The budget is the owner's (status block).
+  (`mlmd_status.py`). Budget approved on 2026-12-23 (above).
 
 ## Reading rule (revised 2026-12-22 before any production census was read; first shape 2026-12-16)
 - Census quantity: per frame, the fraction of Al in each species class
@@ -181,10 +182,13 @@ The protocol below is the same for every ratio and start.
   (448 atoms, 20 ps, one trajectory per variant). It did not test the 1512-atom box.
 - The model has no committee, so uncertainty shows only as instability or in comparisons with
   the AIMD (ADR-0021). Whether PBE-D3(BJ) is right about the PT is ID-2.
-- `/scratch` purges files unmodified for 60 days. TODO(owner): the backup location for the
-  trajectories and census outputs outside `/scratch`.
-- r = 1.3 and 1.5 wait for their boxes (neumann) and, for r = 1.3, the source of the density
-  (`docs/model.md`).
+- `/scratch` purges files unmodified for 60 days. Backup (owner, 2026-12-23):
+  `$HOME/backup/alcl3-urea-mlmd-store/`, rsync of the whole store, sha256 checked per file;
+  repeated at the end of each stage.
+- r = 1.3 and 1.5 wait for their boxes (neumann; `docs/handoffs/2026-12-23-request-neumann-boxes-r13-r15.md`).
+  Owner, 2026-12-23: ionA as the ionic start at both r; NVT at the density of the AIMD seed box
+  of each r (as ADR-0019 for r = 1.0). The source of the r = 1.3 density stays a TODO for the
+  paper (`docs/model.md`), not a blocker.
 - The equilibration criterion reads E_pot only. A run can be flat in E_pot and frozen in its
   speciation (ion and neut at r = 1.0 in phase 1); that is what the opposite-start test reads.
 

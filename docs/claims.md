@@ -61,3 +61,30 @@ result and never changed afterwards; a changed rule makes a new claim.
 - Method: `docs/experiments/warm300-pt-333K.md`. Jobs: 11788416–11788439 (first batch, 24
   replicas); 11788923–11788940 and 11789585–11789587 (second batch, 21 replicas). Cost:
   first batch 440.8128 UA (ledger); second batch 396.8817 UA (ledger).
+
+### ID-4. At 333 K, with warm300 in boxes of about 1512 atoms at r = 1.5, do the molecular, ionic (ionA) and neutral starts reach the same Al speciation? (pending)
+- Rule, fixed before the result (2026-12-23, owner's "ok, aprovo y e 2/N_Al, adiciona as claims e
+  commita"; no run): `docs/experiments/prod-T333-r13-r15.md`, Reading rule. Production is 2 ns
+  from t* (E_pot criterion, at least 200 ps, cap 2 ns). At check points every 250 ps of
+  production, "yes" if y (ion pairs per Al) averaged over the trailing 250 ps differs by at most
+  2/N_Al between every pair of starts at two consecutive check points; otherwise "inconclusive";
+  no "no".
+- Numbers: none yet.
+- Reading: none yet.
+- Limits: as ID-1; NVT at the density of the r = 1.5 AIMD seed box.
+- Evidence: none yet.
+- Method: `docs/experiments/prod-T333-r13-r15.md`. Jobs: none yet. Cost: from the ledger.
+
+### ID-5. At 333 K, with warm300 in boxes of about 1512 atoms at r = 1.3, do the molecular, ionic (ionA) and neutral starts reach the same Al speciation? (pending)
+- Rule, fixed before the result (2026-12-23, owner's "ok, aprovo y e 2/N_Al, adiciona as claims e
+  commita"; no run): `docs/experiments/prod-T333-r13-r15.md`, Reading rule. Production is 2 ns
+  from t* (E_pot criterion, at least 200 ps, cap 2 ns). At check points every 250 ps of
+  production, "yes" if y (ion pairs per Al) averaged over the trailing 250 ps differs by at most
+  2/N_Al between every pair of starts at two consecutive check points; otherwise "inconclusive";
+  no "no".
+- Numbers: none yet.
+- Reading: none yet.
+- Limits: as ID-1; NVT at the density of the r = 1.3 AIMD seed box (1.5711 g/cm³; source:
+  TODO(owner), `docs/model.md`).
+- Evidence: none yet.
+- Method: `docs/experiments/prod-T333-r13-r15.md`. Jobs: none yet. Cost: from the ledger.
