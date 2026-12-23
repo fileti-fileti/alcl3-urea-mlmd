@@ -1,0 +1,3 @@
+r10_ion.T333.mlmd-warm300-1512-prod350-1000: 1301 frames read, 1301 unique, steps 150000..800000, L = 29.729979 A, atoms {'Al': 126, 'C': 126, 'Cl': 378, 'H': 504, 'N': 252, 'O': 126}
+wrote /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/rdf-r10-T333-1512/mlmd/r10_ion.T333.mlmd-warm300-1512-prod350-1000.rdf.csv and .json
+rdf cpu 39.86+0.13 s wall 40.38 s maxrss 145656 kB

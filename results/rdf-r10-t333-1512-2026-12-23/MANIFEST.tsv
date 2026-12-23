@@ -1,0 +1,7 @@
+kind	name	source	source_sha256	box_A	model_sha256
+mlmd-src	ion prod2	/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-ion/prod2.xyz	381bd40ff5f4299e4e3e1e5edfdd0ab3c4a48073435eac40c2cc9f9afe5fd616	29.729979	91d2214d50a4bb31a338b9e943aba5648044d5ceccecea6e79293f71313cce58
+mlmd-frames	ion 350-1000 ps	/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/rdf-r10-T333-1512/frames/ion-prod-350-1000ps-every0.5ps.xyz	40ddec536347797b10ddcafaaeaa675fa32f7513d17533ab6146b63ae2882d26	29.729979	91d2214d50a4bb31a338b9e943aba5648044d5ceccecea6e79293f71313cce58
+aimd-ref	r10_ion T333	/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/rdf-w300-T333/aimd/r10_ion.T333.aimd.rdf.csv	718e8252b8ddbb6c0a9f48f343ceb9965c30c164cd6e4b1a745a6499645d53ec	-	-
+mlmd432-ref	r10_ion s1	/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/rdf-w300-T333/mlmd/r10_ion.T333.mlmd-warm300-s1.rdf.csv	66da9efcc5344971812c3402fa00a20567ee1f543c8657f0219c490b31735225	-	-
+mlmd432-ref	r10_ion s2	/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/rdf-w300-T333/mlmd/r10_ion.T333.mlmd-warm300-s2.rdf.csv	e2174396bc61dda7a101a7de90b4a393c1e2cf9eb7c8b0020fe2034208b9af0e	-	-
+mlmd432-ref	r10_ion s3	/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/rdf-w300-T333/mlmd/r10_ion.T333.mlmd-warm300-s3.rdf.csv	8b4255b78bd45fbd68611b9ef567f52a7d61c5c44b47f2c08ae2491566abf0fd	-	-
