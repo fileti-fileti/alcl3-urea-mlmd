@@ -1,0 +1,35 @@
+{
+ "t_star_ps": null,
+ "status": "not reached yet (data end 288.67 ps)",
+ "data_end_ps": 288.67,
+ "checks": [
+  {
+   "t_ps": 200.0,
+   "mean1_eV": -312998.09666962986,
+   "mean2_eV": -313000.1104028099,
+   "diff_eV": -2.0137331800651737,
+   "se_eV": 0.9773538121205002,
+   "pass": false
+  },
+  {
+   "t_ps": 250.0,
+   "mean1_eV": -312999.93524876994,
+   "mean2_eV": -313000.4807683599,
+   "diff_eV": -0.545519589970354,
+   "se_eV": 0.18773214539492436,
+   "pass": false
+  }
+ ],
+ "rule": {
+  "t_min_ps": 200.0,
+  "t_max_ps": 2000.0,
+  "step_ps": 50.0,
+  "window_ps": 200.0,
+  "block_ps": 10.0,
+  "threshold": "2 SE"
+ },
+ "inputs": [
+  "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-neut/prod.thermo.csv",
+  "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-neut/prod2.thermo.csv"
+ ]
+}

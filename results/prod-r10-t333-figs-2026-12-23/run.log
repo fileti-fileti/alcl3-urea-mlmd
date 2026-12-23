@@ -1,0 +1,8 @@
+start 2026-12-23T05:23:28-03:00 commit 5f180cb6453cdff8adaa68b722b7d3c2d26a6a1a make_figs.py 85b2e2c7411ffa1efa4763630a9e56867d91655037efb454f5f4cee09f061827
+reag: t* = None (not reached yet (data end 1000.00 ps))
+ion: t* = 350.0 (reached)
+neut: t* = None (not reached yet (data end 288.67 ps))
+shown: ['AlCl3U', 'AlCl4_m', 'AlCl2U2_p', 'Al2Cl6U', 'Al2Cl6', 'Al3Cl9U', 'Al2Cl7_m']
+E_pot reference -313000.9501 eV (ion, t >= 350.0 ps)
+t*: {'reag': None, 'ion': 350.0, 'neut': None}
+end 2026-12-23T05:23:34-03:00

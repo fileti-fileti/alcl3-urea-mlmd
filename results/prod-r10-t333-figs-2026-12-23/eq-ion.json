@@ -1,0 +1,51 @@
+{
+ "t_star_ps": 350.0,
+ "status": "reached",
+ "data_end_ps": 1000.0,
+ "checks": [
+  {
+   "t_ps": 200.0,
+   "mean1_eV": -312997.26221355004,
+   "mean2_eV": -313000.0769504401,
+   "diff_eV": -2.814736890082713,
+   "se_eV": 0.8596989510904438,
+   "pass": false
+  },
+  {
+   "t_ps": 250.0,
+   "mean1_eV": -312999.35415626003,
+   "mean2_eV": -313000.3837658301,
+   "diff_eV": -1.0296095700468868,
+   "se_eV": 0.2961475783155958,
+   "pass": false
+  },
+  {
+   "t_ps": 300.0,
+   "mean1_eV": -313000.0769504401,
+   "mean2_eV": -313000.50384583994,
+   "diff_eV": -0.4268953998107463,
+   "se_eV": 0.11925164709104134,
+   "pass": false
+  },
+  {
+   "t_ps": 350.0,
+   "mean1_eV": -313000.3837658301,
+   "mean2_eV": -313000.5627438199,
+   "diff_eV": -0.17897798982448876,
+   "se_eV": 0.1871127899962807,
+   "pass": true
+  }
+ ],
+ "rule": {
+  "t_min_ps": 200.0,
+  "t_max_ps": 2000.0,
+  "step_ps": 50.0,
+  "window_ps": 200.0,
+  "block_ps": 10.0,
+  "threshold": "2 SE"
+ },
+ "inputs": [
+  "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-ion/prod.thermo.csv",
+  "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-ion/prod2.thermo.csv"
+ ]
+}

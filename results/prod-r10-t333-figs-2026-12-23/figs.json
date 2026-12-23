@@ -1,0 +1,67 @@
+{
+ "shown_species": [
+  "AlCl3U",
+  "AlCl4_m",
+  "AlCl2U2_p",
+  "Al2Cl6U",
+  "Al2Cl6",
+  "Al3Cl9U",
+  "Al2Cl7_m"
+ ],
+ "rule_shown": "top 7 by largest 20 ps block fraction in any start; rest = other",
+ "epot_ref_eV": -313000.9500524864,
+ "epot_ref": "ion mean E_pot over prod t >= 350.0 ps (t*) to the end of its data",
+ "t_star_ps": {
+  "reag": null,
+  "ion": 350.0,
+  "neut": null
+ },
+ "inputs": [
+  {
+   "path": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-census/census-reag-0-1000.species.csv",
+   "bytes": 18892029,
+   "sha256": "316182802551cce3850083e56dd2e0d74680b855127ada25da6092eafe4686d0"
+  },
+  {
+   "path": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-census/census-ion-0-1000.species.csv",
+   "bytes": 1625697,
+   "sha256": "18e918bd98c868dda16803135a0c621688891e6bf5c9bc4e147e401b697e7083"
+  },
+  {
+   "path": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-census/census-neut.species.csv",
+   "bytes": 162912,
+   "sha256": "80603753fffe44e6961b6efde97a861e4df71140992e027ca3da67cfeeb883e3"
+  },
+  {
+   "path": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-reag/prod.thermo.csv",
+   "bytes": 2777759,
+   "sha256": "71a9498b7bcd8ca8e750ef96b2945264d87a3fb4fc2990192c1a1dc7f684db87"
+  },
+  {
+   "path": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-reag/prod1b.thermo.csv",
+   "bytes": 11177463,
+   "sha256": "1f09592a366679caacc63dbf9e91153eb8d5b7af05f8d707379d0b2363e7d0a8"
+  },
+  {
+   "path": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-ion/prod.thermo.csv",
+   "bytes": 2777970,
+   "sha256": "8605a95ee53e2cd4d2ead4f1d872db0da01140323edc94c72526e1ff94898158"
+  },
+  {
+   "path": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-ion/prod2.thermo.csv",
+   "bytes": 11177980,
+   "sha256": "ac05dc3af5bc91e5555de96548208eee890b359d00d5e598a6dee6c9dcdb873b"
+  },
+  {
+   "path": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-neut/prod.thermo.csv",
+   "bytes": 2777850,
+   "sha256": "43da590e3756a528740fc26d5c3b784f7d4c6984fdfc9ae432a29d47e7669f8b"
+  },
+  {
+   "path": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-neut/prod2.thermo.csv",
+   "bytes": 1221947,
+   "sha256": "14bd61d8d68f8fcf08bcb3b5b8f844457562e0e0b330fa8c32dcb39ec2a5139c"
+  }
+ ],
+ "matplotlib": "3.10.9"
+}
