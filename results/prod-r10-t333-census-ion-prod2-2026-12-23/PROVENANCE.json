@@ -1,0 +1,120 @@
+{
+  "name": "prod-r10-t333-census-ion-prod2-2026-12-23",
+  "registered_at": "2026-12-23T08:06:54+00:00",
+  "machine": "sdumont",
+  "hostname": "sdumont18",
+  "repo_commit": "a709b481f0f072974524088838535c123086420d",
+  "source_dir": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/prod-r10-T333-census",
+  "patterns": [
+    "run_census_ion2.sh",
+    "run_ion2.log",
+    "MANIFEST_ion2.tsv",
+    "git_status_ion2.txt",
+    "SHA256SUMS_store_ion2.txt",
+    "census-ion2.p?.json",
+    "census-ion2.p?.log",
+    "census-ion2.p?.cn.csv",
+    "census-ion2.p?.species.csv",
+    "tau-ion-0-1000.json"
+  ],
+  "files": [
+    {
+      "path": "MANIFEST_ion2.tsv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/prod-r10-T333-census/MANIFEST_ion2.tsv",
+      "sha256": "42aaed581ed1b9c9bc47a8d35272064f92622ba3e5f81a0d7fa51cda7e09370f",
+      "bytes": 483,
+      "source_mtime": "2026-12-23T07:56:11+00:00"
+    },
+    {
+      "path": "SHA256SUMS_store_ion2.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/prod-r10-T333-census/SHA256SUMS_store_ion2.txt",
+      "sha256": "556be8c41b8ddc7a9f5b04ce9a82a15048042653098266c8561809e3afd911e6",
+      "bytes": 282,
+      "source_mtime": "2026-12-23T08:06:45+00:00"
+    },
+    {
+      "path": "census-ion2.p1.cn.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/prod-r10-T333-census/census-ion2.p1.cn.csv",
+      "sha256": "196abf2568e9b7780df10cd7ea952b0b01b92411f54e19469ee6be5f73ba3748",
+      "bytes": 236392,
+      "source_mtime": "2026-12-23T08:03:21+00:00"
+    },
+    {
+      "path": "census-ion2.p1.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/prod-r10-T333-census/census-ion2.p1.json",
+      "sha256": "dc3e5d5642fe8c93153766fb925ba9cc7c5ebdc188caf94894a8c850ed6dfbb0",
+      "bytes": 785,
+      "source_mtime": "2026-12-23T08:03:23+00:00"
+    },
+    {
+      "path": "census-ion2.p1.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/prod-r10-T333-census/census-ion2.p1.log",
+      "sha256": "b09a2a8262bc846aeb8ae25a4bf30ad4b9e0adebd07c534e6b0521908c72ab7b",
+      "bytes": 258,
+      "source_mtime": "2026-12-23T08:03:24+00:00"
+    },
+    {
+      "path": "census-ion2.p1.species.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/prod-r10-T333-census/census-ion2.p1.species.csv",
+      "sha256": "d82f610e232e4b837b43cdf961de1268efdd6ed6af76e76154fbfe5c414d718a",
+      "bytes": 634000,
+      "source_mtime": "2026-12-23T08:03:21+00:00"
+    },
+    {
+      "path": "census-ion2.p2.cn.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/prod-r10-T333-census/census-ion2.p2.cn.csv",
+      "sha256": "9f0d0efca15064e78d581cad2156beccf3c48fd15ef5116951e8ac3e4afc738d",
+      "bytes": 247959,
+      "source_mtime": "2026-12-23T08:03:53+00:00"
+    },
+    {
+      "path": "census-ion2.p2.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/prod-r10-T333-census/census-ion2.p2.json",
+      "sha256": "76b1f3dfd308c1df99b4d529adb6dc9e22d535beedd73e7f8e54031d701abc4d",
+      "bytes": 769,
+      "source_mtime": "2026-12-23T08:03:55+00:00"
+    },
+    {
+      "path": "census-ion2.p2.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/prod-r10-T333-census/census-ion2.p2.log",
+      "sha256": "9bbba0a91e7bd7bb867dd2920088932a67d690ad5ba9c2049097526c183e7981",
+      "bytes": 258,
+      "source_mtime": "2026-12-23T08:03:55+00:00"
+    },
+    {
+      "path": "census-ion2.p2.species.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/prod-r10-T333-census/census-ion2.p2.species.csv",
+      "sha256": "69a17e50ac23c1f0eee18911acf4a5657d740e6eae434dd4edaa4f68b2177fb3",
+      "bytes": 657108,
+      "source_mtime": "2026-12-23T08:03:53+00:00"
+    },
+    {
+      "path": "git_status_ion2.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/prod-r10-T333-census/git_status_ion2.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "source_mtime": "2026-12-23T07:56:08+00:00"
+    },
+    {
+      "path": "run_census_ion2.sh",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/prod-r10-T333-census/run_census_ion2.sh",
+      "sha256": "6e763ee0b916aaa4140187cd9b2ddb32bd667f87711b1015012d7e20b72c0276",
+      "bytes": 3408,
+      "source_mtime": "2026-12-23T07:55:50+00:00"
+    },
+    {
+      "path": "run_ion2.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/prod-r10-T333-census/run_ion2.log",
+      "sha256": "9f04f426f0b89594415f668021811a7a030c9d27fd2c713796344e056e44140e",
+      "bytes": 258,
+      "source_mtime": "2026-12-23T08:03:56+00:00"
+    },
+    {
+      "path": "tau-ion-0-1000.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/prod-r10-T333-census/tau-ion-0-1000.json",
+      "sha256": "56d6ac43a6750db84fb45f29dded276e177f19cdecee301a1030d9fce4234763",
+      "bytes": 2057,
+      "source_mtime": "2026-12-23T08:03:56+00:00"
+    }
+  ]
+}
