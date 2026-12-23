@@ -1,0 +1,5 @@
+start 2026-12-23T05:40:32-03:00 commit 5b89849e9f912c00a4c64ce59035c2a03e7ee7cc rdf 7c710bba297009d50a4714a032a20b4d9c28e5eb4cc621b311cc11d6722767a1 select_frames 822da515d822 summarize 27cb5d5423e5 plot 3c655a347484
+/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-ion/prod.xyz: 4001 frames read, 501 written (steps 0..50000 every 100)
+/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-ion/prod2.xyz: 16001 frames read, 501 written (steps 150000..200000 every 100)
+/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-ion/prod2.xyz: 16001 frames read, 501 written (steps 750000..800000 every 100)
+end 2026-12-23T05:41:37-03:00

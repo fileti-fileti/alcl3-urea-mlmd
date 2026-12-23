@@ -1,0 +1,49 @@
+{
+ "label": "ion",
+ "traj": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/rdf-r10-T333-1512/frames/ion-prod-350-1000ps-every0.5ps.xyz",
+ "frames": 1301,
+ "frame_ps": 0.5,
+ "box_A": 29.729979,
+ "window_ps": 650.0,
+ "tau_max_ps": 150.0,
+ "jumps_unwrapped": 0,
+ "max_step_disp_A": 4.22320509,
+ "elements": {
+  "Al": {
+   "atoms": 126,
+   "beta_last_decade": 0.4171162949179143,
+   "msd_tau_max_A2": 2.8181139593888496,
+   "rms_tau_max_A": 1.6787239080292058
+  },
+  "Cl": {
+   "atoms": 378,
+   "beta_last_decade": 0.5043131581119334,
+   "msd_tau_max_A2": 7.099621109756364,
+   "rms_tau_max_A": 2.664511420458986
+  },
+  "C": {
+   "atoms": 126,
+   "beta_last_decade": 0.45055785463815884,
+   "msd_tau_max_A2": 3.8371894078009685,
+   "rms_tau_max_A": 1.9588745257930555
+  },
+  "N": {
+   "atoms": 252,
+   "beta_last_decade": 0.4167848369829784,
+   "msd_tau_max_A2": 6.9823212151060785,
+   "rms_tau_max_A": 2.642408222645789
+  },
+  "O": {
+   "atoms": 126,
+   "beta_last_decade": 0.35305288129619244,
+   "msd_tau_max_A2": 3.640217629975567,
+   "rms_tau_max_A": 1.9079354365322656
+  },
+  "H": {
+   "atoms": 504,
+   "beta_last_decade": 0.3958102598196974,
+   "msd_tau_max_A2": 10.098732441518388,
+   "rms_tau_max_A": 3.1778502862026694
+  }
+ }
+}

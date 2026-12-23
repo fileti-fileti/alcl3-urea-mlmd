@@ -1,0 +1,20 @@
+start 2026-12-23T06:06:32-03:00 commit 5b89849e9f912c00a4c64ce59035c2a03e7ee7cc msd.py 779ecfe29ae7 plot 0a39e3ae44de
+/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/prod-r10-T333-reag/prod1b.xyz: 16001 frames read, 1001 written (steps 300000..800000 every 500)
+ion: 1301 frames, window 650.0 ps, jumps unwrapped 0, max step 4.22 A
+  Al beta 0.417  MSD(150 ps) 2.82 A^2  rms 1.68 A
+  Cl beta 0.504  MSD(150 ps) 7.10 A^2  rms 2.66 A
+  C  beta 0.451  MSD(150 ps) 3.84 A^2  rms 1.96 A
+  N  beta 0.417  MSD(150 ps) 6.98 A^2  rms 2.64 A
+  O  beta 0.353  MSD(150 ps) 3.64 A^2  rms 1.91 A
+  H  beta 0.396  MSD(150 ps) 10.10 A^2  rms 3.18 A
+cpu 7.23+0.74 s
+reag: 1001 frames, window 500.0 ps, jumps unwrapped 0, max step 3.97 A
+  Al beta 0.367  MSD(150 ps) 2.00 A^2  rms 1.41 A
+  Cl beta 0.434  MSD(150 ps) 4.56 A^2  rms 2.13 A
+  C  beta 0.385  MSD(150 ps) 2.45 A^2  rms 1.56 A
+  N  beta 0.393  MSD(150 ps) 4.57 A^2  rms 2.14 A
+  O  beta 0.333  MSD(150 ps) 2.84 A^2  rms 1.69 A
+  H  beta 0.390  MSD(150 ps) 7.00 A^2  rms 2.64 A
+cpu 5.24+0.41 s
+end 2026-12-23T06:06:52-03:00
+replot 2026-12-23T06:07:42-03:00 plot_msd.py 0d942e0e8791 (end-label spacing only)
