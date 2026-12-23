@@ -22,6 +22,7 @@ One line per term.
 - **Free urea**: a urea none of whose N and O atoms is within 2.0 Å of an Al (census radii Al 1.0, N 1.0, O 1.0 Å).
 - **Handoff**: a note from another site (neumann, Davi) about what was sent; `docs/handoffs/`.
 - **Intact pairs**: in `src/bond_width.py`, a bond counts in a frame only if shorter than the cut (`intact_std_A`, `intact_mean_A`); the rest are counted as `beyond_cut`.
+- **ionA / ionB (r > 1 starts)**: ionic AIMD seeds; by the census of their start frames (`runs/seed-census-r13-r15-2026-12-23`): ionA = [AlCl2(urea)2]⁺ with AlCl4⁻ / Al2Cl7⁻, every Al in an ion; ionB = also dinuclear [Al2Cl5(urea)2]⁺, AlCl4⁻ the main anion, part of the Al neutral. Neumann's definitions: TODO(owner). ionA is the ionic start at r = 1.3 and 1.5 (owner, 2026-12-23).
 - **Legacy result**: a result made outside this repo, registered verbatim as `results/legacy-*` (ADR-0008).
 - **massive_ou / nve**: stage kinds of `src/mlmd.py`: one Ornstein-Uhlenbeck thermostat per degree of freedom (Davi's massive CSVR), and velocity Verlet without thermostat.
 - **MLMD**: molecular dynamics driven by a machine-learned force field (here MACE).
@@ -45,6 +46,7 @@ One line per term.
 - **Status block**: the State / Now / Later / Waiting on owner section of `CLAUDE.md` (ADR-0011).
 - **Store**: `../alcl3-urea-mlmd-store/{data,runs,logs}`, outside git, reached through the `data`, `runs`, `logs` symlinks.
 - **Superseded run**: a prepared or finished run dir replaced by a new protocol, moved to `runs/_superseded/<run>-<commit>-<reason>`, never deleted.
+- **t* (equilibration point)**: the first check point (every 50 ps of prod from 200 ps) where E_pot is flat by `scripts/eq_point.py`; production is the 2 ns after it (cap 2 ns; `docs/experiments/prod-T333.md`, 2026-12-22).
 - **Target temperature**: 333 K, the production temperature of the project and the temperature of the experimental densities (ADR-0020).
 - **τ (census)**: integrated autocorrelation time of x(AlCl4⁻), τ = 1 + 2 Σρ with Sokal's automatic window (c = 5), reliable if N/τ ≥ 50 (`src/autocorr.py`; prod-T333.md, 2026-12-18).
 - **Thermostat check**: the test of what cools the N-H stretches under a global Bussi thermostat (`docs/experiments/thermostat-check-r10neut-T400.md`).
@@ -54,3 +56,4 @@ One line per term.
 - **Urea scan**: `src/urea_scan.py`; per frame, the ureas free / Al-O / Al-N / Al-NO and normal / tautomer (4 H, one or more on O) / ureate / uronium, with the census radii.
 - **Urea proton transfer**: an H moves from an Al-bound urea, which becomes a ureate (3 H, bound to Al through N and O), to the O of a free urea, which becomes a uronium (5 H); H counted with the census radii (N-H, O-H < 1.37 Å). Seen only in starts with free urea (journal 2026-11-28).
 - **x(AlCl4⁻)**: the fraction of the Al that are AlCl4⁻ in a frame (1 Al = 1/126 at r = 1.0); the primary census quantity of ID-1 (`docs/experiments/prod-T333.md`).
+- **y (ion pairs per Al)**: the anionic charge of the Al-bearing census fragments per Al, charge q = 3 n_Al − n_Cl; equals x(AlCl4⁻) when AlCl4⁻ is the only anion; primary census quantity of ID-4 and ID-5 (`docs/experiments/prod-T333-r13-r15.md`, 2026-12-23).

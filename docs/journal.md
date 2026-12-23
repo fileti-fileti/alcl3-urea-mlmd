@@ -14,6 +14,74 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+## 2026-12-23 — sdumont — ion prod3 resubmitted; store backup; r = 1.3 / 1.5 doc, ID-4 and ID-5 pending
+- Note: covers two sessions of this day. The first (04:40–06:11) ended without `/end-session`;
+  its part is written from its commits, the run dirs and `sacct`.
+- Goal: the 12-22 Next (ion `prod3`, push); backup outside `/scratch` (deadline 2026-12-23);
+  prepare the r = 1.3 / 1.5 runs.
+- Done (first session, 04:40–06:11):
+  - `a709b48`: journal of 2026-12-22, reag phase-1b census registered, ledger (11792778, 11795106).
+  - 11795106 (ion `prod2`) COMPLETED 0:0 at 04:19, `prod2.done`.
+  - Registered (exploration, reported, not judged): census of ion's `prod2`
+    (`results/prod-r10-t333-census-ion-prod2-2026-12-23`, `5f180cb`); r = 1.0 figures
+    (`results/prod-r10-t333-figs-2026-12-23`, `7e0f6d9`); RDF of the 1512-atom ion run against the
+    AIMD (`results/rdf-r10-t333-1512-2026-12-23`, `5b89849`); RDF time windows and MSD
+    (`results/rdf-r10-t333-1512-windows-2026-12-23`, `results/msd-r10-t333-2026-12-23`, `90a23c1`).
+  - `$HOME/backup/alcl3-urea-mlmd/setup-check/` (04:34): copy of `r10_neut.T400.init.xyz`.
+  - ion `prod3` (1350 ps) appended at 04:41 (`run.json`, commit `a709b48`; owner: "ok, commita e
+    prepara o prod3 do ion"), submitted as 11796883 at 04:52, cancelled before start at 06:05;
+    `run.json` restored, the prod3 version kept as `run.json.prod3-cancelled`.
+- Done (second session):
+  - Pushed `6a29883`..`90a23c1` (`da27e3f..90a23c1`).
+  - Backup of the whole store to `$HOME/backup/alcl3-urea-mlmd-store/` (owner: "ok, copia tudo pro
+    $HOME e confere os checksums"): rsync 08:47–08:50, 2358 files; sha256 per file on both sides:
+    2356 identical, the 2 others neut's `prod2.thermo.csv` and `prod2.xyz` (being written).
+    `cmp`: the 04:34 setup-check copy equals the store's.
+  - ion `prod3` resubmitted (owner: "ok, ressubmete o prod3 do ion"): 11797039 at 08:53, commit
+    `90a23c1`, clean tree. `DONE` renamed `DONE.pre-prod3` (with `DONE` present `src/mlmd.py`
+    exits at once, "all stages already done"); previous `run.json` kept as `run.json.pre-prod3`;
+    the extension cites 11796883.
+  - Census (neumann criterion) of the ten r13 / r15 AIMD seeds (`data/w300pt-starts/`), at
+    `90a23c1`: `runs/seed-census-r13-r15-2026-12-23` (`seed_census.sh`, `y_seeds.py`,
+    `y_seeds.txt`, `inputs.sha256`); not registered.
+  - `bc2d4dd`: `docs/experiments/prod-T333-r13-r15.md`; ID-4 (r = 1.5) and ID-5 (r = 1.3) pending
+    in `docs/claims.md`; `docs/handoffs/2026-12-23-request-neumann-boxes-r13-r15.md`;
+    `prod-T333.md` and `series-T333.json` (budget, ionA, density, backup).
+  - Ledger: 11796883 (CANCELLED, 0 UA). Glossary: ionA / ionB, t*, y.
+- Results (exploration, never judged):
+  - First session (commit messages): RDF of ion 350–1000 ps against AIMD r10_ion, 7 of 10 pairs
+    pass (Al-Al r+, Cl-H cn+, O-H cn-); the Cl-H excess grows (z 1.38 at 0–50 ps, 2.57 at
+    950–1000 ps); MSD β over 15–150 ps < 0.5 for every element of ion and reag except ion Cl (0.504).
+  - Seed census (`y_seeds.txt`): y = 0.333 (r15_ionA), 0.385 (r13_ionA), 0.250 (r15_ionB), 0.256
+    (r13_ionB), 0 (r15_reag, r15_neut, r13_neut), 0.051 (r13_reag); x(AlCl4⁻) = 0 in r15_reag,
+    r15_neut and r15_ionA. Charge from the formula matched the census name suffix for every fragment.
+  - Slurm limits (`sacctmgr`): `sequana_gpu` 4 running / 24 submitted per user (account acmes),
+    `sequana_gpu_long` 3 / 18.
+- Decisions (owner, 2026-12-23):
+  - "Orçamento aprovado" (≥ 65k UA for the six r = 1.3 / 1.5 runs, ≥ 92k for the series).
+  - ionA at r = 1.3 and 1.5 ("ok, ionA para r1.3 e r1.5"). Agent's justification: every Al in an
+    ion, the start farthest from reag and neut; the cation of the r = 1.0 ion start; warm300's
+    seed-level RDF peak fails at 333 K fell on r15_ionB and r13_ionB, none on ionA.
+  - NVT at the density of the AIMD seed box of each r (agent's proposal, as ADR-0019; accepted);
+    the r = 1.3 density source stays a TODO for the paper.
+  - Backup location `$HOME/backup/alcl3-urea-mlmd-store/`.
+  - Reading rule of ID-4 / ID-5 ("ok, aprovo y e 2/N_Al, adiciona as claims e commita"): y = ion
+    pairs per Al, tolerance 2/N_Al, otherwise as ID-1; first stage `prod` 2200 ps. Agent's
+    justification: x(AlCl4⁻) is 0 in all three r = 1.5 starts; y keeps ID-1's meaning and
+    resolution and does not depend on the AlCl4⁻ / Al2Cl7⁻ split.
+- Problems:
+  - The first session ended without `/end-session`: no journal or status; the reason for
+    cancelling 11796883 is not recorded. Its `DONE` was still present, so it would have exited
+    without running.
+  - `module` is not defined in the agent's shell: venv commands run in a clean shell
+    (`env -i ... bash --noprofile --norc`, `source /etc/profile`), as `run_census_1b.sh`.
+  - The `/start-session` report flagged the setup-check file as unbacked; it had been copied at
+    04:34.
+- Next: t* of neut from its `prod2` thermo and its `prod3` in `run.json` before the second
+  segment (≈ 12-27 01:00); reag `prod2` (11795738) and ion `prod3` (11797039), start est.
+  12-24 10:15; the neumann box check (owner); boxes in, then configs and the owner's ok to submit;
+  rsync of the backup at the end of each stage.
+
 ## 2026-12-22 — sdumont — reag phase-1b census; t* + 2 ns protocol and 2-Al rule; ID-1 pending
 - Note: written 2026-12-23 by the agent; the session of 2026-12-22 ended without
   `/end-session`. Sources: commit `6a29883`, `docs/experiments/prod-T333.md` and
