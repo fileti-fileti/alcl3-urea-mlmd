@@ -6,8 +6,8 @@
  },
  "dtype": "float64",
  "structure": {
-  "path": "TODO(owner): r = 1.5 neut box from neumann (v2)",
-  "box_A": "TODO(owner): exact L"
+  "path": "data/boxes/mlmd-boxes-r1.3-r1.5-v2/r1.5_neutro.pdb",
+  "box_A": 30.8263
  },
  "seed": 3,
  "min_distance_A": 0.6,
