@@ -14,6 +14,29 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+## 2026-12-23 — sdumont — r = 1.3 / 1.5 boxes received, checked; the six production runs submitted
+- Goal: bring in the r = 1.3 / 1.5 v2 boxes and submit their production at 333 K.
+- Done:
+  - Boxes (`mlmd-boxes-r1.3-r1.5-v2`, copied by the owner): tarball sha256 equal to neumann's,
+    8/8 PDB equal to MANIFEST.csv, extracted read-only in `data/boxes/`; inbox `SHA256SUMS` updated.
+    Note: `docs/handoffs/2026-12-23-neumann-mlmd-boxes-r13-r15.md`.
+  - Input check without model (`runs/box-check-r13-r15-2026-12-23/`): the six boxes pass.
+  - `48fb0be`: handoff, experiment doc, box path and L in the six configs (owner: "ok, aplica os
+    diffs, commita e roda o prep_mlmd.py"). Tests: 134 OK (MLMD venv); stdlib suite OK.
+  - `prep_mlmd.py` of the six runs at `48fb0be`, 4-day segments, `prod` 2200 ps. Submitted (owner:
+    "ok, troca a partição e submete os seis"): r15 reag 11798228, ion 11798229, neut 11798230;
+    r13 reag 11798231, ion 11798232, neut 11798233.
+  - r15 ion, r15 neut and r13 reag go to `sequana_gpu_long`: partition changed by hand in their
+    `job.sbatch` and `run.json` (provenance) after `prep_mlmd.py`, before submission.
+  - Ledger: 0 rows to add (no ended job).
+- Results (input check, not a claim): census equal to neumann's; starting y 0 (reag, neut) at both r,
+  ionA 0.3333 (r = 1.5) and 0.3846 (r = 1.3).
+- Decisions (owner's ok of the diffs): L from neumann's MANIFEST.csv, 30.8263 Å (r = 1.5) and
+  30.0491 Å (r = 1.3); at r = 1.3 this is 0.0011 Å below the scaled AIMD seed box. `misto` not used.
+- Problems: none. The model has not run on these boxes yet: the first segment is the test.
+- Next: check the start of the first new job (model sha256, min, eq, T, E_pot, guards); then as in
+  the status block. Slurm's start estimate for all pending jobs is 12-25 01:32 (22:20 today).
+
 ## 2026-12-23 — sdumont — session close: the r = 1.3 / 1.5 boxes have not arrived
 - Goal: close the session of the entry below.
 - Done:

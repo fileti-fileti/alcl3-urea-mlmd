@@ -165,13 +165,14 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   `prod-T333-r13-r15.md`). Budget approved 2026-12-23 (≥ 92k UA). Claims pending: ID-1 (r = 1.0,
   x(AlCl4⁻), 2/126), ID-4 (r = 1.5) and ID-5 (r = 1.3) (y, 2/N_Al), ID-2; ID-3 final, negative.
   r = 1.0: ion t* = 350 ps, `prod3` 1350 ps queued (11797039); neut t* = 400 ps, `prod2` running
-  (11795107), `prod3` 150 ps in `run.json`; reag `prod2` 2050 ps queued (11795738, t* ≥ 1050 ps). r = 1.3 / 1.5 wait for
-  their boxes (`docs/handoffs/2026-12-23-request-neumann-boxes-r13-r15.md`). Store backed up to
+  (11795107), `prod3` 150 ps in `run.json`; reag `prod2` 2050 ps queued (11795738, t* ≥ 1050 ps).
+  r = 1.3 / 1.5: boxes checked, six runs (`prod` 2200 ps) queued 2026-12-23 at `48fb0be`: r15 reag / ion /
+  neut 11798228 / 229 / 230, r13 11798231 / 232 / 233 (229–231 on `sequana_gpu_long`). Store backed up to
   `$HOME/backup/alcl3-urea-mlmd-store/` (2026-12-23). ADR-0023 Proposed; `docs/analysis-plan.md` draft.
 - Now (SDumont):
   - neut (11795107): second segment ≈ 12-27 01:00; check that `prod3` (150 ps) follows `prod2`.
   - reag `prod2` (11795738) and ion `prod3` (11797039), start est. 12-25 01:32: check the start (no Maxwell–Boltzmann draw); reag's t* from its `prod2` thermo, then its extension.
-  - r = 1.3 / 1.5 boxes: read the owner's neumann check, name the v2 files; on arrival sha256, input check, the TODOs of the doc and of the six configs (box path, L), `prep_mlmd.py`, owner's ok to submit (r = 1.5 reag first).
+  - r = 1.3 / 1.5 (11798228–11798233), start est. 12-25 01:32: check the first start (model sha256, min, eq, T, E_pot, guards), then the others; t* of each from 200 ps on (`eq_point.py`), extension with the owner's ok.
   - rsync of the store to `$HOME/backup/alcl3-urea-mlmd-store/` at the end of each stage.
 - Later:
   - RDFs of the neut, reag and fora seeds against their AIMD (here since 2026-12-23, `data/aimd-t333-v1/`; r10_fora is held out of warm300).
@@ -183,7 +184,7 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - GROMACS NNPot once the collaborator's numbers arrive.
   - `CLAUDE.md` is over its ~160-line guideline: move history out of the status block.
 - Waiting on owner:
-  - The neumann box check (one `ssh` command in the request doc), then the r = 1.3 / 1.5 v2 boxes (not in `aimd-t333-v1`); neumann's definitions of ionA, ionB and neut at r > 1 and the neut recipe.
+  - neumann's definitions of ionA, ionB and neut at r > 1; source of the Al2Cl6U geometry (neutro boxes).
   - Why 11796883 (ion `prod3`, first submission) was cancelled, if it matters.
   - Source of the r = 1.3 density (AIMD box 1.5711 g/cm³; for the paper, not a blocker).
   - Balance of the SDumont allocation. Does LNCC back up `$HOME`?
@@ -198,5 +199,5 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - `~/.bashrc` lines 97–102 (`mace_env/lib` first in `LD_LIBRARY_PATH`) break the venv on the login node: scope them to LAMMPS?
   - GROMACS NNPot from the collaborator: model (MACE? size), atoms, GPU, ns/day; export script/wrapper; version and build recipe.
   - UA of GPU jobs: does LNCC bill the CPU cores on top of the GPU? (ADR-0017 counts both until known.)
-- Last sync — sdumont: 2026-12-23, end-of-session commit on top of 829986f
+- Last sync — sdumont: 2026-12-23, end-of-session commit on top of 48fb0be
 <!-- END STATUS -->

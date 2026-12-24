@@ -18,6 +18,7 @@ One line per term.
 - **dH (census)**: n_H − 4 n_U of one census fragment (`src/census.py`): −1 one H missing (ureate), +1 one H too many (uronium), 0 otherwise; per fragment, so a ureate and a uronium in one fragment cancel.
 - **Driver check**: one test run of a new MLMD protocol before its counted runs (load, stability, speed, outputs read by the analysis); never counted in a claim (e.g. `runs/w300ptcheck-r10-T333-neut` for ID-3).
 - **dt check**: the test of dt = 1 fs (real H and D mass) against 0.5 fs with warm300 on r15_reag at 333 K: stability, NVE drift, N-H width (`docs/experiments/dt-check-r15reag-T333.md`).
+- **misto (box)**: mixed start box of neumann's v2 bundle for r = 1.3 / 1.5, neutral adducts plus ions; not used here (ID-4 and ID-5 have three starts; `docs/handoffs/2026-12-23-neumann-mlmd-boxes-r13-r15.md`).
 - **ΔE_PT**: proton-transfer energy E(H on O) − E(H on N) at one fixed geometry, within one functional (`docs/experiments/hybrid-pt-check.md`).
 - **Free urea**: a urea none of whose N and O atoms is within 2.0 Å of an Al (census radii Al 1.0, N 1.0, O 1.0 Å).
 - **Handoff**: a note from another site (neumann, Davi) about what was sent; `docs/handoffs/`.
