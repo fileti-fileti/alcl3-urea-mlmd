@@ -14,6 +14,32 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+## 2026-12-23 — sdumont — neut t* and prod3; 333 K AIMD received; y script and r = 1.3 / 1.5 configs
+- Note: covers the work after the 09:58 end-of-session commit. The part of 13:12–13:47 is
+  written from its commit, file times and `run.json`; that chat is not readable here.
+- Goal: t* of neut and its `prod3`; prepare r = 1.3 / 1.5 while the boxes are awaited.
+- Done:
+  - `4c248c1`: handoff of the 333 K AIMD of seven seeds (`aimd-t333-v1`, 94/94 sha256 OK;
+    `docs/handoffs/2026-12-23-neumann-aimd-t333.md`).
+  - neut: `prod3` of 150 ps added to `run.json` at 13:17 (owner: "ok, aplica o diff no run.json
+    do neut"), while 11795107 runs `prod2`; its next segment reads it. Previous version kept as
+    `run.json.pre-prod3`.
+  - `e4c8be0`: `scripts/ion_pairs.py` (y) with 8 tests; six r = 1.3 / 1.5 configs (`prod`
+    2200 ps), box path and L still TODO(owner). Full test suite OK.
+  - Pushed `17c25fd..e4c8be0`.
+  - Backup: rsync of the store to `$HOME/backup/alcl3-urea-mlmd-store/` (152 files): sha256 equal
+    for 150; the other two are neut's `prod2.thermo.csv` and `prod2.xyz` (being written), exact
+    prefixes of the live files. Files not copied this time were not re-checked.
+  - Backup: stale `prod-r10-T333-ion/DONE` deleted (owner: "ok, apaga o DONE"), identical to
+    `DONE.pre-prod3`; restored, it would have made `src/mlmd.py` exit at once.
+- Results (E_pot only, health): neut t* = 400 ps (ΔE +0.119 eV against 2 SE 0.392 eV; not reached
+  at 200–350 ps), so production is 400–2400 ps.
+- Decisions: none new.
+- Problems: start estimate of 11795738 (reag) and 11797039 (ion) moved from 12-24 10:15 to
+  12-25 01:32 (Priority).
+- Next: the neumann box check (owner); start check of reag `prod2` and ion `prod3`; reag's t*;
+  backup rsync at the end of each stage.
+
 ## 2026-12-23 — sdumont — ion prod3 resubmitted; store backup; r = 1.3 / 1.5 doc, ID-4 and ID-5 pending
 - Note: covers two sessions of this day. The first (04:40–06:11) ended without `/end-session`;
   its part is written from its commits, the run dirs and `sacct`.
