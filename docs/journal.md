@@ -14,6 +14,19 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+## 2026-12-23 — sdumont — session close: the r = 1.3 / 1.5 boxes have not arrived
+- Goal: close the session of the entry below.
+- Done:
+  - `829986f`: that entry and the status block, pushed.
+  - Ledger: 0 rows to add (no ended job). Tests: 134 OK.
+- Results: none.
+- Decisions: none.
+- Problems: the owner took the tarball copied today for the MLMD boxes. `aimd-t333-v1` holds only the
+  AIMD (396–448 atoms at r = 1.3 / 1.5, reag and neut); the only boxes under `data/` are r = 1.0.
+- Next: the owner runs the locate command on neumann (Step 1 of
+  `docs/handoffs/2026-12-23-request-neumann-boxes-r13-r15.md`, plus `ls -l data/outbox`); the rest
+  as in the entry below.
+
 ## 2026-12-23 — sdumont — neut t* and prod3; 333 K AIMD received; y script and r = 1.3 / 1.5 configs
 - Note: covers the work after the 09:58 end-of-session commit. The part of 13:12–13:47 is
   written from its commit, file times and `run.json`; that chat is not readable here.

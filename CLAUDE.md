@@ -183,7 +183,7 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - GROMACS NNPot once the collaborator's numbers arrive.
   - `CLAUDE.md` is over its ~160-line guideline: move history out of the status block.
 - Waiting on owner:
-  - The neumann box check (one `ssh` command in the request doc), then the r = 1.3 / 1.5 v2 boxes; neumann's definitions of ionA, ionB and neut at r > 1 and the neut recipe.
+  - The neumann box check (one `ssh` command in the request doc), then the r = 1.3 / 1.5 v2 boxes (not in `aimd-t333-v1`); neumann's definitions of ionA, ionB and neut at r > 1 and the neut recipe.
   - Why 11796883 (ion `prod3`, first submission) was cancelled, if it matters.
   - Source of the r = 1.3 density (AIMD box 1.5711 g/cm³; for the paper, not a blocker).
   - Balance of the SDumont allocation. Does LNCC back up `$HOME`?
@@ -198,5 +198,5 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - `~/.bashrc` lines 97–102 (`mace_env/lib` first in `LD_LIBRARY_PATH`) break the venv on the login node: scope them to LAMMPS?
   - GROMACS NNPot from the collaborator: model (MACE? size), atoms, GPU, ns/day; export script/wrapper; version and build recipe.
   - UA of GPU jobs: does LNCC bill the CPU cores on top of the GPU? (ADR-0017 counts both until known.)
-- Last sync — sdumont: 2026-12-23, end-of-session commit on top of e4c8be0
+- Last sync — sdumont: 2026-12-23, end-of-session commit on top of 829986f
 <!-- END STATUS -->
