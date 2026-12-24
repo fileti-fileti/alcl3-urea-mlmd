@@ -1,0 +1,47 @@
+{
+ "description": "Production r = 1.3, 333 K, neutral-adduct start: prod 0-2200 ps, the earliest possible end of production (claim ID-5, docs/experiments/prod-T333-r13-r15.md). warm300 float64 (ADR-0021); NVT at the density of the r = 1.3 AIMD seed box, 1.5711 g/cm3 (owner, 2026-12-23); per-degree-of-freedom thermostat (ADR-0018); prod dt 1 fs with H at the deuterium mass in every stage (ADR-0022).",
+ "model": {
+  "path": "data/models/t333_warm300_m0/alcl3_urea_t333_warm300_m0.model",
+  "sha256": "91d2214d50a4bb31a338b9e943aba5648044d5ceccecea6e79293f71313cce58"
+ },
+ "dtype": "float64",
+ "structure": {
+  "path": "TODO(owner): r = 1.3 neut box from neumann (v2)",
+  "box_A": "TODO(owner): exact L"
+ },
+ "seed": 3,
+ "min_distance_A": 0.6,
+ "check_every": 10,
+ "ckpt_every": 2000,
+ "stages": [
+  {
+   "name": "min",
+   "kind": "minimise",
+   "fmax_eV_A": 0.05,
+   "max_steps": 2000
+  },
+  {
+   "name": "eq",
+   "kind": "massive_ou",
+   "dt_fs": 0.25,
+   "ps": 2.0,
+   "T_K": 333,
+   "taut_fs": 10,
+   "thermo_every": 40,
+   "dump_every": 0
+  },
+  {
+   "name": "prod",
+   "kind": "massive_ou",
+   "dt_fs": 1.0,
+   "ps": 2200.0,
+   "T_K": 333,
+   "taut_fs": 100,
+   "thermo_every": 10,
+   "dump_every": 50
+  }
+ ],
+ "masses_amu": {
+  "H": 2.014101778
+ }
+}
