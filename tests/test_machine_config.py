@@ -2,8 +2,8 @@
 import shutil
 import unittest
 
+from helpers import ROOT, TempRepo  # first: puts scripts/ on sys.path
 import machine_config as mc
-from helpers import ROOT, TempRepo
 
 
 class ParserTest(unittest.TestCase):

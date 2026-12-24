@@ -3,8 +3,8 @@ units, sum across machines."""
 import os
 import unittest
 
+from helpers import TempRepo  # first: puts scripts/ on sys.path
 import cost_ledger as cl
-from helpers import TempRepo
 
 # Synthetic `sacct -X -n -P` output in FIELDS order; job IDs and paths are made up.
 # {RUNS} is replaced by the resolved runs/ store of the temp repo.

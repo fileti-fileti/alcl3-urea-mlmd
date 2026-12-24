@@ -3,8 +3,8 @@ import io
 import contextlib
 import unittest
 
+from helpers import TempRepo, run, ROOT  # first: puts scripts/ on sys.path
 import session_facts as sf
-from helpers import TempRepo, run, ROOT
 import shutil
 
 

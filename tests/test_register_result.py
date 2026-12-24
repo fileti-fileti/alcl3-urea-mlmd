@@ -3,8 +3,8 @@ import json
 import os
 import unittest
 
+from helpers import TempRepo  # first: puts scripts/ on sys.path
 import register_result as rr
-from helpers import TempRepo
 
 
 class RegisterTest(unittest.TestCase):
