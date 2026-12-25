@@ -169,15 +169,17 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   r = 1.3 / 1.5: six runs (`prod` 2200 ps) queued at `48fb0be`: r15 reag / ion / neut 11798228 / 229 /
   230, r13 11798231 / 232 / 233 (229–231 on `sequana_gpu_long`). Store backed up to
   `$HOME/backup/alcl3-urea-mlmd-store/` (2026-12-23). Dynamics deferred (ADR-0023). warm300 RDFs agree
-  with the AIMD, 15 seeds (`docs/rdf-references.md`); experiment references: `docs/literature.md`.
+  with the AIMD, 15 seeds (`docs/rdf-references.md`); experiment references: `docs/literature.md`
+  (333 K: density and Raman anion ratio, Liu 2017).
 - Now (SDumont):
   - r = 1.3 / 1.5 (11798228–11798233), start est. 12-26 20:38: check the first start (model sha256, min, eq, T, E_pot, guards), then the others; t* of each from 200 ps on (`eq_point.py`), extension with the owner's ok.
-  - neut (11795107): time limit 12-27 01:05, before `prod2` ends; check that the second segment is queued, resumes, and that `prod3` (150 ps) follows.
+  - neut (11795107): time limit 12-27 01:05, before `prod2` ends; check that the second segment is queued, resumes, and that `prod3` (150 ps) follows. It may wait behind the r13 jobs (4 running per user) until reag ends; ID-1 is not delayed.
   - ion `prod3` (11797039) ends ≈ 12-27 15:00: then production is complete (350–2350 ps).
-  - reag `prod2` (11795738) ends ≈ 12-28 17:00: t* from its thermo, then its extension (owner's ok).
+  - reag `prod2` (11795738) ends ≈ 12-28 17:00: t* from its thermo (next check point 1250 ps, from ≈ 12-25 08:00), then its extension (owner's ok).
   - rsync of the store to `$HOME/backup/alcl3-urea-mlmd-store/` at the end of each stage.
 - Later:
-  - After ID-1, ID-4 and ID-5 are read: compare with the Raman speciation (`docs/literature.md`); reconsider dynamics (ADR-0023).
+  - After ID-1, ID-4 and ID-5 are read: compare with the Raman and NMR speciation (`docs/literature.md`); reconsider dynamics (ADR-0023).
+  - RDF of the 1512-atom neut run (from 400 ps) against the AIMD r10_neut, rule of the ion run (0 UA; owner's ok).
   - Off-site copy (Mac or neumann) of the production trajectories; `$HOME` is the first layer only.
   - Register the seed census (`runs/seed-census-r13-r15-2026-12-23`) if the paper cites it (owner's ok).
   - 450 K AIMD for the ion/ionA/ionB/mist seeds (optional, factorial design).
@@ -187,7 +189,8 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 - Waiting on owner:
   - neumann's definitions of ionA, ionB and neut at r > 1; source of the Al2Cl6U geometry (neutro boxes).
   - Why 11796883 (ion `prod3`, first submission) was cancelled, if it matters.
-  - PDFs for `docs/literature.md` (into `data/inbox/`): Malik 2020, Liu 2017 (also the probable source of the r = 1.3 density, 1.5711 g/cm³), JPCC 127, 18891 (2023).
+  - Ok to cite Liu 2017 for the r = 1.3 density in ID-5 (Limits) and `prod-T333-r13-r15.md`, and to drop "wait for their boxes" from `prod-T333.md`?
+  - Optional PDFs for `docs/literature.md` (into `data/inbox/papers/`): Ng 2019 (Electrochim. Acta 327, 135031), Coleman 2013, Russo 2026.
   - RDF rule: should the height of the first peak be judged from now on (`docs/rdf-references.md`)?
   - Balance of the SDumont allocation. Does LNCC back up `$HOME`?
   - ADR aligning ADR-0013 and `prod-T333.md` with the owner's empirical-first protocol (2026-12-18): ok to draft?
@@ -200,5 +203,5 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - `~/.bashrc` lines 97–102 (`mace_env/lib` first in `LD_LIBRARY_PATH`) break the venv on the login node: scope them to LAMMPS?
   - GROMACS NNPot from the collaborator: model (MACE? size), atoms, GPU, ns/day; export script/wrapper; version and build recipe.
   - UA of GPU jobs: does LNCC bill the CPU cores on top of the GPU? (ADR-0017 counts both until known.)
-- Last sync — sdumont: 2026-12-25, end-of-session commit on top of 8bd533f
+- Last sync — sdumont: 2026-12-25, end-of-session commit on top of f80ab60
 <!-- END STATUS -->

@@ -14,6 +14,42 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+## 2026-12-25 — sdumont — Liu 2017, Malik 2020 and Sumarlan 2023 read: 333 K density and Raman references
+- Note: second session of this day. 0 UA; no job submitted, no analysis of the runs.
+- Goal: the start-session recap; the owner's questions (what an ADR is, why these papers, state of
+  the RDFs); the papers of `docs/literature.md`, section 6.
+- Done:
+  - `1230cd6` (after the previous end-of-session commit): `docs/rdf-references.md` gives both smoothing
+    widths for r10_fora; this closes the correction listed under Problems in the previous entry.
+  - The owner copied four PDFs to `data/inbox/papers/`: Liu 2017, Malik 2020 and Sumarlan 2023 (JPCC
+    127, 18891), read in full; Carrasco-Busturia 2021, read on 2026-11-28, not reread.
+  - `f80ab60`: `docs/literature.md` (values, levels, "To obtain"), `docs/model.md` (r = 1.3 density
+    TODO closed), `docs/analysis-plan.md` (one line).
+  - Start checks: ion, neut and reag (r = 1.0) running, T, E_pot and checkpoints normal, no guard stop;
+    backup covers every ended stage; 23 of 23 registered results pass their checksums.
+  - Ledger: 0 rows added; 12 ended jobs outside the project skipped.
+- Results (literature, a posteriori references; details and limits in `docs/literature.md`):
+  - Density at 333 K (Liu 2017): r = 1.5 is the measured value; r = 1.0 is the line through the four
+    measured points; the r = 1.3 box (1.5711 g/cm³) is 0.06 % below the measured 1.5721.
+  - Speciation at 333 K exists: Raman Al2Cl7⁻ / AlCl4⁻ intensity ratio at r = 1.2–1.5 (Liu 2017). It
+    gives the split between the anions, not y; no r = 1.0 point.
+  - r = 1.0, 25 °C, ²⁷Al NMR (Malik 2020): x(AlCl4⁻) = 0.22, against 0.37 from Raman (Angell 2020).
+    Malik's species at r = 1.1, 1.2 and 1.4 do not give back the nominal r: not used as a census.
+- Decisions (owner, 2026-12-25):
+  - The diff of the three docs ("ok, aplica o diff e commita").
+  - The RDF of the 1512-atom neut run against the AIMD r10_neut, proposed by the agent: not run
+    ("nao rode nada").
+- Problems:
+  - Two statements of the first sweep were wrong, corrected in `f80ab60`: "no speciation measured at
+    333 K was found", and r = 1.0–1.6 for JPCC 127, 18891 (its urea liquid is r = 1.5 only).
+  - neut's second segment (≈ 12-27 01:00) enters the queue behind the r = 1.3 jobs; with 4 running jobs
+    per user on `sequana_gpu` it may wait until reag ends (≈ 12-28 17:00). ID-1 is not delayed: reag is
+    the slowest start. No action proposed.
+  - Still "TODO(owner)" for the r = 1.3 density: ID-5 (Limits) and `prod-T333-r13-r15.md`; and the
+    Limits of `prod-T333.md` still wait for the r = 1.3 / 1.5 boxes, received 2026-12-23.
+- Next: reag's t* at 1250 ps (from ≈ 12-25 08:00; owner's ok); the first start of an r = 1.3 / 1.5 job
+  (est. 12-26 20:38); neut's second segment; the TODOs above.
+
 ## 2026-12-25 — sdumont — warm300 RDFs on the last seven seeds; ADR-0023 accepted; literature sweep
 - Goal: the start-session recap; RDFs of the neut, reag and fora seeds against their AIMD; the
   owner's answers on ADR-0023 and the analysis plan; literature references. 0 UA.
