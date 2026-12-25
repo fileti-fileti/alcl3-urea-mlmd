@@ -14,6 +14,48 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+## 2026-12-25 — sdumont — warm300 RDFs on the last seven seeds; ADR-0023 accepted; literature sweep
+- Goal: the start-session recap; RDFs of the neut, reag and fora seeds against their AIMD; the
+  owner's answers on ADR-0023 and the analysis plan; literature references. 0 UA.
+- Done:
+  - Start checks: reag `prod2` (11795738, started 12-24 20:38) and ion `prod3` (11797039, 12-25
+    03:05): T and E_pot of step 0 equal the last row of the previous stage, no Maxwell–Boltzmann
+    draw, no guard stop. The six r = 1.3 / 1.5 jobs still wait (Priority).
+  - RDFs of r10_fora, r10_neut, r10_reag, r13_neut, r13_reag, r15_neut, r15_reag
+    (`runs/rdf-w300-T333-b2`, `run_rdf.sh` + `summarize.py`, at `8b81f80`, clean tree): 7 AIMD and 21
+    warm300 RDFs with the owner's `rdf.py`. Registered `results/rdf-w300-t333-b2-2026-12-25` (137
+    files); `docs/rdf-references.md` updated (`ca5f40d`).
+  - `docs/literature.md` (new), ADR-0023 rewritten and Accepted, `docs/analysis-plan.md` updated
+    (`8bd533f`).
+  - Ledger: 0 rows added; 12 ended jobs outside the project skipped.
+- Results:
+  - RDFs (rule of 2026-12-21, fixed in `run_rdf.sh` before the run): agreement for every pair in the 7
+    seeds (≥ 4 of 7 to disagree) and in all 15 (≥ 8 of 15). r10_fora alone (held out at 333 K) fails
+    on the peak position of Al-Al and Cl-H; both peaks are broad. After a 0.10 Å running mean the shifts
+    are ≤ 0.02 Å, but after 0.20 Å they are up to 0.04 Å (Al-Al) and 0.06 Å (Cl-H): the smoothing
+    does not settle it (diagnostic written after the reading; the fail stands). Closest to the limit:
+    Al-Al shorter than the AIMD in 6 of 15 seeds. In the 7 seeds, the 5 replica fails on the
+    coordination number are all in reag seeds.
+  - Literature: Raman speciation at 25 °C (Angell 2020) gives x(AlCl4⁻) ≈ 0.37 at r = 1.0 and
+    y ≈ 0.35 at r = 1.4 (computed here from their concentrations and densities; approximate).
+    r = 1.0 is liquid at 25 °C. No S(q), diffusion data or machine-learned potential of AlCl3:urea found.
+  - reag has not reached t* at any check point up to 1200 ps (ΔE −1.07 eV against 2 SE 0.67 eV); its
+    E_pot is ≈ 28.5 eV per box above ion (50 ps means).
+- Decisions (owner, 2026-12-25):
+  - ADR-0023 accepted ("ok, aplica o diff e commita"): regime A as it runs; dynamics reconsidered
+    only after the claims are read, for the properties that converge most easily; viscosity out.
+  - Literature numbers are a posteriori references: no reading rule changed.
+- Problems:
+  - neut: the 4-day limit of 11795107 ends 12-27 01:05, about 2 h before the end of `prod2`. The second
+    segment is a new job and waits in the queue; it also runs `prod3` (≈ 9 h in all).
+  - The first start of the RDF script hung on an interactive `rm` before any calculation; stopped
+    and rerun, nothing lost.
+  - Publishers refused automated access (403): Malik 2020, Liu 2017 and others not read.
+  - `docs/rdf-references.md` (`ca5f40d`) quotes only the 0.10 Å running mean for r10_fora, the more
+    favourable width; correction proposed to the owner.
+- Next: first start of an r = 1.3 / 1.5 job (est. 12-26 20:38); neut's second segment; reag's t*; the
+  owner's PDFs, then `docs/literature.md`.
+
 ## 2026-12-23 — sdumont — r = 1.3 / 1.5 boxes received, checked; the six production runs submitted
 - Goal: bring in the r = 1.3 / 1.5 v2 boxes and submit their production at 333 K.
 - Done:

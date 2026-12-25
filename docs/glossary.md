@@ -5,7 +5,7 @@ One line per term.
 - **ADR**: Architecture Decision Record, `docs/decisions/NNNN-*.md`; never edited once accepted, only superseded.
 - **AIMD system labels** (`r10_mist`, `r13_ionA`, `r15_neut`, ...): start seeds of the neumann AIMD; `rNN` is r × 10. TODO(owner): meaning of mist, neut, fora, reag, ion, ionA, ionB.
 - **AIMD**: ab initio molecular dynamics (here CP2K, PBE-D3(BJ)/DZVP, on neumann); the quantum reference for the MLMD RDFs.
-- **Analysis plan**: `docs/analysis-plan.md`; the paper's properties, what each needs from a trajectory, and whether regime A or B gives it (draft, 2026-12-17).
+- **Analysis plan**: `docs/analysis-plan.md`; the paper's properties, what each needs from a trajectory, and whether regime A or B gives it.
 - **Block error**: standard error from contiguous blocks of frames; a lower bound when blocks are shorter than the correlation time.
 - **Census**: count of Al species per frame with the neumann bond criterion (CLAUDE.md, Same model, same census).
 - **Chain**: the self-resubmitting sequence of 24 h jobs of one run (`scripts/prep_mlmd.py`): exit 3 of `src/mlmd.py` (budget reached, checkpoint written) submits the next job, up to `--max-chain`.
@@ -38,8 +38,9 @@ One line per term.
 - **PT event / flicker**: in one trajectory, at least 10 consecutive frames (50 fs at one frame every 5 fs) with one or more ureate or uronium; shorter stretches are flickers (`src/pt_events.py`, claim ID-3).
 - **r**: AlCl3:urea molar ratio (r = 1.3: 39 Al per 30 urea in the AIMD seed).
 - **rdf-aimd-v1**: the owner's test comparing MLMD and AIMD RDFs (`docs/rdf-references.md`).
+- **read / excerpt**: source level in `docs/literature.md`: full text read, or abstract / search excerpt only (check the paper before citing).
 - **Reading rule**: question, metric, threshold and yes/no/inconclusive, fixed before the result (ADR-0013).
-- **Regimes A / B (production)**: one trajectory per start in two regimes (chat, 2026-12-16; ADR pending before phase 2): A = sampling (D mass, dt 1 fs, `massive_ou` τ 100 fs; ADR-0022) until ID-1 converges; B = the same runs continued for dynamics (real masses, dt 0.5 fs, weak thermostat, denser output), protocol not fixed yet.
+- **Regimes A / B (production)**: A = sampling (D mass, dt 1 fs, `massive_ou` τ 100 fs; ADR-0022), used by every run; B = dynamics (real masses, dt 0.5 fs, weak thermostat), deferred until the results ask for it (ADR-0023).
 - **reagentes / ionico**: the two opposite r = 1.0 start boxes: molecular (Al2Cl6 + urea) and fully ionic ([AlCl2(urea)2]+ + AlCl4-).
 - **run2r10m0**: the earlier MACE model (run 2, round 10, committee member 0; ADR-0015), exploration record since ADR-0021 (`docs/model.md`).
 - **Setup check**: a repeat of one of Davi's MLMD with our driver and env, its RDF compared with his (`docs/experiments/setup-check-r10neut-T400.md`).
