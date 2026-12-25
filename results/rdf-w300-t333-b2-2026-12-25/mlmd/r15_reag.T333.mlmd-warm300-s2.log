@@ -1,0 +1,2 @@
+r15_reag.T333.mlmd-warm300-s2: 1001 frames read, 1001 unique, steps 0..10000, L = 20.550878 A, atoms {'Al': 48, 'C': 32, 'Cl': 144, 'H': 128, 'N': 64, 'O': 32}
+wrote /scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd/runs/rdf-w300-T333-b2/mlmd/r15_reag.T333.mlmd-warm300-s2.rdf.csv and .json

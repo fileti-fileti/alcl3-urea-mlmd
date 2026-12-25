@@ -1,0 +1,979 @@
+{
+  "name": "rdf-w300-t333-b2-2026-12-25",
+  "registered_at": "2026-12-25T09:17:13+00:00",
+  "machine": "sdumont",
+  "hostname": "sdumont18",
+  "repo_commit": "8b81f80465e174573e574ea0fcd1a5533e2a0d22",
+  "source_dir": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2",
+  "patterns": [
+    "*.sh",
+    "*.py",
+    "*.tsv",
+    "*.txt",
+    "*.log",
+    "aimd/*",
+    "mlmd/*",
+    "compare/*"
+  ],
+  "files": [
+    {
+      "path": "MANIFEST.tsv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/MANIFEST.tsv",
+      "sha256": "ae9f01d1e0720bae42a01e5796437348708cdad646e3726633c5f8d33eb6ed6b",
+      "bytes": 6831,
+      "source_mtime": "2026-12-25T09:15:27+00:00"
+    },
+    {
+      "path": "aimd/r10_fora.T333.aimd.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r10_fora.T333.aimd.log",
+      "sha256": "4eeab4a2d03be92bc8c6079f5d76bb706ae9ff23e6f0f88c58adb4b5cb463519",
+      "bytes": 273,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "aimd/r10_fora.T333.aimd.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r10_fora.T333.aimd.rdf.csv",
+      "sha256": "48026db2c1ea375cfa290408ec78d01c4a7b2471a87dbfa3c480de2523c27d18",
+      "bytes": 141732,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "aimd/r10_fora.T333.aimd.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r10_fora.T333.aimd.rdf.json",
+      "sha256": "cce94e55e08528af16077d0c4fd00bc0aa6fa0ade69ded467dc0d4734e49bfa9",
+      "bytes": 1052,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "aimd/r10_neut.T333.aimd.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r10_neut.T333.aimd.log",
+      "sha256": "1a8be84556dd7d543802cd307832dcd9f711b88871f961246a2b04563cc47a98",
+      "bytes": 273,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "aimd/r10_neut.T333.aimd.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r10_neut.T333.aimd.rdf.csv",
+      "sha256": "27762ed04c32b4fbe5d93ae173795b91baff17e302133b14b76171237fd3ca67",
+      "bytes": 141688,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "aimd/r10_neut.T333.aimd.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r10_neut.T333.aimd.rdf.json",
+      "sha256": "48d3133fd30d674c23baeec5a65cf9e0c3313ae752ca578fac4b3672c72c1777",
+      "bytes": 1052,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "aimd/r10_reag.T333.aimd.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r10_reag.T333.aimd.log",
+      "sha256": "e50b4c63a92a90a066c09ecfda84dba31e5c4fd087eca0dfca37627412278df0",
+      "bytes": 273,
+      "source_mtime": "2026-12-25T09:15:40+00:00"
+    },
+    {
+      "path": "aimd/r10_reag.T333.aimd.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r10_reag.T333.aimd.rdf.csv",
+      "sha256": "f7b4461d96d76a1e4d5ac8e4b79fa9bee8dc090fd9967963ecfad041a202ca04",
+      "bytes": 141768,
+      "source_mtime": "2026-12-25T09:15:40+00:00"
+    },
+    {
+      "path": "aimd/r10_reag.T333.aimd.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r10_reag.T333.aimd.rdf.json",
+      "sha256": "105d5ca9eacf77dc95b9e0a28c1fec8e38b69c1a78e3eac182ba806d5eb0a793",
+      "bytes": 1052,
+      "source_mtime": "2026-12-25T09:15:40+00:00"
+    },
+    {
+      "path": "aimd/r13_neut.T333.aimd.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r13_neut.T333.aimd.log",
+      "sha256": "1327a0bc69e1cb01931b05f6e6bef4f4aafef0d0ca49b644bb3011d117a2785f",
+      "bytes": 273,
+      "source_mtime": "2026-12-25T09:15:40+00:00"
+    },
+    {
+      "path": "aimd/r13_neut.T333.aimd.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r13_neut.T333.aimd.rdf.csv",
+      "sha256": "9e62cd7add41f3b270be15dcdf1f00b1e1710792ce5ac0c6f734085eeab13e05",
+      "bytes": 141587,
+      "source_mtime": "2026-12-25T09:15:40+00:00"
+    },
+    {
+      "path": "aimd/r13_neut.T333.aimd.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r13_neut.T333.aimd.rdf.json",
+      "sha256": "f21fb95f61ff7f2983da28391705cd4f1d7c719bd77e4e185935506019ea8463",
+      "bytes": 1052,
+      "source_mtime": "2026-12-25T09:15:40+00:00"
+    },
+    {
+      "path": "aimd/r13_reag.T333.aimd.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r13_reag.T333.aimd.log",
+      "sha256": "3ef74183e886187a57d69087675fdb2a84619e58c65b51e83746389d31626f85",
+      "bytes": 273,
+      "source_mtime": "2026-12-25T09:15:43+00:00"
+    },
+    {
+      "path": "aimd/r13_reag.T333.aimd.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r13_reag.T333.aimd.rdf.csv",
+      "sha256": "8a9331ed29ddc0250abd8b58fbd366d8fb2da5b49989a3d753b3430cc5d09925",
+      "bytes": 141654,
+      "source_mtime": "2026-12-25T09:15:43+00:00"
+    },
+    {
+      "path": "aimd/r13_reag.T333.aimd.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r13_reag.T333.aimd.rdf.json",
+      "sha256": "d2ecb4d3f9d7a29c5a2c569ffbf3f92e4948e831c20c1b4ab1ca07171f664474",
+      "bytes": 1052,
+      "source_mtime": "2026-12-25T09:15:43+00:00"
+    },
+    {
+      "path": "aimd/r15_neut.T333.aimd.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r15_neut.T333.aimd.log",
+      "sha256": "273a83f7d8f3d5c6d5e2115efe3f005b55e7d4db439d25a9582b701a7d049287",
+      "bytes": 273,
+      "source_mtime": "2026-12-25T09:15:45+00:00"
+    },
+    {
+      "path": "aimd/r15_neut.T333.aimd.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r15_neut.T333.aimd.rdf.csv",
+      "sha256": "6b763c3ed151dd89ef80349efcc11d4b73dd6bd69082768b75089d75a5e9cc62",
+      "bytes": 141540,
+      "source_mtime": "2026-12-25T09:15:45+00:00"
+    },
+    {
+      "path": "aimd/r15_neut.T333.aimd.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r15_neut.T333.aimd.rdf.json",
+      "sha256": "0fb88c6ef09f147cd8e7a06e77367d08f58b0bfbc9bb9b550c856b0b366112dd",
+      "bytes": 1052,
+      "source_mtime": "2026-12-25T09:15:45+00:00"
+    },
+    {
+      "path": "aimd/r15_reag.T333.aimd.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r15_reag.T333.aimd.log",
+      "sha256": "54c27866b0193f24fcc9c2fb74146052d8c39e951675e848f70c0e9d1d6367f2",
+      "bytes": 273,
+      "source_mtime": "2026-12-25T09:15:47+00:00"
+    },
+    {
+      "path": "aimd/r15_reag.T333.aimd.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r15_reag.T333.aimd.rdf.csv",
+      "sha256": "798a9082643c011bc9d07106e604c561a399252e7b2e98e914d2a3aaea85a788",
+      "bytes": 141617,
+      "source_mtime": "2026-12-25T09:15:47+00:00"
+    },
+    {
+      "path": "aimd/r15_reag.T333.aimd.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/aimd/r15_reag.T333.aimd.rdf.json",
+      "sha256": "7e4c8a0ea7124bffa550f617a8da449443ae83f0d24bea0bfaa6aab2f5aef03b",
+      "bytes": 1052,
+      "source_mtime": "2026-12-25T09:15:47+00:00"
+    },
+    {
+      "path": "compare/r10_fora-s1.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r10_fora-s1.json",
+      "sha256": "dc27f834c2d8635150d52ec9951122dc190a37f517acde0a4a22e90c108b52dc",
+      "bytes": 3841,
+      "source_mtime": "2026-12-25T09:15:48+00:00"
+    },
+    {
+      "path": "compare/r10_fora-s1.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r10_fora-s1.txt",
+      "sha256": "981240dffc761e3340dae35740d93ba6e461e9b2523fc41da084b520f9ff016c",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:48+00:00"
+    },
+    {
+      "path": "compare/r10_fora-s2.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r10_fora-s2.json",
+      "sha256": "46a900902f657a80d552656e77186b8612b7bb9adad1d9e4e2be08c7f6081300",
+      "bytes": 3831,
+      "source_mtime": "2026-12-25T09:15:48+00:00"
+    },
+    {
+      "path": "compare/r10_fora-s2.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r10_fora-s2.txt",
+      "sha256": "4de8ef9fc85cb4eb59b44b4b8ffae2f2aecabf43a063b7f50922aa943e046793",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:48+00:00"
+    },
+    {
+      "path": "compare/r10_fora-s3.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r10_fora-s3.json",
+      "sha256": "9b5827f0b062c42e2d04422269ccd6ec1db106b65844573ec5548e0355b8f19a",
+      "bytes": 3813,
+      "source_mtime": "2026-12-25T09:15:48+00:00"
+    },
+    {
+      "path": "compare/r10_fora-s3.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r10_fora-s3.txt",
+      "sha256": "69d43b85efc967e91b3878a0a743b6f854d0dd1fcc3af1bffc8771a33c1ad611",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:48+00:00"
+    },
+    {
+      "path": "compare/r10_neut-s1.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r10_neut-s1.json",
+      "sha256": "699b42a1f03a34791a62795cab4044813d6a01c8bd391c19f77c23518b19ca94",
+      "bytes": 3789,
+      "source_mtime": "2026-12-25T09:15:48+00:00"
+    },
+    {
+      "path": "compare/r10_neut-s1.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r10_neut-s1.txt",
+      "sha256": "17b4ec3a77d1d5bbfbf7b98e5c499fdd5aa3447ea0293b1a28dd22fdd4fb173f",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:48+00:00"
+    },
+    {
+      "path": "compare/r10_neut-s2.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r10_neut-s2.json",
+      "sha256": "8219ea08ed64fa3c5dbfd155a834573b85de62c3323f26c04b7d5d7fc4b5852d",
+      "bytes": 3840,
+      "source_mtime": "2026-12-25T09:15:48+00:00"
+    },
+    {
+      "path": "compare/r10_neut-s2.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r10_neut-s2.txt",
+      "sha256": "3094fe79144d237a085b19a0f4b98d04c7d8d8119572f192e3778e0940d0908d",
+      "bytes": 759,
+      "source_mtime": "2026-12-25T09:15:48+00:00"
+    },
+    {
+      "path": "compare/r10_neut-s3.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r10_neut-s3.json",
+      "sha256": "f9e75f921a5d9605f53db606147c69849ec76c6c86209fe62fdfbb2101b1b7d8",
+      "bytes": 3853,
+      "source_mtime": "2026-12-25T09:15:49+00:00"
+    },
+    {
+      "path": "compare/r10_neut-s3.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r10_neut-s3.txt",
+      "sha256": "6cdf4e2455f6c5b9a9cb4137505da7c39ec3e4b24a981f1ba2c927fa51b86d71",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:49+00:00"
+    },
+    {
+      "path": "compare/r10_reag-s1.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r10_reag-s1.json",
+      "sha256": "df2a8c17dcffbabfa1f56271e512f04486664f9f3c0b2ce741b5330472c0c2d9",
+      "bytes": 3850,
+      "source_mtime": "2026-12-25T09:15:49+00:00"
+    },
+    {
+      "path": "compare/r10_reag-s1.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r10_reag-s1.txt",
+      "sha256": "2088a65962bb564ac9b9f02b1e129c1ebce8710b3b9e5385b96bf2c8e93a8f5a",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:49+00:00"
+    },
+    {
+      "path": "compare/r10_reag-s2.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r10_reag-s2.json",
+      "sha256": "d0d0390f7e57842457913995f454bfc3616494ccd7cbb01691cea1df79099581",
+      "bytes": 3892,
+      "source_mtime": "2026-12-25T09:15:49+00:00"
+    },
+    {
+      "path": "compare/r10_reag-s2.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r10_reag-s2.txt",
+      "sha256": "e9d2df50e13b162fbb88baddebbf9f8e5c7f902bca5f7b8d568a565ef72dc391",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:49+00:00"
+    },
+    {
+      "path": "compare/r10_reag-s3.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r10_reag-s3.json",
+      "sha256": "6c99bbde0a3b1ae8914924fda5f8a65e3cfce505699eeca365bdd0bbe82be5cf",
+      "bytes": 3899,
+      "source_mtime": "2026-12-25T09:15:49+00:00"
+    },
+    {
+      "path": "compare/r10_reag-s3.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r10_reag-s3.txt",
+      "sha256": "ab23f5e35cc3fffcb321bb318c602afda9b351578d8a4a4c31d9fa2b2db21a07",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:49+00:00"
+    },
+    {
+      "path": "compare/r13_neut-s1.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r13_neut-s1.json",
+      "sha256": "65531609d553548bb60ebb5cc1066ae1ca0068cc9d76af8b0c788dc00f00ee9d",
+      "bytes": 3835,
+      "source_mtime": "2026-12-25T09:15:49+00:00"
+    },
+    {
+      "path": "compare/r13_neut-s1.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r13_neut-s1.txt",
+      "sha256": "adfd60c9131915de89dc831111209db1168ab532bc242965e0c09db282e56818",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:49+00:00"
+    },
+    {
+      "path": "compare/r13_neut-s2.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r13_neut-s2.json",
+      "sha256": "634d31bf68eb07a829ff991c55d35fe2a922ba6d42740b0a395125d6b8e56e62",
+      "bytes": 3818,
+      "source_mtime": "2026-12-25T09:15:49+00:00"
+    },
+    {
+      "path": "compare/r13_neut-s2.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r13_neut-s2.txt",
+      "sha256": "b9746f5e797f8e061bcb1af7d98ec596d46bada198e453f98f008930d4352e71",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:49+00:00"
+    },
+    {
+      "path": "compare/r13_neut-s3.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r13_neut-s3.json",
+      "sha256": "f48dd0a5d5ce50f8cf817fc644b370ddc6f2b3c85ccd206c8b8a43dc5772951b",
+      "bytes": 3882,
+      "source_mtime": "2026-12-25T09:15:49+00:00"
+    },
+    {
+      "path": "compare/r13_neut-s3.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r13_neut-s3.txt",
+      "sha256": "2bd285263349520b715ce710937a0ca0458dd7134b6cac4e4c6362c5128ae4f3",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:49+00:00"
+    },
+    {
+      "path": "compare/r13_reag-s1.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r13_reag-s1.json",
+      "sha256": "46d559f8dc6f8ce2794ccf7c06a522e939fe3ebf1314e18c0299f518d384aba6",
+      "bytes": 3881,
+      "source_mtime": "2026-12-25T09:15:49+00:00"
+    },
+    {
+      "path": "compare/r13_reag-s1.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r13_reag-s1.txt",
+      "sha256": "2e7f2c2ceb86ab7da3d221e6ec526b2627a64a153ef000f5fac2270426f44f18",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:49+00:00"
+    },
+    {
+      "path": "compare/r13_reag-s2.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r13_reag-s2.json",
+      "sha256": "e4052602a5c06c13a612a3cc53e1ab6d29eaf3650f7710d72cee471dcea52f9f",
+      "bytes": 3924,
+      "source_mtime": "2026-12-25T09:15:49+00:00"
+    },
+    {
+      "path": "compare/r13_reag-s2.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r13_reag-s2.txt",
+      "sha256": "5c89e163aa9274fe8202e7036b386846d132fe18f4ce346da6cc3e96a9a5c295",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:49+00:00"
+    },
+    {
+      "path": "compare/r13_reag-s3.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r13_reag-s3.json",
+      "sha256": "8d0283828bc354a38d51ded915d4295da447637cfcc1f52f3f8b3996339eaf34",
+      "bytes": 3894,
+      "source_mtime": "2026-12-25T09:15:50+00:00"
+    },
+    {
+      "path": "compare/r13_reag-s3.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r13_reag-s3.txt",
+      "sha256": "01c56667053ce6866c90135722f4b24441cdd5505f8559e142378468254c06a8",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:50+00:00"
+    },
+    {
+      "path": "compare/r15_neut-s1.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r15_neut-s1.json",
+      "sha256": "ecf0fefcec3d58434e639ab719b6601859f43e14d60851d2662f7084d293a4fa",
+      "bytes": 3837,
+      "source_mtime": "2026-12-25T09:15:50+00:00"
+    },
+    {
+      "path": "compare/r15_neut-s1.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r15_neut-s1.txt",
+      "sha256": "e13145359f6dc5b86c7d08cafa212b02cff04376680ff45154be9f38cc38efd4",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:50+00:00"
+    },
+    {
+      "path": "compare/r15_neut-s2.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r15_neut-s2.json",
+      "sha256": "6cdee4c772c4c2eb3c2a1e45fbfbeb1145a004ecb96ee791948bd54e6cce7935",
+      "bytes": 3812,
+      "source_mtime": "2026-12-25T09:15:50+00:00"
+    },
+    {
+      "path": "compare/r15_neut-s2.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r15_neut-s2.txt",
+      "sha256": "050c9a794ec1e0573e38459713f0a41b2535b3cf24093713077b8f20921c8c6d",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:50+00:00"
+    },
+    {
+      "path": "compare/r15_neut-s3.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r15_neut-s3.json",
+      "sha256": "02401a78211deeed4d965ab266696ed440d0eb1e6fe7182dddb08a2d953c43fb",
+      "bytes": 3805,
+      "source_mtime": "2026-12-25T09:15:50+00:00"
+    },
+    {
+      "path": "compare/r15_neut-s3.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r15_neut-s3.txt",
+      "sha256": "cc62468d7725d6c6022e0decd108f7503390f90ff186b5f780015455c0cd9f76",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:50+00:00"
+    },
+    {
+      "path": "compare/r15_reag-s1.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r15_reag-s1.json",
+      "sha256": "029cbdb443340a97b650f9a8537a9e502cbcc9777c1a87deabf48241193b6fda",
+      "bytes": 3891,
+      "source_mtime": "2026-12-25T09:15:50+00:00"
+    },
+    {
+      "path": "compare/r15_reag-s1.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r15_reag-s1.txt",
+      "sha256": "c8a639936b9778f5574202bda2868717a31fcb61c9ff9b115583549f581b9447",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:50+00:00"
+    },
+    {
+      "path": "compare/r15_reag-s2.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r15_reag-s2.json",
+      "sha256": "00465426c7e800ab622daae2a8bcff8f01d017c1c7759f6eafbced3a79076df3",
+      "bytes": 3861,
+      "source_mtime": "2026-12-25T09:15:50+00:00"
+    },
+    {
+      "path": "compare/r15_reag-s2.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r15_reag-s2.txt",
+      "sha256": "fdca8aeeae975a7b2ddd04da6d7e9d32cf29d514703758f699259f7aa232bc50",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:50+00:00"
+    },
+    {
+      "path": "compare/r15_reag-s3.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r15_reag-s3.json",
+      "sha256": "546bbd2b9044687cd202307354e955f9f668e621ed4385ceb69191c662a85efe",
+      "bytes": 3842,
+      "source_mtime": "2026-12-25T09:15:50+00:00"
+    },
+    {
+      "path": "compare/r15_reag-s3.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/compare/r15_reag-s3.txt",
+      "sha256": "c6fa0a8a3b359bd18ccb4faca2ca1358659a136d8bbf917d57eebdb42c97b52d",
+      "bytes": 774,
+      "source_mtime": "2026-12-25T09:15:50+00:00"
+    },
+    {
+      "path": "git_status.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/git_status.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "source_mtime": "2026-12-25T09:15:14+00:00"
+    },
+    {
+      "path": "mlmd/r10_fora.T333.mlmd-warm300-s1.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_fora.T333.mlmd-warm300-s1.log",
+      "sha256": "5209e110bc49f951bd3343af94f53af1f53302f78d67f450472510b3d62de8d6",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "mlmd/r10_fora.T333.mlmd-warm300-s1.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_fora.T333.mlmd-warm300-s1.rdf.csv",
+      "sha256": "e533a89fdc7b6398f032053b2602af6c4eaf05c00e885d5ff0ad62950fcdf5a5",
+      "bytes": 141729,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "mlmd/r10_fora.T333.mlmd-warm300-s1.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_fora.T333.mlmd-warm300-s1.rdf.json",
+      "sha256": "e848f5e8b7eec14428f044832bf9e03c92cc190309148d721f342d9f396acbaa",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "mlmd/r10_fora.T333.mlmd-warm300-s2.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_fora.T333.mlmd-warm300-s2.log",
+      "sha256": "a591f8e3cac188ade1392cfc2ab2cf785c104532db9e34fdf5f39389480245dd",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "mlmd/r10_fora.T333.mlmd-warm300-s2.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_fora.T333.mlmd-warm300-s2.rdf.csv",
+      "sha256": "f41623554f0e9ccbce4f033455c6607ca9e7c0bfb996ff3448bcc1c3627149c0",
+      "bytes": 141738,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "mlmd/r10_fora.T333.mlmd-warm300-s2.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_fora.T333.mlmd-warm300-s2.rdf.json",
+      "sha256": "311cc511d929fc143c0e52fc4c172c1b5ca01d2a532e934db894d916a24f9fe0",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "mlmd/r10_fora.T333.mlmd-warm300-s3.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_fora.T333.mlmd-warm300-s3.log",
+      "sha256": "6cbc30a5b5322677199f5bbaa8f6888b88f41588bca332ea81422e67a94885f3",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "mlmd/r10_fora.T333.mlmd-warm300-s3.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_fora.T333.mlmd-warm300-s3.rdf.csv",
+      "sha256": "a18a5af6f6183e7343fa0971079f22810ac24d88287d1df447d9aa33c1281022",
+      "bytes": 141728,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "mlmd/r10_fora.T333.mlmd-warm300-s3.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_fora.T333.mlmd-warm300-s3.rdf.json",
+      "sha256": "dd78de1e9522093ae6fd1ccedfc576f6c3c747d38fd5dcbe8162874c6406280a",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "mlmd/r10_neut.T333.mlmd-warm300-s1.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_neut.T333.mlmd-warm300-s1.log",
+      "sha256": "ce318ed4205724fa507b40ccb9389c7e694bd610775eefc200ba39f76188b23a",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "mlmd/r10_neut.T333.mlmd-warm300-s1.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_neut.T333.mlmd-warm300-s1.rdf.csv",
+      "sha256": "c8566af33b9565877701f896fc8b48ec93c083dd1611fc4dbafb095cdb2e1477",
+      "bytes": 141691,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "mlmd/r10_neut.T333.mlmd-warm300-s1.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_neut.T333.mlmd-warm300-s1.rdf.json",
+      "sha256": "fce12be641da14bd48fe9213a1262d245859982b8f3a579c085e0b2935fa123d",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "mlmd/r10_neut.T333.mlmd-warm300-s2.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_neut.T333.mlmd-warm300-s2.log",
+      "sha256": "87ef0141b4f378700bafb5197261fe014214c0bcdbb845a1cd1f61016f556dad",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "mlmd/r10_neut.T333.mlmd-warm300-s2.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_neut.T333.mlmd-warm300-s2.rdf.csv",
+      "sha256": "ebf2ef2105e2aaddd3cf9eb0beedff98b7cdcdb59ec0bdec823203bf4d786abd",
+      "bytes": 141689,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "mlmd/r10_neut.T333.mlmd-warm300-s2.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_neut.T333.mlmd-warm300-s2.rdf.json",
+      "sha256": "e518b12624d5c90c0e1bd1967d346b954fcf61824afbea9b22242e507c5652a1",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "mlmd/r10_neut.T333.mlmd-warm300-s3.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_neut.T333.mlmd-warm300-s3.log",
+      "sha256": "f776ad0eb36777a0174a20c2fbc1ee2720af8deec4178a2d47beb7ec2d0a410a",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "mlmd/r10_neut.T333.mlmd-warm300-s3.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_neut.T333.mlmd-warm300-s3.rdf.csv",
+      "sha256": "c1849f85beaa959a3f18014e523e53b10ad2fac505078617bbb47e2c722c0bec",
+      "bytes": 141691,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "mlmd/r10_neut.T333.mlmd-warm300-s3.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_neut.T333.mlmd-warm300-s3.rdf.json",
+      "sha256": "4529d628d2dcb1c33756d270539c12261a7ceb094459269cb4f919f205e3a6da",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:36+00:00"
+    },
+    {
+      "path": "mlmd/r10_reag.T333.mlmd-warm300-s1.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_reag.T333.mlmd-warm300-s1.log",
+      "sha256": "2cf0e4d1606d2a64918fef7124dcd422b18887f69df9e91b48fbc493a7e3e039",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:40+00:00"
+    },
+    {
+      "path": "mlmd/r10_reag.T333.mlmd-warm300-s1.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_reag.T333.mlmd-warm300-s1.rdf.csv",
+      "sha256": "d6f420e5bb2398e32eecce093be90175dedb6856084fed2d3bc0b63398604643",
+      "bytes": 141737,
+      "source_mtime": "2026-12-25T09:15:40+00:00"
+    },
+    {
+      "path": "mlmd/r10_reag.T333.mlmd-warm300-s1.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_reag.T333.mlmd-warm300-s1.rdf.json",
+      "sha256": "d66f8e145cdcb2cec3fa2596dfdd14cb8a9e9d064872ae6f06fe2b8b508e651b",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:40+00:00"
+    },
+    {
+      "path": "mlmd/r10_reag.T333.mlmd-warm300-s2.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_reag.T333.mlmd-warm300-s2.log",
+      "sha256": "d92d6dd7529c214310e16e05f077245ddc40aa40b2c95866bc4fa3f0ba8f34c8",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:40+00:00"
+    },
+    {
+      "path": "mlmd/r10_reag.T333.mlmd-warm300-s2.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_reag.T333.mlmd-warm300-s2.rdf.csv",
+      "sha256": "d707cc7f6f9ef94d0d00a2b97e2eb8862406304a30faf22ae91719f6cc4ec3ab",
+      "bytes": 141759,
+      "source_mtime": "2026-12-25T09:15:40+00:00"
+    },
+    {
+      "path": "mlmd/r10_reag.T333.mlmd-warm300-s2.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_reag.T333.mlmd-warm300-s2.rdf.json",
+      "sha256": "1c06d238ab142b91d4edc43cab51659f8c853cdc00b42c75c79ae7dd500d5b2e",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:40+00:00"
+    },
+    {
+      "path": "mlmd/r10_reag.T333.mlmd-warm300-s3.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_reag.T333.mlmd-warm300-s3.log",
+      "sha256": "dd86b9fb5fc5f63445862f0571151867dd2083dbfc68badc7e6f1bbd7eef54f7",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:40+00:00"
+    },
+    {
+      "path": "mlmd/r10_reag.T333.mlmd-warm300-s3.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_reag.T333.mlmd-warm300-s3.rdf.csv",
+      "sha256": "f99b3e4fcd0a0c53cb1f59090aa1413af1691b4ecd513c07b852c844417359f9",
+      "bytes": 141768,
+      "source_mtime": "2026-12-25T09:15:40+00:00"
+    },
+    {
+      "path": "mlmd/r10_reag.T333.mlmd-warm300-s3.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r10_reag.T333.mlmd-warm300-s3.rdf.json",
+      "sha256": "3e5edb2b0d5e75936d393be4062d8f2b9d8b6aa1455b9a28fb5a8ca521972519",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:40+00:00"
+    },
+    {
+      "path": "mlmd/r13_neut.T333.mlmd-warm300-s1.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r13_neut.T333.mlmd-warm300-s1.log",
+      "sha256": "6a1b6a0ab5be9318680e4cf07049be5c07059909801645da1fe086b56c833e02",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:40+00:00"
+    },
+    {
+      "path": "mlmd/r13_neut.T333.mlmd-warm300-s1.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r13_neut.T333.mlmd-warm300-s1.rdf.csv",
+      "sha256": "66e7e5404c0980c23fda5370d3425e53b33d859b836640055284100e36bd43bb",
+      "bytes": 141589,
+      "source_mtime": "2026-12-25T09:15:40+00:00"
+    },
+    {
+      "path": "mlmd/r13_neut.T333.mlmd-warm300-s1.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r13_neut.T333.mlmd-warm300-s1.rdf.json",
+      "sha256": "87186b3c911038a90eddd9430434885d13e5dfc1d8db6d52614e6431aa43f709",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:40+00:00"
+    },
+    {
+      "path": "mlmd/r13_neut.T333.mlmd-warm300-s2.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r13_neut.T333.mlmd-warm300-s2.log",
+      "sha256": "5e90323389f88170bbf60dec056e42abf50ad3a1f0b656d9dfe1ebdb9eca86f8",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:39+00:00"
+    },
+    {
+      "path": "mlmd/r13_neut.T333.mlmd-warm300-s2.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r13_neut.T333.mlmd-warm300-s2.rdf.csv",
+      "sha256": "e342073d4292f0dcf77aee9c0ac3524527eb7e5b0d8420529934eaa114049b66",
+      "bytes": 141592,
+      "source_mtime": "2026-12-25T09:15:39+00:00"
+    },
+    {
+      "path": "mlmd/r13_neut.T333.mlmd-warm300-s2.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r13_neut.T333.mlmd-warm300-s2.rdf.json",
+      "sha256": "d0eb45c504b347d17b74bf70a9c53c7051a6d3b14f4598a2431dd4c5fd564bf5",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:39+00:00"
+    },
+    {
+      "path": "mlmd/r13_neut.T333.mlmd-warm300-s3.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r13_neut.T333.mlmd-warm300-s3.log",
+      "sha256": "273e31d16a7fcbd3f35e9b9fa1f375e606cd5645c1f85bb9165ec4d484c10876",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:39+00:00"
+    },
+    {
+      "path": "mlmd/r13_neut.T333.mlmd-warm300-s3.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r13_neut.T333.mlmd-warm300-s3.rdf.csv",
+      "sha256": "ab4f651ed84f0ffa1d5b811967f97e0773877d40364d486bb56ce10d62cec410",
+      "bytes": 141588,
+      "source_mtime": "2026-12-25T09:15:39+00:00"
+    },
+    {
+      "path": "mlmd/r13_neut.T333.mlmd-warm300-s3.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r13_neut.T333.mlmd-warm300-s3.rdf.json",
+      "sha256": "fb4ead3c001e56f2891e6e1fde2105e054e9a9b35dec317264060a26c410c587",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:39+00:00"
+    },
+    {
+      "path": "mlmd/r13_reag.T333.mlmd-warm300-s1.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r13_reag.T333.mlmd-warm300-s1.log",
+      "sha256": "027331693444853240afbb6a8b94c80976d4de21da9396c60390304f0ff52e61",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:43+00:00"
+    },
+    {
+      "path": "mlmd/r13_reag.T333.mlmd-warm300-s1.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r13_reag.T333.mlmd-warm300-s1.rdf.csv",
+      "sha256": "63e7253b013dde22736c24dc8f7fdd14f11e5eb1821112ca8b0b7d585daa1849",
+      "bytes": 141662,
+      "source_mtime": "2026-12-25T09:15:43+00:00"
+    },
+    {
+      "path": "mlmd/r13_reag.T333.mlmd-warm300-s1.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r13_reag.T333.mlmd-warm300-s1.rdf.json",
+      "sha256": "ce46c52f35123235ce5cb327832f2068c3cb855db7c0a9088ef99b00aa36df04",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:43+00:00"
+    },
+    {
+      "path": "mlmd/r13_reag.T333.mlmd-warm300-s2.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r13_reag.T333.mlmd-warm300-s2.log",
+      "sha256": "7bedbe29432d5ca8722db35cea75b52f42e07a2cb0f04aab52ec21bd3168d27f",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:43+00:00"
+    },
+    {
+      "path": "mlmd/r13_reag.T333.mlmd-warm300-s2.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r13_reag.T333.mlmd-warm300-s2.rdf.csv",
+      "sha256": "f0fc6f312b90f7daaa9fff65815c3a2d4ae8ccee8e05720e57d5f2877eb57c54",
+      "bytes": 141657,
+      "source_mtime": "2026-12-25T09:15:43+00:00"
+    },
+    {
+      "path": "mlmd/r13_reag.T333.mlmd-warm300-s2.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r13_reag.T333.mlmd-warm300-s2.rdf.json",
+      "sha256": "0f1a9b888aa90f15450341c2d41cd222882665023edcf64f83a7555ed68afe7d",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:43+00:00"
+    },
+    {
+      "path": "mlmd/r13_reag.T333.mlmd-warm300-s3.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r13_reag.T333.mlmd-warm300-s3.log",
+      "sha256": "03b90bd23047c934cc3fda5641fc02ce06f1869ae65671a15d058b44e5c461fa",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:43+00:00"
+    },
+    {
+      "path": "mlmd/r13_reag.T333.mlmd-warm300-s3.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r13_reag.T333.mlmd-warm300-s3.rdf.csv",
+      "sha256": "eda4b4f7129667af361c60b535cc1dbfb30b87a527db3fc331d41a166d19ff54",
+      "bytes": 141655,
+      "source_mtime": "2026-12-25T09:15:43+00:00"
+    },
+    {
+      "path": "mlmd/r13_reag.T333.mlmd-warm300-s3.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r13_reag.T333.mlmd-warm300-s3.rdf.json",
+      "sha256": "600c6eea2a5cdbab5f3041fea6d6c28fbe31876d196e3cd0214babf7471eda0c",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:43+00:00"
+    },
+    {
+      "path": "mlmd/r15_neut.T333.mlmd-warm300-s1.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r15_neut.T333.mlmd-warm300-s1.log",
+      "sha256": "6b030469f0f7777aac43814e969abe10573f8e4ff5625c53353b9cebac1b7942",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:45+00:00"
+    },
+    {
+      "path": "mlmd/r15_neut.T333.mlmd-warm300-s1.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r15_neut.T333.mlmd-warm300-s1.rdf.csv",
+      "sha256": "71df1a565ce83ce40e2d9b04d148a9ca011dcb949220158ac40289adc77cd33b",
+      "bytes": 141552,
+      "source_mtime": "2026-12-25T09:15:45+00:00"
+    },
+    {
+      "path": "mlmd/r15_neut.T333.mlmd-warm300-s1.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r15_neut.T333.mlmd-warm300-s1.rdf.json",
+      "sha256": "70ec561725984a3bb75d013dae5d9f8960d2326f995c644215adb0d5a29baec7",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:45+00:00"
+    },
+    {
+      "path": "mlmd/r15_neut.T333.mlmd-warm300-s2.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r15_neut.T333.mlmd-warm300-s2.log",
+      "sha256": "a6dca181c2dcd3b133ea913144de8ef66146599a9ce7381376a8d08bc27c7a25",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:45+00:00"
+    },
+    {
+      "path": "mlmd/r15_neut.T333.mlmd-warm300-s2.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r15_neut.T333.mlmd-warm300-s2.rdf.csv",
+      "sha256": "e59d59302543349ef8ff69737a7e7c172d6b8847f48f0f69bd11022d9f3a6151",
+      "bytes": 141543,
+      "source_mtime": "2026-12-25T09:15:45+00:00"
+    },
+    {
+      "path": "mlmd/r15_neut.T333.mlmd-warm300-s2.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r15_neut.T333.mlmd-warm300-s2.rdf.json",
+      "sha256": "b88a269a359b7d840af0737a7294eb7b87a67eae52a698a5a00be9a1cd37fed2",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:45+00:00"
+    },
+    {
+      "path": "mlmd/r15_neut.T333.mlmd-warm300-s3.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r15_neut.T333.mlmd-warm300-s3.log",
+      "sha256": "d4b97398db04b789a6f7e9ed48e2b9622638e9a5a1e51a5fc36de9efcda0ced7",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:45+00:00"
+    },
+    {
+      "path": "mlmd/r15_neut.T333.mlmd-warm300-s3.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r15_neut.T333.mlmd-warm300-s3.rdf.csv",
+      "sha256": "81d01c5f9e80d04ca6ead2b9643be3f057041378a37f7b25032176c1bf03e7e1",
+      "bytes": 141539,
+      "source_mtime": "2026-12-25T09:15:45+00:00"
+    },
+    {
+      "path": "mlmd/r15_neut.T333.mlmd-warm300-s3.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r15_neut.T333.mlmd-warm300-s3.rdf.json",
+      "sha256": "c89d065a8a7ca5d5197314182efca0d43bbe62f1ba7ca8ff866f04c351287ade",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:45+00:00"
+    },
+    {
+      "path": "mlmd/r15_reag.T333.mlmd-warm300-s1.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r15_reag.T333.mlmd-warm300-s1.log",
+      "sha256": "63c60f3e87d02c93159e09ada1f38d17c7f72fb797b64c3d48de9931eda6335f",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:47+00:00"
+    },
+    {
+      "path": "mlmd/r15_reag.T333.mlmd-warm300-s1.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r15_reag.T333.mlmd-warm300-s1.rdf.csv",
+      "sha256": "bd143f766b3b3f479796b990c0160defcba4034c2cf7fb5cb7bc9c8185e9d503",
+      "bytes": 141626,
+      "source_mtime": "2026-12-25T09:15:47+00:00"
+    },
+    {
+      "path": "mlmd/r15_reag.T333.mlmd-warm300-s1.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r15_reag.T333.mlmd-warm300-s1.rdf.json",
+      "sha256": "8fb17c65a09f7718095568c46d898e6ebc55338d433879cef3bc1ba47af94c11",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:47+00:00"
+    },
+    {
+      "path": "mlmd/r15_reag.T333.mlmd-warm300-s2.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r15_reag.T333.mlmd-warm300-s2.log",
+      "sha256": "42c9251031c9fcf0147ea099d7c8375240a2ea56d42cd95bf8925b288f0cf3d3",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:48+00:00"
+    },
+    {
+      "path": "mlmd/r15_reag.T333.mlmd-warm300-s2.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r15_reag.T333.mlmd-warm300-s2.rdf.csv",
+      "sha256": "f77584fdd67d984985df0f62cdb1fc19ceda3ce522d94a5b011fe021f53d8360",
+      "bytes": 141603,
+      "source_mtime": "2026-12-25T09:15:48+00:00"
+    },
+    {
+      "path": "mlmd/r15_reag.T333.mlmd-warm300-s2.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r15_reag.T333.mlmd-warm300-s2.rdf.json",
+      "sha256": "cebe1ea6fe6d864718a661ec469edbdd97cdee79d8e449361db6fe21a6214ece",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:48+00:00"
+    },
+    {
+      "path": "mlmd/r15_reag.T333.mlmd-warm300-s3.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r15_reag.T333.mlmd-warm300-s3.log",
+      "sha256": "0f442c2aba4606d4669d28b9e61d5e991a14200993c68ef60358c822fcea3c1e",
+      "bytes": 295,
+      "source_mtime": "2026-12-25T09:15:48+00:00"
+    },
+    {
+      "path": "mlmd/r15_reag.T333.mlmd-warm300-s3.rdf.csv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r15_reag.T333.mlmd-warm300-s3.rdf.csv",
+      "sha256": "44dde78d49b175c4dc8c10794ec460996ed5e0f9fb3f0affe2994092322a395b",
+      "bytes": 141605,
+      "source_mtime": "2026-12-25T09:15:48+00:00"
+    },
+    {
+      "path": "mlmd/r15_reag.T333.mlmd-warm300-s3.rdf.json",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/mlmd/r15_reag.T333.mlmd-warm300-s3.rdf.json",
+      "sha256": "db150ddfba3e9a290d7bcbfe147c1a015152353b593776d7d36e7055bcafc284",
+      "bytes": 1061,
+      "source_mtime": "2026-12-25T09:15:48+00:00"
+    },
+    {
+      "path": "peak_height.py",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/peak_height.py",
+      "sha256": "2ea96ce1b73d48ed62fc273a400fe1a769a191cf8d8bedf5c7fb74adfb442178",
+      "bytes": 1200,
+      "source_mtime": "2026-12-25T09:16:29+00:00"
+    },
+    {
+      "path": "peak_height.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/peak_height.txt",
+      "sha256": "f30a3d40103dac9f2a420cc2562f24edd4474c6c0bb7cc82dd0802adafc228a3",
+      "bytes": 964,
+      "source_mtime": "2026-12-25T09:16:29+00:00"
+    },
+    {
+      "path": "peak_shape.py",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/peak_shape.py",
+      "sha256": "e0cb45289b76a1285a66823e21b4597ba42b891105ea53af9e1a32305ae300fe",
+      "bytes": 2046,
+      "source_mtime": "2026-12-25T09:16:08+00:00"
+    },
+    {
+      "path": "peak_shape.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/peak_shape.txt",
+      "sha256": "5e8e78f988da23eacda9e11af7c95e79c718ce5b36e69497f5e74a3595d5dc31",
+      "bytes": 3586,
+      "source_mtime": "2026-12-25T09:16:10+00:00"
+    },
+    {
+      "path": "run.log",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/run.log",
+      "sha256": "1052a880698e5bdf56cc97430ef45bcc09b074733370e5a87f9030795b83c6d4",
+      "bytes": 1234,
+      "source_mtime": "2026-12-25T09:15:50+00:00"
+    },
+    {
+      "path": "run_rdf.sh",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/run_rdf.sh",
+      "sha256": "6517543f02eba40832e5d87a1556336ac9e63fa6b72ec56a68a9ff6511d95144",
+      "bytes": 4815,
+      "source_mtime": "2026-12-25T09:12:49+00:00"
+    },
+    {
+      "path": "summarize.py",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/summarize.py",
+      "sha256": "a550eaf4ca6781615194dff6f1ea4d4cc3c0ef58572e4084419a86ee74c9c95e",
+      "bytes": 3876,
+      "source_mtime": "2026-12-25T09:12:49+00:00"
+    },
+    {
+      "path": "summary.txt",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/summary.txt",
+      "sha256": "f3507302f74059bee44d2c332a3625e3ba4147d42f4436420fed470d1c629904",
+      "bytes": 4328,
+      "source_mtime": "2026-12-25T09:15:50+00:00"
+    },
+    {
+      "path": "tasks.tsv",
+      "source": "/scratch/acmes/eudes.fileti3/projects/alcl3-urea-mlmd-store/runs/rdf-w300-T333-b2/tasks.tsv",
+      "sha256": "1b22c1a4baac09a0f56b1c25564065d23a1e999c9c6cfd601f9113b37dd07fdd",
+      "bytes": 3773,
+      "source_mtime": "2026-12-25T09:15:27+00:00"
+    }
+  ]
+}

@@ -1,8 +1,9 @@
 # RDF references for the model's quality
 
-Two references, kept apart. Neither has been judged yet.
+Two references, kept apart. warm300 was compared with the first at 333 K, all 15 seeds
+(2026-12-21 and 2026-12-25; Comparison rule, below).
 
-## 1. AIMD RDFs (quantum reference): not on SDumont yet
+## 1. AIMD RDFs (quantum reference): on SDumont for the 15 seeds at 333 K
 - What: g(r) of the owner's AIMD (CP2K, PBE-D3(BJ)/DZVP, 350 Ry), computed on neumann with
   the owner's `rdf.py` (sha256
   `7c710bba297009d50a4714a032a20b4d9c28e5eb4cc621b311cc11d6722767a1`, `rdf_version` 1).
@@ -13,15 +14,17 @@ Two references, kept apart. Neither has been judged yet.
 - The script is in this repo: `src/rdf_aimd_v1/rdf.py` + the owner's `LEIA-ME.md`, copied
   2026-11-24 from Davi's code snapshot `2ea4809ba93a/third_party/rdf-aimd-v1/` (sha256 equal
   to the value above). It refuses to run with uncommitted changes and records the commit.
-- Transfer: the owner sends one directory with all AIMD RDFs to SDumont. **The agent asks
-  for it when a comparison is due** (status block, Waiting on owner). On arrival:
-  `data/inbox/` + sha256, then `scripts/register_result.py legacy-aimd-rdf-reference ...`.
-- A copy of the 20 already exists on SDumont, in Davi's area (seen 2026-11-24, read-only):
-  `/scratch/acmes/davi.fileti/mlff-efficiency-studies/data/raw/alcl3_urea/rdf-aimd-v1/`
-  (csv + json per trajectory and the owner's LEIA-ME). Usable if the owner prefers it.
-- Until then the AIMD curves exist here only as figures:
-  `data/models/run2r10m0/plots/<system>.T<T>.png` (AIMD blue, MLMD orange dashed,
-  ±2 standard errors, 5 blocks; the title says whether the trajectory was held out).
+- At 333 K, all 15 seeds are here (csv + json, same `rdf.py`):
+  - `results/rdf-w300-t333-2026-12-21/aimd/`: r10_ion, r10_mist, r13_ionA, r13_mist (the
+    owner's, copied as received); r13_ionB, r15_ionA, r15_ionB, r15_mist (computed here from
+    the `prod_pos.xyz` in Davi's area).
+  - `results/rdf-w300-t333-b2-2026-12-25/aimd/`: r10_fora, r10_neut, r10_reag, r13_neut,
+    r13_reag, r15_neut, r15_reag (computed here from `data/aimd-t333-v1/`).
+- At 400 and 450 K: the owner's tables (15 at T400, r13_reag at T450) are in Davi's area
+  (seen 2026-11-24, read-only), not copied here:
+  `/scratch/acmes/davi.fileti/mlff-efficiency-studies/data/raw/alcl3_urea/rdf-aimd-v1/`.
+  Figures only: `data/models/run2r10m0/plots/<system>.T<T>.png` (AIMD blue, MLMD orange
+  dashed, ±2 standard errors, 5 blocks; the title says whether the trajectory was held out).
 
 ## 2. MLMD RDFs of the model (model baseline)
 - `results/legacy-mlmd-rdf-run2r10m0/` (registered 2026-11-24: 30 csv + 30 json + the card):
@@ -40,8 +43,22 @@ Two references, kept apart. Neither has been judged yet.
 ## Comparison rule of rdf-aimd-v1 (owner's, quoted in the card)
 - First-peak position and coordination number at the first minimum; a difference larger
   than 2 × the combined error is a disagreement.
-- Status: not applied ("Nada aqui foi julgado", card, 2026-11-19).
-  TODO(owner): apply it here when the AIMD RDFs arrive, or say where its result lives.
+- Applied to warm300 at 333 K, 3 replicas of 5 ps per seed (the ID-3 runs). Fixed before each
+  reading: |Δr_peak| ≤ 0.04 Å and |Δcn| ≤ 2σ per replica; a seed fails for a pair if ≥ 2 of 3
+  replicas fail on the same quantity and sign; a pair disagrees if ≥ 4 of 8 (2026-12-21), ≥ 4
+  of 7 or ≥ 8 of 15 seeds (2026-12-25) fail.
+  - 8 seeds (`results/rdf-w300-t333-2026-12-21/summary.txt`): agreement for every pair.
+  - The other 7, and all 15 (`results/rdf-w300-t333-b2-2026-12-25/summary.txt`): agreement for
+    every pair. Closest to the limit: Al-Al peak shorter than the AIMD's in 6 of 15 seeds.
+  - r10_fora alone (held out of warm300 at 333 K): fails on the peak position of Al-Al and
+    Cl-H. Both peaks are broad; after a 0.10 Å running mean the shifts are ≤ 0.02 Å
+    (`peak_shape.txt`, written after the reading; it does not change it).
+  - Limits: 13 of the 15 seeds gave 333 K frames to training; the cn error is an upper bound,
+    so that test is lenient; 5 ps per trajectory.
+- The owner's `LEIA-ME.md` also judges the height of the first peak; the card and the rule above
+  do not. Judged the same way, no pair reaches 8 of 15 (`peak_height.txt`; most: Cl-H, lower in 6).
+  TODO(owner): should the height enter the rule from now on?
+- run2r10m0: not applied ("Nada aqui foi julgado", card, 2026-11-19).
 
 ## For the pilot (r = 1.0, 400 K)
 - AIMD with RDF figure at r10, T400: r10_fora, r10_ion, r10_mist, r10_neut, r10_reag.

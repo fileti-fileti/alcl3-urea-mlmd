@@ -1,0 +1,65 @@
+rule: |dr_peak| <= 0.04 A and z_cn <= 2.0; seed fails if >= 2/3 replicas, same quantity+sign
+per replica: r = peak shift fail, c = cn fail, sign of MLMD - AIMD; . pass; - not judged
+seed-rep      Al-Cl   Al-O   Al-N  Al-Al  Cl-Cl   Cl-H    O-H    C-O    C-N    N-H
+r10_fora-s1       .      .      .     r-      .     r+      .      .      .      .
+r10_fora-s2       .      .      .     r-      .     r+      .      .      .      .
+r10_fora-s3       .      .      .      .      .     r+      .      .      .      .
+r10_neut-s1       .      .      .     r-      .     r-      .      .      .      .
+r10_neut-s2       .      .      .      .      .      .      .      .      .      .
+r10_neut-s3       .      .      .     r-      .      .      .      .      .      .
+r10_reag-s1       .     c+     r-      .      .     r-     r-      .      .      .
+r10_reag-s2       .      .     c+      .      .     r-     r-      .      .      .
+r10_reag-s3       .      .      .      .      .     r-      .      .      .      .
+r13_neut-s1       .      .      .      .      .      .      .      .      .      .
+r13_neut-s2       .      .      .      .      .      .      .      .      .      .
+r13_neut-s3       .      .      .      .      .      .      .      .      .      .
+r13_reag-s1       .      .      .     r+      .     r+      .      .      .      .
+r13_reag-s2       .      .   r-c-      .      .     r+      .      .      .      .
+r13_reag-s3       .      .     r-     r-      .      .   r+c-      .      .      .
+r15_neut-s1       .      .      .     r+      .     r-      .      .      .      .
+r15_neut-s2       .      .      .      .      .      .      .      .      .      .
+r15_neut-s3       .      .      .      .      .      .      .      .      .      .
+r15_reag-s1       .      .      .     r-      .      .     r-      .      .      .
+r15_reag-s2       .      .      .      .      .     r-      .      .      .      .
+r15_reag-s3       .      .     c-     r-      .      .      .      .      .      .
+
+READING 1, the 7 seeds of 2026-12-23 (disagreement if >= 4 of 7 seeds)
+Al-Cl  agreement     -
+Al-O   agreement     -
+Al-N   agreement     {'r-': ['r13_reag']}
+Al-Al  agreement     {'r-': ['r10_fora', 'r10_neut', 'r15_reag']}
+Cl-Cl  agreement     -
+Cl-H   agreement     {'r+': ['r10_fora', 'r13_reag'], 'r-': ['r10_reag']}
+O-H    agreement     {'r-': ['r10_reag']}
+C-O    agreement     -
+C-N    agreement     -
+N-H    agreement     -
+READING: agreement for every pair
+
+READING 2, all 15 seeds (disagreement if >= 8 of 15 seeds)
+Al-Cl  agreement     -
+Al-O   agreement     -
+Al-N   agreement     {'r-': ['r13_reag']}
+Al-Al  agreement     {'r-': ['r10_fora', 'r10_neut', 'r15_reag', 'r10_mist', 'r13_mist', 'r15_ionB'], 'r+': ['r10_ion']}
+Cl-Cl  agreement     -
+Cl-H   agreement     {'r+': ['r10_fora', 'r13_reag', 'r10_mist', 'r13_ionB'], 'r-': ['r10_reag']}
+O-H    agreement     {'r-': ['r10_reag']}
+C-O    agreement     -
+C-N    agreement     -
+N-H    agreement     -
+READING: agreement for every pair
+
+READING 3, r10_fora (held out at 333 K): fails: {'Al-Al': ['r-'], 'Cl-H': ['r+']}
+
+Reported, not judged: size of the differences (MLMD - AIMD), 21 comparisons and r10_fora
+pair    cn_ref  |dcn|med      dcn min..max  dr_peak min..max   dg_pk % range    z_g>2   fora dcn s1..s3
+Al-Cl     3.38     0.023    -0.137..+0.110      +0.00..+0.02      -3.7..+6.4     0/21 -0.03 -0.02 -0.02
+Al-O      0.59     0.001    -0.030..+0.089      -0.02..+0.02    -10.4..+15.9     3/21 +0.00 +0.00 +0.01
+Al-N      4.72     0.087    -0.177..+0.333      -0.14..+0.02    -60.3..+63.9     5/21 +0.06 -0.13 +0.14
+Al-Al     1.51     0.033    -0.310..+0.117      -0.34..+0.06    -42.0..+18.7     3/21 -0.05 -0.04 -0.04
+Cl-Cl     8.12     0.053    -0.293..+0.146      -0.04..+0.02      -9.4..+0.7     3/21 -0.14 -0.09 -0.14
+Cl-H      6.27     0.052    -0.312..+0.460      -0.14..+0.56     -10.2..+5.4     6/21 +0.09 -0.08 +0.11
+O-H       4.97     0.070    -0.615..+0.125      -0.74..+0.82     -76.0..+7.1     3/21 +0.01 +0.01 -0.02
+C-O       1.00     0.000    +0.000..+0.000      +0.00..+0.02     -13.3..+9.4     6/21 +0.00 +0.00 +0.00
+C-N       2.00     0.000    -0.000..+0.000      +0.00..+0.00     -1.5..+12.6     5/21 +0.00 +0.00 +0.00
+N-H       1.99     0.000    -0.011..+0.020      +0.00..+0.00      -8.3..+7.4     5/21 +0.00 +0.00 +0.00
