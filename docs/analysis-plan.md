@@ -67,7 +67,7 @@ and the two-regime plan in the journal of that day (Decisions); phase 1 of the 3
 ## Questions to the owner
 1. Dynamic properties in the paper? Answered 2026-12-25: decided after the results (ADR-0023).
 2. Experiments to compare with: `docs/literature.md` (2026-12-25). Best reference: the Raman
-   speciation at 25 °C. At 333 K, only Liu 2017 (density, viscosity, conductivity), not read yet.
+   speciation at 25 °C. At 333 K, Liu 2017: anion ratio, density, viscosity, conductivity (r = 1.2–1.5).
    r = 1.0 is liquid at 25 °C. Open: the papers listed there under "To obtain".
 3. UA budget: regime A approved 2026-12-23 (`prod-T333.md`); none for B.
 4. If ID-1 reads "inconclusive", does B run? Agent's reading of answer 1: not by

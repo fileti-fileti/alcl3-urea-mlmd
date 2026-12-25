@@ -89,8 +89,8 @@ The model of ADR-0015. Delivered by Davi on 2026-11-19
   data cover that density only. That density is not measured for every r (journal
   2026-11-28): r = 1.0, 1.5398 g/cm³, is extrapolated by Carrasco-Busturia et al.,
   ChemSusChem 14, 2034 (2021), from the r = 1.2–1.5 densities of Liu et al., J. Mol. Liq.
-  247, 57 (2017); r = 1.5, 1.5921 g/cm³, is measured (Liu, 333 K); r = 1.3 (AIMD box
-  1.5711 g/cm³): TODO(owner): source of this density.
+  247, 57 (2017); r = 1.5, 1.5921 g/cm³, is measured (Liu, 333 K); r = 1.3, AIMD box
+  1.5711 g/cm³, is 0.06 % below Liu's 1.5721 (333 K; read 2026-12-25).
 - Davi's validation: one model (member 0), one MLMD per trajectory.
 
 ## Software
