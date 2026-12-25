@@ -1,7 +1,7 @@
 # Analysis plan: what the paper needs from the MLMD, and which regime gives it
 
-Status: draft by the agent, 2026-12-17 (owner: "faz 1, depois 2"). Not approved: the open
-questions at the end are the owner's, and regime B waits for ADR-0023 (Proposed).
+Status: drafted by the agent on 2026-12-17 (owner: "faz 1, depois 2"); questions 1, 3 and 6
+answered by the owner by 2026-12-25 (end of this doc). Regime B is deferred (ADR-0023).
 
 Origin: the owner's request of 2026-12-16 before phase 1 ("antes de submeter precisamos avaliar
 cuidadosamente quais sao as analises que pretenderemos fazer para o artigo"); the agent's table
@@ -10,10 +10,10 @@ and the two-regime plan in the journal of that day (Decisions); phase 1 of the 3
 
 ## Scope
 - The stated question (`CLAUDE.md`, Project) is the Al speciation from opposite starts. The
-  rows below that need regime B widen it to dynamics. TODO(owner): do dynamic properties enter
-  the paper (question 1 below)?
-- Every row uses warm300 (ADR-0021), NVT at 1.5398 g/cm³ (ADR-0019), 333 K (ADR-0020), and the
-  neumann census radii (`CLAUDE.md`, Same model, same census).
+  rows below that need regime B (6–9) widen it to dynamics: deferred until the results of regime A
+  ask for them (ADR-0023).
+- Every row uses warm300 (ADR-0021), NVT at the density of its r (1.5398 g/cm³ at r = 1.0,
+  ADR-0019), 333 K (ADR-0020), and the neumann census radii (`CLAUDE.md`, Same model, same census).
 
 ## The two regimes
 - **A, sampling** (ADR-0022, `docs/experiments/prod-T333.md`): H at the D mass, dt 1 fs,
@@ -22,7 +22,7 @@ and the two-regime plan in the journal of that day (Decisions); phase 1 of the 3
   any canonical thermostat samples the same ensemble. Dynamics only qualitatively: the D mass
   slows motions of H alone by up to √2, and the per-degree-of-freedom friction (1/τ = 10 ps⁻¹)
   slows diffusive motion by an unmeasured amount (ADR-0018).
-- **B, dynamics** (ADR-0023, proposed): the same three starts continued from the last
+- **B, dynamics** (ADR-0023, deferred): a start continued from the last
   regime-A frame with real masses, dt 0.5 fs and a weak global thermostat. Only if the paper
   needs dynamics.
 
@@ -30,17 +30,17 @@ and the two-regime plan in the journal of that day (Decisions); phase 1 of the 3
 
 | # | Property | What it needs | A | B | Status |
 |---|---|---|---|---|---|
-| 1 | Al speciation (census classes; primary x(AlCl4⁻)) | positions, 50 fs is enough; `extract_species.py` | yes (ID-1) | — | blocked: `extract_species.py` from neumann |
+| 1 | Al speciation (census classes; primary x(AlCl4⁻)) | positions, 50 fs is enough; `extract_species.py` | yes (ID-1; y in ID-4, ID-5) | — | running. Experiment: x(AlCl4⁻) ≈ 0.37 at r = 1.0, 25 °C (`docs/literature.md`) |
 | 2 | Urea binding (free, Al–O, Al–N, Al–NO) and PT populations (ureate, uronium, tautomer) | positions; `src/urea_scan.py` | yes (populations) | — | phase 1 done (exploration). PT energetics rest on PBE-D3(BJ): ID-2 |
-| 3 | RDFs and coordination numbers; model check against the AIMD | positions; `src/rdf_aimd_v1/rdf.py`, `src/rdf_compare.py`; AIMD references | yes | — | AIMD RDFs not on SDumont yet (`docs/rdf-references.md`) |
-| 4 | S(q), X-ray or neutron weighted | partial g(r) or direct sum; q_min = 2π/L ≈ 0.21 Å⁻¹ | yes | — | TODO(owner): is there a measured S(q) to compare with? |
+| 3 | RDFs and coordination numbers; model check against the AIMD | positions; `src/rdf_aimd_v1/rdf.py`, `src/rdf_compare.py`; AIMD references | yes | — | model check done at 333 K, 15 seeds (`docs/rdf-references.md`) |
+| 4 | S(q), X-ray or neutron weighted | partial g(r) or direct sum; q_min = 2π/L ≈ 0.21 Å⁻¹ | yes | — | no measured S(q) found (`docs/literature.md`): a prediction, optional |
 | 5 | Potential energy of the starts | thermo | reported only (not a free energy) | — | phase 1 done |
-| 6 | Self-diffusion per species (MSD) | continuous positions every ≤ 100 fs; real masses; weak or no thermostat; runs long enough to reach the diffusive regime; the finite-size correction needs the viscosity (row 11) | qualitative | yes | TODO(owner) |
-| 7 | Ionic conductivity | Nernst–Einstein from row 6 with species charges from the census (approximate), or Einstein–Helfand with per-frame charges | no | yes | TODO(owner) |
-| 8 | Residence times, ligand exchange (Al–Cl, Al–O(urea)), PT rates | positions every ≤ 50 fs; real masses; PT rates also need ID-2 | qualitative | yes | TODO(owner) |
-| 9 | Vibrational DOS, band positions to compare with Raman/IR | velocities (or positions) every ≤ 5 fs in short windows; real masses; weak or no thermostat. Intensities need DFT dipoles/polarisabilities on snapshots | no (D mass shifts H modes; the friction broadens every band) | yes, positions of bands only | TODO(owner). The driver writes no velocities: a code change with a test |
+| 6 | Self-diffusion per species (MSD) | continuous positions every ≤ 100 fs; real masses; weak or no thermostat; runs long enough to reach the diffusive regime; the finite-size correction needs the viscosity (row 11) | qualitative | yes | deferred |
+| 7 | Ionic conductivity | Nernst–Einstein from row 6 with species charges from the census (approximate), or Einstein–Helfand with per-frame charges | no | yes | deferred |
+| 8 | Residence times, ligand exchange (Al–Cl, Al–O(urea)), PT rates | positions every ≤ 50 fs; real masses; PT rates also need ID-2 | qualitative | yes | deferred |
+| 9 | Vibrational DOS, band positions to compare with Raman/IR | velocities (or positions) every ≤ 5 fs in short windows; real masses; weak or no thermostat. Intensities need DFT dipoles/polarisabilities on snapshots | no (D mass shifts H modes; the friction broadens every band) | yes, positions of bands only | deferred; first candidate if B is reopened. Raman bands exist (`docs/literature.md`). The driver writes no velocities: a code change with a test |
 | 10 | ²⁷Al NMR shifts | DFT on snapshots; regime-A frames are enough | snapshots | — | DFT is outside this repo's scope: TODO(owner) who and where |
-| 11 | Viscosity | stress tensor (Green–Kubo); warm300 has no trained stress (ADR-0019) | no | no | out unless a model with stress exists |
+| 11 | Viscosity | stress tensor (Green–Kubo); warm300 has no trained stress (ADR-0019) | no | no | out (owner, 2026-12-25) |
 | 12 | Density | stress or NPT | no | no | fixed and extrapolated (ADR-0019) |
 
 ## Output each regime writes
@@ -64,12 +64,13 @@ and the two-regime plan in the journal of that day (Decisions); phase 1 of the 3
 - Measured speed: 5.90–6.07 steps/s (1512 atoms, float64, one V100). At 106 UA/h: ≈ 4.9–5.0k
   UA per ns per start at 1 fs (A); ≈ 9.7–10.0k UA per ns per start at 0.5 fs (B).
 
-## Open questions (owner)
-1. Do dynamic properties enter the paper? Which of rows 6–9?
-2. Experiments at 333 K to compare with: Raman, ²⁷Al NMR, conductivity, viscosity, S(q)? Is
-   r = 1.0 liquid at room temperature?
-3. UA budget: it sets the maximum length of ID-1 (regime A) and the length of B.
-4. If ID-1 reads "inconclusive" (reag does not join ion and neut within the maximum length),
-   does B still run, and from which starts?
+## Questions to the owner
+1. Dynamic properties in the paper? Answered 2026-12-25: decided after the results (ADR-0023).
+2. Experiments to compare with: `docs/literature.md` (2026-12-25). Best reference: the Raman
+   speciation at 25 °C. At 333 K, only Liu 2017 (density, viscosity, conductivity), not read yet.
+   r = 1.0 is liquid at 25 °C. Open: the papers listed there under "To obtain".
+3. UA budget: regime A approved 2026-12-23 (`prod-T333.md`); none for B.
+4. If ID-1 reads "inconclusive", does B run? Agent's reading of answer 1: not by
+   default (ADR-0023).
 5. Rows 9 (intensities) and 10: DFT on snapshots is outside this repo. Who runs it, and where?
-6. Row 11: drop viscosity, or ask Davi about a model with stress?
+6. Viscosity: dropped (owner, 2026-12-25).
