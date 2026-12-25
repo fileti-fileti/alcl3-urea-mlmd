@@ -51,7 +51,8 @@ Two references, kept apart. warm300 was compared with the first at 333 K, all 15
   - The other 7, and all 15 (`results/rdf-w300-t333-b2-2026-12-25/summary.txt`): agreement for
     every pair. Closest to the limit: Al-Al peak shorter than the AIMD's in 6 of 15 seeds.
   - r10_fora alone (held out of warm300 at 333 K): fails on the peak position of Al-Al and
-    Cl-H. Both peaks are broad; after a 0.10 Å running mean the shifts are ≤ 0.02 Å
+    Cl-H. Both peaks are broad; after a 0.10 Å running mean the shifts are ≤ 0.02 Å, but after
+    0.20 Å up to 0.04 Å (Al-Al) and 0.06 Å (Cl-H), so the smoothing does not settle it
     (`peak_shape.txt`, written after the reading; it does not change it).
   - Limits: 13 of the 15 seeds gave 333 K frames to training; the cn error is an upper bound,
     so that test is lenient; 5 ps per trajectory.
